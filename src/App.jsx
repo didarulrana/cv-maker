@@ -35,7 +35,7 @@ export default function App() {
       </main>
       <footer className="footer">
         <p>Your CVs are saved only in this browser. Export JSON to keep a backup.</p>
-        <p>Made by <a href="https://didarulrana.github.io/">Didarul Islam Rana</a></p>
+        <p>Made by <a href="https://didarulrana.github.io/" target="_blank" rel="noopener noreferrer">Didarul Islam Rana</a></p>
       </footer>
     </>
   );

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>CV Maker</title>
+  <rect width="32" height="32" rx="7" fill="#1a3598"/>
+  <path d="M8 5h11l6 6v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="#fff"/>
+  <path d="M19 5l6 6h-6z" fill="#ffd447"/>
+  <circle cx="12" cy="12" r="2.5" fill="#1a3598"/>
+  <path d="M10 18h12M10 22.5h8" stroke="#1a3598" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
