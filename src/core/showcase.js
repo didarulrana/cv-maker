@@ -9,7 +9,7 @@ export const showcaseData = {
     "name": "DIDARUL ISLAM RANA",
     "title": "Senior Executive – IT",
     "email": "ranadidarulislam@gmail.com",
-    "phone": "+8801912753610",
+    "phone": "+880 1XXX-XXXXXX",
     "address": "Mohakhali, Dhaka",
     "links": [
       "https://linkedin.com/in/didarulrana"
