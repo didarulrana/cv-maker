@@ -55,24 +55,23 @@ export default function Editor() {
 
   return (
     <div className="wrap wrap-wide">
+      <div className="actions toolbar">
+        <strong className="toolbar-name">{template.name}</strong>
+        <span role="status">{status}</span>
+        <button type="button" className="btn" onClick={() => downloadCV(cv)}>Export JSON</button>
+        <button type="button" className="btn" onClick={save}>Save</button>
+        <button type="button" className="btn btn-primary" onClick={() => exportPDF(`CV ${cv.data.basics.name}`.trim())}>Save PDF</button>
+      </div>
+      <div className="tabs">
+        {['form', 'preview'].map((name) => (
+          <button key={name} type="button" aria-pressed={tab === name} onClick={() => setTab(name)}>
+            {name === 'form' ? 'Form' : 'Preview'}
+          </button>
+        ))}
+      </div>
       <div className={`editor show-${tab}`}>
-        <div className="editor-side">
-          <div className="actions toolbar">
-            <button type="button" className="btn btn-primary" onClick={() => exportPDF(`CV ${cv.data.basics.name}`.trim())}>Save PDF</button>
-            <button type="button" className="btn" onClick={save}>Save</button>
-            <button type="button" className="btn" onClick={() => downloadCV(cv)}>Export JSON</button>
-            <span role="status">{status}</span>
-          </div>
-          <div className="tabs">
-            {['form', 'preview'].map((name) => (
-              <button key={name} type="button" aria-pressed={tab === name} onClick={() => setTab(name)}>
-                {name === 'form' ? 'Form' : 'Preview'}
-              </button>
-            ))}
-          </div>
-          <CVForm data={cv.data} onChange={change} />
-        </div>
-        <Preview template={template} data={cv.data} placeholders />
+        <CVForm data={cv.data} onChange={change} />
+        <Preview template={template} data={cv.data} editing />
       </div>
     </div>
   );

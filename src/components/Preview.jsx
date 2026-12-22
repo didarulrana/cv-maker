@@ -2,33 +2,40 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import useGhostText, { canGhost } from './useGhostText.js';
 import { withPlaceholders } from '../core/placeholder.js';
 
-const A4 = { width: 794, height: 1123 }; // px at 96dpi
+const A4_WIDTH = 794; // px at 96dpi
+const STEPS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]; // relative to "fit width"
 
-// placeholders: show light sample text for empty fields (screen only).
-export default function Preview({ template, data, placeholders = false }) {
+// editing: zoom buttons and light sample text for empty fields (screen only).
+export default function Preview({ template, data, editing = false }) {
   const { Component } = template;
   const box = useRef(null);
   const page = useRef(null);
-  const [scale, setScale] = useState(1);
-  const ghost = placeholders && canGhost;
+  const [fit, setFit] = useState(1);
+  const [step, setStep] = useState(STEPS.indexOf(1));
+  const scale = fit * STEPS[step];
+  const ghost = editing && canGhost;
   const shown = useMemo(() => (ghost ? withPlaceholders(data) : data), [ghost, data]);
   useGhostText(page, shown);
 
-  // Scales the A4 page to the panel. Printing ignores this (print.css).
+  // Fits the A4 page to the panel width. Printing ignores this (print.css).
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      if (width === 0) return;
-      // The editor panel has a fixed height on wide screens, so fit the whole page in it.
-      const fitHeight = placeholders && window.matchMedia('(min-width: 801px)').matches;
-      setScale(Math.min(1, width / A4.width, fitHeight ? height / A4.height : 1));
+      const { width } = entry.contentRect;
+      if (width > 0) setFit(Math.min(1, width / A4_WIDTH));
     });
     observer.observe(box.current);
     return () => observer.disconnect();
-  }, [placeholders]);
+  }, []);
 
   return (
     <div className="preview" ref={box}>
+      {editing && (
+        <div className="zoom-bar">
+          <button type="button" aria-label="Zoom out" disabled={step === 0} onClick={() => setStep(step - 1)}>−</button>
+          <button type="button" title="Reset zoom" onClick={() => setStep(STEPS.indexOf(1))}>{Math.round(scale * 100)}%</button>
+          <button type="button" aria-label="Zoom in" disabled={step === STEPS.length - 1} onClick={() => setStep(step + 1)}>+</button>
+        </div>
+      )}
       <div className={`preview-scale${ghost ? ' screen-only' : ''}`} ref={page} style={{ zoom: scale }}>
         <Component data={shown} />
       </div>
