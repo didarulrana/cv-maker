@@ -16,6 +16,16 @@ export const sampleData = {
   education: [{ degree: 'BSc in Computer Science', school: 'Example University', location: 'Dhaka', start: '2016', end: '2020', result: 'CGPA: 3.60' }],
   skills: ['Frontend: JavaScript, React, CSS', 'Backend: Node.js, PostgreSQL', 'Tools: Git, Docker, Linux'],
   languages: [{ name: 'Bengali', level: 'Native' }, { name: 'English', level: 'Fluent' }],
-  personal: [{ label: 'Date of Birth', value: '01 January 1995' }, { label: 'Nationality', value: 'Bangladeshi' }],
+  personal: [
+    { label: "Father's Name", value: "Abdur Rahim" },
+    { label: "Mother's Name", value: "Rahima Begum" },
+    { label: "Date of Birth", value: "01 January 1995" },
+    { label: "Nationality", value: "Bangladeshi" },
+    { label: "Religion", value: "Your religion" },
+    { label: "Marital Status", value: "Single" },
+    { label: "Gender", value: "Male" },
+    { label: "Home District", value: "Dhaka" },
+    { label: "Permanent Address", value: "Village, Post, Police Station, District" },
+  ],
   certifications: [{ name: 'Cloud Fundamentals', issuer: 'Example Institute', year: '2023' }],
 };

@@ -1,3 +1,4 @@
+import DateField from './DateField.jsx';
 import Field, { LinesField } from './Field.jsx';
 
 export default function RepeatList({ title, fields, items, onChange }) {
@@ -21,8 +22,10 @@ export default function RepeatList({ title, fields, items, onChange }) {
           {fields.map((f) =>
             f.lines ? (
               <LinesField key={f.key} label={f.label} value={item[f.key]} onChange={(v) => update(index, f.key, v)} />
+            ) : f.date ? (
+              <DateField key={f.key} label={f.label} value={item[f.key]} allowPresent={f.present} onChange={(v) => update(index, f.key, v)} />
             ) : (
-              <Field key={f.key} label={f.label} value={item[f.key]} onChange={(v) => update(index, f.key, v)} />
+              <Field key={f.key} type={f.type} label={f.label} value={item[f.key]} onChange={(v) => update(index, f.key, v)} />
             ),
           )}
           <div className="actions">

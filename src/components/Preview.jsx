@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import useGhostText, { canGhost } from './useGhostText.js';
+import { toDisplay } from '../core/format.js';
 import { withPlaceholders } from '../core/placeholder.js';
 
 const A4_WIDTH = 794; // px at 96dpi
@@ -14,7 +15,8 @@ export default function Preview({ template, data, editing = false }) {
   const [step, setStep] = useState(STEPS.indexOf(1));
   const scale = fit * STEPS[step];
   const ghost = editing && canGhost;
-  const shown = useMemo(() => (ghost ? withPlaceholders(data) : data), [ghost, data]);
+  const shown = useMemo(() => toDisplay(ghost ? withPlaceholders(data) : data), [ghost, data]);
+  const printed = useMemo(() => toDisplay(data), [data]);
   useGhostText(page, shown);
 
   // Fits the A4 page to the panel width. Printing ignores this (print.css).
@@ -41,7 +43,7 @@ export default function Preview({ template, data, editing = false }) {
       </div>
       {ghost && (
         <div className="print-only">
-          <Component data={data} />
+          <Component data={printed} />
         </div>
       )}
     </div>

@@ -1,4 +1,5 @@
 import Field, { LinesField } from './Field.jsx';
+import PersonalFields from './PersonalFields.jsx';
 import PhotoField from './PhotoField.jsx';
 import RepeatList from './RepeatList.jsx';
 
@@ -15,8 +16,8 @@ const sections = [
     { key: 'role', label: 'Role' },
     { key: 'company', label: 'Company' },
     { key: 'location', label: 'Location' },
-    { key: 'start', label: 'Start' },
-    { key: 'end', label: 'End' },
+    { key: 'start', label: 'Start date', date: true },
+    { key: 'end', label: 'End date', date: true, present: true },
     { key: 'desc', label: 'About the company' },
     { key: 'bullets', label: 'Responsibilities', lines: true },
   ]],
@@ -45,11 +46,8 @@ const sections = [
   ['references', 'References', [
     { key: 'name', label: 'Name' },
     { key: 'role', label: 'Role' },
-    { key: 'contact', label: 'Contact' },
-  ]],
-  ['personal', 'Personal information', [
-    { key: 'label', label: 'Field (e.g. Date of Birth)' },
-    { key: 'value', label: 'Value' },
+    { key: 'email', label: 'Email', type: 'email' },
+    { key: 'phone', label: 'Mobile number', type: 'tel' },
   ]],
 ];
 
@@ -75,6 +73,7 @@ export default function CVForm({ data, onChange }) {
       {sections.map(([key, title, fields]) => (
         <RepeatList key={key} title={title} fields={fields} items={data[key]} onChange={(v) => set(key, v)} />
       ))}
+      <PersonalFields items={data.personal} onChange={(v) => set('personal', v)} />
       <fieldset>
         <legend>Declaration</legend>
         <Field label="Declaration text" multiline value={data.basics.declaration} onChange={(v) => setBasics('declaration', v)} />

@@ -1,6 +1,6 @@
 # STATUS
-DONE: step 1-6, website design, fixes (sample text, zoom, branding, smooth page change)
+DONE: step 1-6, website design, fixes (sample text, zoom, branding, smooth, dates/reference/personal)
 Templates: T01, T02, T03
 NEXT: step 5 again (next design)
-Changed: App.jsx, index.css (footer); portfolio repo: data/site.js (Tools)
+Changed: CVForm, RepeatList, DateField, PersonalFields, Preview, core/{format,personal,schema,sample,placeholder}.js, index.css
 Open: not tested on a real phone

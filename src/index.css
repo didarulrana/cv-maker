@@ -82,7 +82,7 @@ legend { float: left; width: 100%; margin-bottom: 12px; padding: 0; font: 700 20
 legend + * { clear: both; }
 .field { display: block; margin-bottom: 12px; }
 .field > span { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; color: var(--muted); }
-.field input:not([type='file']), .field textarea { width: 100%; padding: 9px 11px; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+.field input:not([type='file']):not([type='checkbox']), .field textarea { width: 100%; padding: 9px 11px; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
 .field input:focus, .field textarea:focus { border-color: var(--blue); }
 fieldset button { padding: 6px 14px; font: inherit; font-weight: 600; color: var(--ink); background: var(--desk); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 fieldset button:disabled { opacity: .4; cursor: default; }
@@ -119,3 +119,9 @@ fieldset button:disabled { opacity: .4; cursor: default; }
   html { scroll-behavior: auto; }
   *, ::view-transition-old(root), ::view-transition-new(root) { transition: none !important; animation: none !important; }
 }
+.field label { display: block; }
+.field label > span { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.field small { display: block; margin-top: 4px; color: var(--muted); }
+.field label.check { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 16px; }
+.field .check input { width: auto; }
+.field input:disabled { background: var(--desk); }

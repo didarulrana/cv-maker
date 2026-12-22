@@ -9,7 +9,7 @@ export function createEmptyData() {
     languages: [], // { name, level }
     projects: [], // { name, desc, link }
     certifications: [], // { name, issuer, year }
-    references: [], // { name, role, contact }
+    references: [], // { name, role, email, phone }
     personal: [], // { label, value }
   };
 }
@@ -34,5 +34,15 @@ export function normalizeData(data = {}) {
     if (key !== 'basics') result[key] = Array.isArray(data[key]) ? data[key] : [];
   }
   result.experience = result.experience.map((e) => ({ ...e, bullets: Array.isArray(e?.bullets) ? e.bullets : [] }));
+  // Older CVs kept phone and email together in one "contact" string.
+  result.references = result.references.map(({ contact, ...r }) => {
+    if (!contact || r.email || r.phone) return { email: '', phone: '', ...r };
+    const parts = contact.split(',').map((part) => part.trim()).filter(Boolean);
+    return {
+      ...r,
+      email: parts.filter((part) => part.includes('@')).join(', '),
+      phone: parts.filter((part) => !part.includes('@')).join(', '),
+    };
+  });
   return result;
 }
