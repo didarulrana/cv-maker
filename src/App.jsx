@@ -33,7 +33,10 @@ export default function App() {
           </Routes>
         </div>
       </main>
-      <footer className="footer">Your CVs are saved only in this browser. Export JSON to keep a backup.</footer>
+      <footer className="footer">
+        <p>Your CVs are saved only in this browser. Export JSON to keep a backup.</p>
+        <p>Made by <a href="https://didarulrana.github.io/">Didarul Islam Rana</a></p>
+      </footer>
     </>
   );
 }
