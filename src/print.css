@@ -6,6 +6,7 @@
   body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .topbar, .footer, .toolbar, .tabs, .editor > form, .zoom-bar, .screen-only { display: none !important; }
   main { min-height: 0; }
+  .page-in { animation: none; }
   .wrap { max-width: none; margin: 0; padding: 0; }
   .editor { display: block; }
   .editor > .preview { display: block !important; position: static; max-height: none; overflow: visible; padding: 0; background: none; }

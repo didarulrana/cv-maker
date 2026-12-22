@@ -1,5 +1,6 @@
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import Gallery from './pages/Gallery.jsx';
+import useSmoothLocation from './components/useSmoothLocation.js';
 import Editor from './pages/Editor.jsx';
 import MyCVs from './pages/MyCVs.jsx';
 
@@ -10,6 +11,8 @@ function EditorRoute() {
 }
 
 export default function App() {
+  const location = useSmoothLocation();
+
   return (
     <>
       <header className="topbar">
@@ -20,12 +23,15 @@ export default function App() {
         </nav>
       </header>
       <main>
-        <Routes>
-          <Route path="/" element={<Gallery />} />
-          <Route path="/editor/:templateId/:cvId?" element={<EditorRoute />} />
-          <Route path="/my-cvs" element={<MyCVs />} />
-          <Route path="*" element={<Gallery />} />
-        </Routes>
+        {/* The key replays the fade-in on browsers without View Transitions. */}
+        <div className="page-in" key={location.pathname.split('/')[1]}>
+          <Routes location={location}>
+            <Route path="/" element={<Gallery />} />
+            <Route path="/editor/:templateId/:cvId?" element={<EditorRoute />} />
+            <Route path="/my-cvs" element={<MyCVs />} />
+            <Route path="*" element={<Gallery />} />
+          </Routes>
+        </div>
       </main>
       <footer className="footer">Your CVs are saved only in this browser. Export JSON to keep a backup.</footer>
     </>
