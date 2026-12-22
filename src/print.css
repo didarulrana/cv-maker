@@ -4,11 +4,12 @@
 @media print {
   html, body { margin: 0; background: #fff; }
   body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .topbar, .footer, .toolbar, .tabs, .editor > form { display: none !important; }
+  .topbar, .footer, .toolbar, .tabs, .editor-side, .screen-only { display: none !important; }
   main { min-height: 0; }
   .wrap { max-width: none; margin: 0; padding: 0; }
   .editor { display: block; }
-  .editor > .preview { display: block !important; position: static; max-height: none; overflow: visible; padding: 0; background: none; }
-  .preview-scale { zoom: 1 !important; }
+  .editor > .preview { display: block !important; position: static; height: auto; scrollbar-gutter: auto; overflow: visible; padding: 0; background: none; }
+  .preview-scale { zoom: 1 !important; width: auto; }
+  .print-only { display: block; }
   .editor .preview-scale > * { box-shadow: none; }
 }
