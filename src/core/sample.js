@@ -7,6 +7,7 @@ export const sampleData = {
     name: 'Tanvir Ahmed', title: 'Software Engineer', email: 'tanvir@example.com', phone: '+880 1XXX-XXXXXX',
     address: 'Dhaka, Bangladesh', links: ['example.com/tanvir'], photo: '',
     summary: 'Software engineer with five years of experience building web applications that are fast, reliable and easy to use. Comfortable working from the first sketch to release.',
+    declaration: 'I declare that the information above is true to the best of my knowledge.',
   },
   experience: [
     { role: 'Senior Software Engineer', company: 'Example Soft Ltd', location: 'Dhaka', start: 'Jan 2024', end: 'Present', desc: '', bullets: ['Led a team of four building a customer portal.', 'Cut page load time by half.', 'Introduced code reviews and automated tests.', 'Mentored two junior developers.'] },
@@ -15,5 +16,6 @@ export const sampleData = {
   education: [{ degree: 'BSc in Computer Science', school: 'Example University', location: 'Dhaka', start: '2016', end: '2020', result: 'CGPA: 3.60' }],
   skills: ['Frontend: JavaScript, React, CSS', 'Backend: Node.js, PostgreSQL', 'Tools: Git, Docker, Linux'],
   languages: [{ name: 'Bengali', level: 'Native' }, { name: 'English', level: 'Fluent' }],
+  personal: [{ label: 'Date of Birth', value: '01 January 1995' }, { label: 'Nationality', value: 'Bangladeshi' }],
   certifications: [{ name: 'Cloud Fundamentals', issuer: 'Example Institute', year: '2023' }],
 };

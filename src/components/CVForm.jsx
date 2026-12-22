@@ -47,6 +47,10 @@ const sections = [
     { key: 'role', label: 'Role' },
     { key: 'contact', label: 'Contact' },
   ]],
+  ['personal', 'Personal information', [
+    { key: 'label', label: 'Field (e.g. Date of Birth)' },
+    { key: 'value', label: 'Value' },
+  ]],
 ];
 
 export default function CVForm({ data, onChange }) {
@@ -71,6 +75,10 @@ export default function CVForm({ data, onChange }) {
       {sections.map(([key, title, fields]) => (
         <RepeatList key={key} title={title} fields={fields} items={data[key]} onChange={(v) => set(key, v)} />
       ))}
+      <fieldset>
+        <legend>Declaration</legend>
+        <Field label="Declaration text" multiline value={data.basics.declaration} onChange={(v) => setBasics('declaration', v)} />
+      </fieldset>
     </form>
   );
 }
