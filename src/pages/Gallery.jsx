@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Thumbnail from '../components/Thumbnail.jsx';
-import { sampleData } from '../core/sample.js';
+import { showcaseData } from '../core/showcase.js';
 import { templates } from '../templates/registry.js';
 
 const steps = [
@@ -28,7 +28,7 @@ export default function Gallery() {
               </button>
             </div>
           </div>
-          {first && <div className="hero-sheet"><Thumbnail template={first} data={sampleData} /></div>}
+          {first && <div className="hero-sheet"><Thumbnail template={first} data={showcaseData} /></div>}
         </div>
       </section>
 
@@ -43,7 +43,7 @@ export default function Gallery() {
         <div className="grid">
           {templates.map((t) => (
             <Link key={t.id} className="tile" to={`/editor/${t.id}`}>
-              <Thumbnail template={t} data={sampleData} />
+              <Thumbnail template={t} data={showcaseData} />
               <span className="tile-name">
                 <strong>{t.name}</strong>
                 <span className="badge">{t.tier === 'free' ? 'Free' : 'Paid'}</span>

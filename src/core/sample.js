@@ -1,6 +1,6 @@
 import { createEmptyData } from './schema.js';
 
-// Fictional person, used only for template thumbnails.
+// Fictional person, used only for the light sample text in the editor.
 export const sampleData = {
   ...createEmptyData(),
   basics: {
