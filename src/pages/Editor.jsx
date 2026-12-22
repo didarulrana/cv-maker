@@ -32,8 +32,8 @@ export default function Editor() {
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
 
-  if (!template) return <p>Template not found.</p>;
-  if (!cv) return <p>{status || 'Loading...'}</p>;
+  if (!template) return <p className="wrap">Template not found.</p>;
+  if (!cv) return <p className="wrap">{status || 'Loading...'}</p>;
 
   function change(data) {
     setCV({ ...cv, data });
@@ -54,12 +54,13 @@ export default function Editor() {
   }
 
   return (
-    <>
+    <div className="wrap wrap-wide">
       <div className="actions toolbar">
-        <button type="button" onClick={save}>Save</button>
-        <button type="button" onClick={() => exportPDF(`CV ${cv.data.basics.name}`.trim())}>Save PDF</button>
-        <button type="button" onClick={() => downloadCV(cv)}>Export JSON</button>
+        <strong className="toolbar-name">{template.name}</strong>
         <span role="status">{status}</span>
+        <button type="button" className="btn" onClick={() => downloadCV(cv)}>Export JSON</button>
+        <button type="button" className="btn" onClick={save}>Save</button>
+        <button type="button" className="btn btn-primary" onClick={() => exportPDF(`CV ${cv.data.basics.name}`.trim())}>Save PDF</button>
       </div>
       <div className="tabs">
         {['form', 'preview'].map((name) => (
@@ -72,6 +73,6 @@ export default function Editor() {
         <CVForm data={cv.data} onChange={change} />
         <Preview template={template} data={cv.data} />
       </div>
-    </>
+    </div>
   );
 }

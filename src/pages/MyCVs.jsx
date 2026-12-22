@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import Thumbnail from '../components/Thumbnail.jsx';
 import { downloadCV } from '../components/download.js';
+import { normalizeData } from '../core/schema.js';
 import { deleteCV, importJSON, listCVs } from '../services/storage.js';
+import { getTemplate } from '../templates/registry.js';
 
 export default function MyCVs() {
   const [cvs, setCVs] = useState([]);
@@ -32,30 +35,42 @@ export default function MyCVs() {
   }
 
   return (
-    <>
-      <h1>My CVs</h1>
-      <label className="field">
-        <span>Import JSON</span>
-        <input type="file" accept=".json,application/json" onChange={importFile} />
-      </label>
+    <div className="wrap">
+      <div className="page-head">
+        <h1>My CVs</h1>
+        <label className="btn file-btn">
+          Import JSON
+          <input className="visually-hidden" type="file" accept=".json,application/json" onChange={importFile} />
+        </label>
+      </div>
       {error && <p role="alert">{error}</p>}
       {cvs.length === 0 ? (
-        <p>No saved CVs yet.</p>
+        <div className="empty">
+          <p>No saved CVs yet. Create one, or import a JSON backup.</p>
+          <Link className="btn btn-primary" to="/">Choose a template</Link>
+        </div>
       ) : (
-        <ul className="list">
-          {[...cvs].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).map((cv) => (
-            <li key={cv.id} className="card">
-              <strong>{cv.data.basics.name || 'Untitled'}</strong>
-              <div>{cv.templateId} · {new Date(cv.updatedAt).toLocaleString()}</div>
-              <div className="actions">
-                <Link to={`/editor/${cv.templateId}/${cv.id}`}>Edit</Link>
-                <button type="button" onClick={() => downloadCV(cv)}>Export JSON</button>
-                <button type="button" onClick={() => remove(cv)}>Delete</button>
-              </div>
-            </li>
-          ))}
+        <ul className="grid list">
+          {[...cvs].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).map((cv) => {
+            const template = getTemplate(cv.templateId);
+            const edit = `/editor/${cv.templateId}/${cv.id}`;
+            return (
+              <li key={cv.id} className="tile">
+                {template && (
+                  <Link to={edit} tabIndex={-1}><Thumbnail template={template} data={normalizeData(cv.data)} /></Link>
+                )}
+                <strong>{cv.data.basics.name || 'Untitled'}</strong>
+                <span className="muted">Saved {new Date(cv.updatedAt).toLocaleString()}</span>
+                <div className="actions">
+                  <Link className="btn btn-primary" to={edit}>Edit</Link>
+                  <button type="button" className="btn" onClick={() => downloadCV(cv)}>Export JSON</button>
+                  <button type="button" className="btn btn-danger" onClick={() => remove(cv)}>Delete</button>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
-    </>
+    </div>
   );
 }

@@ -24,3 +24,4 @@
   .t01 h2, .t01 h3, .t01-head { break-after: avoid; }
   .t01-head, .t01 li, .t01-keep, .t01-ruled:not(:has(.t01-head)) .t01-item { break-inside: avoid; }
 }
+.t01 h1, .t01 h2, .t01 h3 { font-family: inherit; letter-spacing: normal; }

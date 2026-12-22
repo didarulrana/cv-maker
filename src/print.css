@@ -4,9 +4,11 @@
 @media print {
   html, body { margin: 0; background: #fff; }
   body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .topbar, .toolbar, .tabs, .editor > form { display: none !important; }
-  .page { max-width: none; margin: 0; padding: 0; }
+  .topbar, .footer, .toolbar, .tabs, .editor > form { display: none !important; }
+  main { min-height: 0; }
+  .wrap { max-width: none; margin: 0; padding: 0; }
   .editor { display: block; }
-  .preview { display: block !important; overflow: visible; }
+  .editor > .preview { display: block !important; position: static; max-height: none; overflow: visible; padding: 0; background: none; }
   .preview-scale { zoom: 1 !important; }
+  .editor .preview-scale > * { box-shadow: none; }
 }

@@ -1,4 +1,4 @@
-import { NavLink, Route, Routes, useParams } from 'react-router-dom';
+import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import Gallery from './pages/Gallery.jsx';
 import Editor from './pages/Editor.jsx';
 import MyCVs from './pages/MyCVs.jsx';
@@ -13,13 +13,13 @@ export default function App() {
   return (
     <>
       <header className="topbar">
-        <strong>CV Maker</strong>
+        <Link to="/" className="brand">CV Maker</Link>
         <nav>
           <NavLink to="/" end>Templates</NavLink>
           <NavLink to="/my-cvs">My CVs</NavLink>
         </nav>
       </header>
-      <main className="page">
+      <main>
         <Routes>
           <Route path="/" element={<Gallery />} />
           <Route path="/editor/:templateId/:cvId?" element={<EditorRoute />} />
@@ -27,6 +27,7 @@ export default function App() {
           <Route path="*" element={<Gallery />} />
         </Routes>
       </main>
+      <footer className="footer">Your CVs are saved only in this browser. Export JSON to keep a backup.</footer>
     </>
   );
 }
