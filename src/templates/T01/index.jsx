@@ -84,7 +84,7 @@ export default function T01({ data }) {
               <div className="t01-row t01-blue"><span>{c.issuer}</span><span>{c.year}</span></div>
             </>
           )} />
-          <Section title="LANGUAGES" as="ul" items={data.languages} render={(l) => (
+          <Section title="LANGUAGES" as="ul" className="t01-keep" items={data.languages} render={(l) => (
             <>{l.name}{text(l.level) && ` (${text(l.level)})`}</>
           )} />
           <Section title="REFERENCE" as="ol" className="t01-ruled" items={data.references} render={(r) => (
@@ -99,17 +99,19 @@ export default function T01({ data }) {
         <div>
           <Section title="EXPERIENCE" className="t01-ruled" items={data.experience} render={(e) => (
             <>
-              <h3 className="t01-role">{e.role}</h3>
-              <div className="t01-org">{e.company}</div>
-              <div className="t01-row">
-                <span>{join([e.start, e.end], ' – ')}</span>
-                <span>{e.location}</span>
+              <div className="t01-head">
+                <h3 className="t01-role">{e.role}</h3>
+                <div className="t01-org">{e.company}</div>
+                <div className="t01-row">
+                  <span>{join([e.start, e.end], ' – ')}</span>
+                  <span>{e.location}</span>
+                </div>
+                {text(e.desc) && <div>{e.desc}</div>}
               </div>
-              {text(e.desc) && <div>{e.desc}</div>}
               <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
             </>
           )} />
-          <Section title="TECHNICAL SKILLS" as="ul" items={data.skills} render={skill} />
+          <Section title="TECHNICAL SKILLS" as="ul" className="t01-keep" items={data.skills} render={skill} />
           <Section title="PROJECTS" className="t01-ruled" items={data.projects} render={(p) => (
             <>
               <h3>{p.name}</h3>

@@ -18,3 +18,9 @@
 .t01-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6pt; }
 .t01-ruled .t01-item + .t01-item { margin-top: 5pt; padding-top: 5pt; border-top: 1px dashed #000; }
 .t01 ol .t01-item { padding-left: 2pt; }
+
+@media print {
+  .t01 { width: auto; min-height: 0; margin: 0; padding: 0; }
+  .t01 h2, .t01 h3, .t01-head { break-after: avoid; }
+  .t01-head, .t01 li, .t01-keep, .t01-ruled:not(:has(.t01-head)) .t01-item { break-inside: avoid; }
+}

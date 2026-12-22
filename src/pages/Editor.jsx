@@ -4,6 +4,7 @@ import CVForm from '../components/CVForm.jsx';
 import Preview from '../components/Preview.jsx';
 import { downloadCV } from '../components/download.js';
 import { createCV, normalizeData } from '../core/schema.js';
+import { exportPDF } from '../services/export.js';
 import { getCV, saveCV } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
 
@@ -15,6 +16,7 @@ export default function Editor() {
   const [cv, setCV] = useState(() => (cvId ? null : createCV(templateId)));
   const [status, setStatus] = useState(state?.saved ? 'Saved' : '');
   const [dirty, setDirty] = useState(false);
+  const [tab, setTab] = useState('form');
 
   useEffect(() => {
     if (!cvId) return;
@@ -55,10 +57,18 @@ export default function Editor() {
     <>
       <div className="actions toolbar">
         <button type="button" onClick={save}>Save</button>
+        <button type="button" onClick={() => exportPDF(`CV ${cv.data.basics.name}`.trim())}>Save PDF</button>
         <button type="button" onClick={() => downloadCV(cv)}>Export JSON</button>
         <span role="status">{status}</span>
       </div>
-      <div className="editor">
+      <div className="tabs">
+        {['form', 'preview'].map((name) => (
+          <button key={name} type="button" aria-pressed={tab === name} onClick={() => setTab(name)}>
+            {name === 'form' ? 'Form' : 'Preview'}
+          </button>
+        ))}
+      </div>
+      <div className={`editor show-${tab}`}>
         <CVForm data={cv.data} onChange={change} />
         <Preview template={template} data={cv.data} />
       </div>

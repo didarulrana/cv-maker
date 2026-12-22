@@ -1,5 +1,5 @@
 # STATUS
-DONE: step 1, step 2, step 3 (design -> T01)
-NEXT: step 4 (print/PDF, mobile)
-Changed: templates/T01/, core/schema.js, components/CVForm.jsx, package.json + lock
-Added optional fields: experience.location/desc, education.location
+DONE: step 1, 2, 3, 4 (Save PDF, A4 breaks, mobile tabs)
+NEXT: step 5 (new template from attached design)
+Changed: services/export.js, print.css (new), components/Preview.jsx, pages/Editor.jsx, T01/
+Open: turn off "Headers and footers" in the print dialog

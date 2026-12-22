@@ -1,0 +1,12 @@
+/* Only the CV prints. Templates add their own page-break rules. */
+@page { size: A4; margin: 8mm; }
+
+@media print {
+  html, body { margin: 0; background: #fff; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .topbar, .toolbar, .tabs, .editor > form { display: none !important; }
+  .page { max-width: none; margin: 0; padding: 0; }
+  .editor { display: block; }
+  .preview { display: block !important; overflow: visible; }
+  .preview-scale { zoom: 1 !important; }
+}
