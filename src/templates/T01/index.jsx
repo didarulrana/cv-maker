@@ -121,6 +121,15 @@ export default function T01({ data }) {
           )} />
         </div>
       </div>
+        <Section title="PERSONAL INFORMATION" className="t01-personal" items={data.personal || []} render={(p) => (
+          <><strong>{p.label}</strong><span>:</span><span>{p.value}</span></>
+        )} />
+        <Section title="DECLARATION" className="t01-declaration" items={[basics.declaration || '']} render={(d) => (
+          <>
+            <p>{d}</p>
+            <div className="t01-sign"><strong>Date:</strong><strong>Signature:</strong></div>
+          </>
+        )} />
     </article>
   );
 }

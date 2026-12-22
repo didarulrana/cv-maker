@@ -25,3 +25,6 @@
   .t01-head, .t01 li, .t01-keep, .t01-ruled:not(:has(.t01-head)) .t01-item { break-inside: avoid; }
 }
 .t01 h1, .t01 h2, .t01 h3 { font-family: inherit; letter-spacing: normal; }
+.t01-personal .t01-item { display: grid; grid-template-columns: 36mm 3mm minmax(0, 1fr); margin-top: 1pt; }
+.t01-sign { display: flex; justify-content: space-between; margin-top: 14mm; }
+@media print { .t01-declaration, .t01-personal .t01-item { break-inside: avoid; } }
