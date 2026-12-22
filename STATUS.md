@@ -1,5 +1,5 @@
 # STATUS
-DONE: step 1, 2, 3, 4, website design, fix (sample text, preview zoom)
-NEXT: step 5 (new template from attached design)
-Changed: components/Preview.jsx, pages/Editor.jsx, index.css, print.css
+DONE: step 1-5, website design, fix (sample text, zoom); templates T01, T02
+NEXT: step 5 again (next design) or step 6 (portfolio link)
+Changed: src/templates/T02/ (new)
 Open: not tested on a real phone
