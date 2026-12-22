@@ -14,13 +14,16 @@ const sections = [
   ['experience', 'Experience', [
     { key: 'role', label: 'Role' },
     { key: 'company', label: 'Company' },
+    { key: 'location', label: 'Location' },
     { key: 'start', label: 'Start' },
     { key: 'end', label: 'End' },
+    { key: 'desc', label: 'About the company' },
     { key: 'bullets', label: 'Responsibilities', lines: true },
   ]],
   ['education', 'Education', [
     { key: 'degree', label: 'Degree' },
     { key: 'school', label: 'School' },
+    { key: 'location', label: 'Location' },
     { key: 'start', label: 'Start' },
     { key: 'end', label: 'End' },
     { key: 'result', label: 'Result' },

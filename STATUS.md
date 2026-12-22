@@ -1,7 +1,5 @@
 # STATUS
-DONE: step 1 (setup, deploy), step 2 (full form, repeat entries, save, JSON export/import)
-NEXT: step 3 (attached design -> T01)
-New: src/components/{CVForm,Field,RepeatList,PhotoField}.jsx, components/download.js
-Changed: App.jsx, index.css, core/schema.js, services/storage.js, pages/{Editor,MyCVs}.jsx, T01/
-Removed: src/core/sample.js
-Open: print/PDF and mobile tabs come in step 4
+DONE: step 1, step 2, step 3 (design -> T01)
+NEXT: step 4 (print/PDF, mobile)
+Changed: templates/T01/, core/schema.js, components/CVForm.jsx, package.json + lock
+Added optional fields: experience.location/desc, education.location

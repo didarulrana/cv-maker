@@ -3,8 +3,8 @@ export const SCHEMA_VERSION = 1;
 export function createEmptyData() {
   return {
     basics: { name: '', title: '', email: '', phone: '', address: '', links: [], photo: '', summary: '' },
-    experience: [], // { role, company, start, end, bullets[] }
-    education: [], // { degree, school, start, end, result }
+    experience: [], // { role, company, location, start, end, desc, bullets[] }
+    education: [], // { degree, school, location, start, end, result }
     skills: [],
     languages: [], // { name, level }
     projects: [], // { name, desc, link }
