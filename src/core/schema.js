@@ -23,3 +23,15 @@ export function createCV(templateId, data = createEmptyData()) {
     updatedAt: new Date().toISOString(),
   };
 }
+
+// Fills missing fields so old or imported CVs never break the form or templates.
+export function normalizeData(data = {}) {
+  const empty = createEmptyData();
+  const result = { basics: { ...empty.basics, ...data.basics } };
+  if (!Array.isArray(result.basics.links)) result.basics.links = [];
+  for (const key of Object.keys(empty)) {
+    if (key !== 'basics') result[key] = Array.isArray(data[key]) ? data[key] : [];
+  }
+  result.experience = result.experience.map((e) => ({ ...e, bullets: Array.isArray(e?.bullets) ? e.bullets : [] }));
+  return result;
+}

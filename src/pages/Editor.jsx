@@ -1,15 +1,67 @@
-import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import CVForm from '../components/CVForm.jsx';
 import Preview from '../components/Preview.jsx';
-import { createSampleData } from '../core/sample.js';
+import { downloadCV } from '../components/download.js';
+import { createCV, normalizeData } from '../core/schema.js';
+import { getCV, saveCV } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
 
 export default function Editor() {
-  const { templateId } = useParams();
+  const { templateId, cvId } = useParams();
+  const { state } = useLocation();
+  const navigate = useNavigate();
   const template = getTemplate(templateId);
-  const [data] = useState(createSampleData);
+  const [cv, setCV] = useState(() => (cvId ? null : createCV(templateId)));
+  const [status, setStatus] = useState(state?.saved ? 'Saved' : '');
+  const [dirty, setDirty] = useState(false);
+
+  useEffect(() => {
+    if (!cvId) return;
+    getCV(cvId).then((found) =>
+      found ? setCV({ ...found, data: normalizeData(found.data) }) : setStatus('CV not found'),
+    );
+  }, [cvId]);
+
+  useEffect(() => {
+    if (!dirty) return undefined;
+    const warn = (e) => e.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
 
   if (!template) return <p>Template not found.</p>;
+  if (!cv) return <p>{status || 'Loading...'}</p>;
 
-  return <Preview template={template} data={data} />;
+  function change(data) {
+    setCV({ ...cv, data });
+    setDirty(true);
+    setStatus('Unsaved changes');
+  }
+
+  async function save() {
+    try {
+      const saved = await saveCV({ ...cv, templateId });
+      setCV(saved);
+      setDirty(false);
+      setStatus('Saved');
+      if (!cvId) navigate(`/editor/${templateId}/${saved.id}`, { replace: true, state: { saved: true } });
+    } catch {
+      setStatus('Save failed: browser storage is full or blocked');
+    }
+  }
+
+  return (
+    <>
+      <div className="actions toolbar">
+        <button type="button" onClick={save}>Save</button>
+        <button type="button" onClick={() => downloadCV(cv)}>Export JSON</button>
+        <span role="status">{status}</span>
+      </div>
+      <div className="editor">
+        <CVForm data={cv.data} onChange={change} />
+        <Preview template={template} data={cv.data} />
+      </div>
+    </>
+  );
 }

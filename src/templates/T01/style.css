@@ -2,3 +2,5 @@
 .t01 h1 { margin: 0; font-size: 24pt; }
 .t01 h2 { font-size: 12pt; text-transform: uppercase; border-bottom: 1px solid #111827; }
 .t01-contact { color: #4b5563; }
+.t01-photo { float: right; width: 30mm; height: 30mm; object-fit: cover; }
+.t01 { overflow-wrap: anywhere; }

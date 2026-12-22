@@ -1,0 +1,38 @@
+import Field, { LinesField } from './Field.jsx';
+
+export default function RepeatList({ title, fields, items, onChange }) {
+  const update = (index, key, value) =>
+    onChange(items.map((item, i) => (i === index ? { ...item, [key]: value } : item)));
+
+  const move = (index, step) => {
+    const next = [...items];
+    [next[index], next[index + step]] = [next[index + step], next[index]];
+    onChange(next);
+  };
+
+  const add = () =>
+    onChange([...items, Object.fromEntries(fields.map((f) => [f.key, f.lines ? [] : '']))]);
+
+  return (
+    <fieldset>
+      <legend>{title}</legend>
+      {items.map((item, index) => (
+        <div className="entry" key={index}>
+          {fields.map((f) =>
+            f.lines ? (
+              <LinesField key={f.key} label={f.label} value={item[f.key]} onChange={(v) => update(index, f.key, v)} />
+            ) : (
+              <Field key={f.key} label={f.label} value={item[f.key]} onChange={(v) => update(index, f.key, v)} />
+            ),
+          )}
+          <div className="actions">
+            <button type="button" disabled={index === 0} onClick={() => move(index, -1)}>Up</button>
+            <button type="button" disabled={index === items.length - 1} onClick={() => move(index, 1)}>Down</button>
+            <button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))}>Remove</button>
+          </div>
+        </div>
+      ))}
+      <button type="button" onClick={add}>+ Add</button>
+    </fieldset>
+  );
+}

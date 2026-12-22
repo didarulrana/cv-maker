@@ -1,5 +1,5 @@
 // NOW: localStorage. LATER: Supabase (keep the same function signatures).
-import { SCHEMA_VERSION } from '../core/schema.js';
+import { SCHEMA_VERSION, createCV, normalizeData } from '../core/schema.js';
 
 const KEY = 'cv-maker:cvs';
 
@@ -38,8 +38,13 @@ export async function exportJSON(cv) {
 }
 
 export async function importJSON(text) {
-  const cv = JSON.parse(text);
-  if (!cv?.data?.basics || !cv.templateId) throw new Error('Invalid CV file');
+  let cv;
+  try {
+    cv = JSON.parse(text);
+  } catch {
+    throw new Error('This is not a JSON file');
+  }
+  if (!cv?.data?.basics || typeof cv.templateId !== 'string') throw new Error('Invalid CV file');
   if (cv.schemaVersion > SCHEMA_VERSION) throw new Error('CV file is from a newer version');
-  return saveCV({ ...cv, id: crypto.randomUUID(), ownerId: 'guest' });
+  return saveCV(createCV(cv.templateId, normalizeData(cv.data)));
 }
