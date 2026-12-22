@@ -2,6 +2,7 @@ import Field, { LinesField } from './Field.jsx';
 import PersonalFields from './PersonalFields.jsx';
 import PhotoField from './PhotoField.jsx';
 import RepeatList from './RepeatList.jsx';
+import { hasField } from '../core/fields.js';
 
 const basicsFields = [
   ['name', 'Full name'],
@@ -51,7 +52,9 @@ const sections = [
   ]],
 ];
 
-export default function CVForm({ data, onChange }) {
+export default function CVForm({ data, fields: allowed, onChange }) {
+  const has = (section, key) => hasField(allowed, section, key);
+  const hasSection = (section) => !allowed || Boolean(allowed[section]);
   const setBasics = (key, value) => onChange({ ...data, basics: { ...data.basics, [key]: value } });
   const set = (key, value) => onChange({ ...data, [key]: value });
 
@@ -59,25 +62,39 @@ export default function CVForm({ data, onChange }) {
     <form onSubmit={(e) => e.preventDefault()}>
       <fieldset>
         <legend>Basics</legend>
-        {basicsFields.map(([key, label, type]) => (
+        {basicsFields.filter(([key]) => has('basics', key)).map(([key, label, type]) => (
           <Field key={key} label={label} type={type} value={data.basics[key]} onChange={(v) => setBasics(key, v)} />
         ))}
-        <LinesField label="Links" value={data.basics.links} onChange={(v) => setBasics('links', v)} />
-        <PhotoField value={data.basics.photo} onChange={(v) => setBasics('photo', v)} />
-        <Field label="Summary" multiline value={data.basics.summary} onChange={(v) => setBasics('summary', v)} />
+        {has('basics', 'links') && (
+          <LinesField label="Links" value={data.basics.links} onChange={(v) => setBasics('links', v)} />
+        )}
+        {has('basics', 'photo') && <PhotoField value={data.basics.photo} onChange={(v) => setBasics('photo', v)} />}
+        {has('basics', 'summary') && (
+          <Field label="Summary" multiline value={data.basics.summary} onChange={(v) => setBasics('summary', v)} />
+        )}
       </fieldset>
-      <fieldset>
-        <legend>Skills</legend>
-        <LinesField label="Skills" value={data.skills} onChange={(v) => set('skills', v)} />
-      </fieldset>
-      {sections.map(([key, title, fields]) => (
-        <RepeatList key={key} title={title} fields={fields} items={data[key]} onChange={(v) => set(key, v)} />
+      {hasSection('skills') && (
+        <fieldset>
+          <legend>Skills</legend>
+          <LinesField label="Skills" value={data.skills} onChange={(v) => set('skills', v)} />
+        </fieldset>
+      )}
+      {sections.filter(([key]) => hasSection(key)).map(([key, title, list]) => (
+        <RepeatList
+          key={key}
+          title={title}
+          fields={list.filter((f) => has(key, f.key))}
+          items={data[key]}
+          onChange={(v) => set(key, v)}
+        />
       ))}
-      <PersonalFields items={data.personal} onChange={(v) => set('personal', v)} />
-      <fieldset>
-        <legend>Declaration</legend>
-        <Field label="Declaration text" multiline value={data.basics.declaration} onChange={(v) => setBasics('declaration', v)} />
-      </fieldset>
+      {hasSection('personal') && <PersonalFields items={data.personal} onChange={(v) => set('personal', v)} />}
+      {has('basics', 'declaration') && (
+        <fieldset>
+          <legend>Declaration</legend>
+          <Field label="Declaration text" multiline value={data.basics.declaration} onChange={(v) => setBasics('declaration', v)} />
+        </fieldset>
+      )}
     </form>
   );
 }

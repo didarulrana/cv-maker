@@ -1,6 +1,15 @@
 import './style.css';
 
-export const meta = { id: 'T02', name: 'Green Profile', tier: 'free' };
+export const meta = { id: 'T02', name: 'Green Profile', tier: 'free',
+  // Only what the original design has.
+  fields: {
+    basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary'],
+    experience: ['role', 'company', 'start', 'end', 'desc', 'bullets'],
+    education: ['degree', 'school', 'start', 'end'],
+    skills: true,
+    references: ['name', 'role', 'email', 'phone'],
+  },
+};
 
 const text = (value) => (value || '').trim();
 const join = (parts, sep) => parts.map(text).filter(Boolean).join(sep);
@@ -130,20 +139,11 @@ export default function T02({ data }) {
             <div className="t02-muted">{join([c.issuer, c.year], ', ')}</div>
           </>
         )} />
-        <Section title="Personal Information" className="t02-personal" items={data.personal || []} render={(p) => (
-          <><strong>{p.label}</strong><span>:</span><span>{p.value}</span></>
-        )} />
         <Section title="References" className="t02-refs" items={data.references} render={(r) => (
           <>
             <h3>{r.name}</h3>
             <div className="t02-muted">{r.role}</div>
             {text(r.contact).split(',').map((line, i) => <div key={i}>{line.trim()}</div>)}
-          </>
-        )} />
-        <Section title="Declaration" className="t02-declaration" items={[basics.declaration || '']} render={(d) => (
-          <>
-            <p>{d}</p>
-            <div className="t02-sign"><strong>Date:</strong><strong>Signature:</strong></div>
           </>
         )} />
       </div>

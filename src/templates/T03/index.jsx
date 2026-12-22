@@ -3,7 +3,18 @@ import '@fontsource/carlito/400-italic.css';
 import '@fontsource/carlito/700.css';
 import './style.css';
 
-export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free' };
+export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free',
+  // Only what the original design has.
+  fields: {
+    basics: ['name', 'title', 'email', 'phone', 'address', 'photo', 'summary', 'declaration'],
+    experience: ['role', 'company', 'location', 'start', 'end', 'bullets'],
+    education: ['degree', 'school', 'end', 'result'],
+    skills: true,
+    personal: true,
+    languages: ['name', 'level'],
+    references: ['name', 'role', 'email', 'phone'],
+  },
+};
 
 const text = (value) => (value || '').trim();
 const join = (parts, sep) => parts.map(text).filter(Boolean).join(sep);

@@ -2,7 +2,18 @@ import '@fontsource/carlito/400.css';
 import '@fontsource/carlito/700.css';
 import './style.css';
 
-export const meta = { id: 'T01', name: 'Classic Two Column', tier: 'free' };
+export const meta = { id: 'T01', name: 'Classic Two Column', tier: 'free',
+  // Only what the original design has.
+  fields: {
+    basics: ['name', 'email', 'phone', 'address', 'links', 'photo', 'summary'],
+    experience: ['role', 'company', 'location', 'start', 'end', 'desc', 'bullets'],
+    education: ['degree', 'school', 'location', 'start', 'end', 'result'],
+    certifications: ['name', 'issuer', 'year'],
+    skills: true,
+    languages: ['name', 'level'],
+    references: ['name', 'role', 'email', 'phone'],
+  },
+};
 
 const text = (value) => (value || '').trim();
 const join = (parts, sep) => parts.map(text).filter(Boolean).join(sep);
@@ -121,15 +132,6 @@ export default function T01({ data }) {
           )} />
         </div>
       </div>
-        <Section title="PERSONAL INFORMATION" className="t01-personal" items={data.personal || []} render={(p) => (
-          <><strong>{p.label}</strong><span>:</span><span>{p.value}</span></>
-        )} />
-        <Section title="DECLARATION" className="t01-declaration" items={[basics.declaration || '']} render={(d) => (
-          <>
-            <p>{d}</p>
-            <div className="t01-sign"><strong>Date:</strong><strong>Signature:</strong></div>
-          </>
-        )} />
     </article>
   );
 }

@@ -37,6 +37,3 @@
   .t02 h2, .t02 h3, .t02-head { break-after: avoid; }
   .t02-head, .t02 li, .t02-skills, .t02-refs, .t02-contacts, .t02 aside .t02-item { break-inside: avoid; }
 }
-.t02-personal .t02-item { display: grid; grid-template-columns: 36mm 3mm minmax(0, 1fr); margin-top: 1pt; }
-.t02-sign { display: flex; justify-content: space-between; margin-top: 14mm; }
-@media print { .t02-declaration, .t02-personal .t02-item { break-inside: avoid; } }

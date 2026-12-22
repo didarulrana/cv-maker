@@ -70,7 +70,7 @@ export default function Editor() {
         ))}
       </div>
       <div className={`editor show-${tab}`}>
-        <CVForm data={cv.data} onChange={change} />
+        <CVForm data={cv.data} fields={template.fields} onChange={change} />
         <Preview template={template} data={cv.data} editing />
       </div>
     </div>
