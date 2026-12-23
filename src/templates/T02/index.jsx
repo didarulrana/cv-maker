@@ -2,6 +2,7 @@ import './style.css';
 
 export const meta = { id: 'T02', name: 'Green Profile', tier: 'free',
   // Only what the original design has.
+  columns: 2,
   fields: {
     basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary'],
     experience: ['role', 'company', 'start', 'end', 'desc', 'bullets'],

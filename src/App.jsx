@@ -2,10 +2,12 @@ import { Route, Routes, useParams } from 'react-router-dom';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import About from './pages/About.jsx';
+import AtsTool from './pages/AtsTool.jsx';
 import Contact from './pages/Contact.jsx';
 import PassportTool from './pages/PassportTool.jsx';
 import PhotoTool from './pages/PhotoTool.jsx';
 import Privacy from './pages/Privacy.jsx';
+import SummaryTool from './pages/SummaryTool.jsx';
 import Gallery from './pages/Gallery.jsx';
 import useSmoothLocation from './components/useSmoothLocation.js';
 import Editor from './pages/Editor.jsx';
@@ -35,6 +37,8 @@ export default function App() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/tools/photo" element={<PhotoTool />} />
             <Route path="/tools/passport" element={<PassportTool />} />
+            <Route path="/tools/ats" element={<AtsTool />} />
+            <Route path="/tools/summary" element={<SummaryTool />} />
             <Route path="*" element={<Gallery />} />
           </Routes>
         </div>

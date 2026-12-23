@@ -4,6 +4,7 @@ import './style.css';
 
 export const meta = { id: 'T01', name: 'Classic Two Column', tier: 'free',
   // Only what the original design has.
+  columns: 2,
   fields: {
     basics: ['name', 'email', 'phone', 'address', 'links', 'photo', 'summary'],
     experience: ['role', 'company', 'location', 'start', 'end', 'desc', 'bullets'],
