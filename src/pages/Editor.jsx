@@ -1,57 +1,104 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import CVForm from '../components/CVForm.jsx';
 import Preview from '../components/Preview.jsx';
 import { downloadCV } from '../components/download.js';
+import { cvText } from '../core/checks.js';
 import { createCV, normalizeData } from '../core/schema.js';
 import { exportPDF } from '../services/export.js';
 import { getCV, saveCV } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
 
-export default function Editor() {
+const AUTOSAVE_DELAY = 800; // ms after the last change
+const hasContent = (data) => Boolean(cvText(data).trim() || data.basics.photo);
+
+// draftKey keeps this editor mounted when a new CV gets its own URL.
+export default function Editor({ draftKey }) {
   const { templateId, cvId } = useParams();
-  const { state } = useLocation();
   const navigate = useNavigate();
   const template = getTemplate(templateId);
   const [cv, setCV] = useState(() => (cvId ? null : createCV(templateId)));
-  const [status, setStatus] = useState(state?.saved ? 'Saved' : '');
-  const [dirty, setDirty] = useState(false);
-  const [tab, setTab] = useState(state?.tab || 'form');
-  const [step, setStep] = useState(state?.step || 0);
+  const [status, setStatus] = useState('');
+  const [tab, setTab] = useState('form');
+  const [step, setStep] = useState(0);
+  const [createdId, setCreatedId] = useState(null);
+  const pending = useRef(null); // the CV waiting to be saved
+  const timer = useRef(0);
+  const stored = useRef(Boolean(cvId)); // is this CV in storage already?
+  const failed = useRef(false);
+
+  // Saves whatever is waiting. Uses only refs and setters, so it is safe to call late.
+  async function flush() {
+    clearTimeout(timer.current);
+    const next = pending.current;
+    if (!next) return;
+    pending.current = null;
+    try {
+      const saved = await saveCV(next);
+      stored.current = true;
+      failed.current = false;
+      setCV((current) => ({ ...current, updatedAt: saved.updatedAt }));
+      setCreatedId(saved.id);
+      if (!pending.current) setStatus('Saved');
+    } catch {
+      pending.current ??= next;
+      failed.current = true;
+      setStatus('Save failed: browser storage is full or blocked');
+    }
+  }
 
   useEffect(() => {
-    if (!cvId) return;
+    // A CV saved just now is already on screen; loading it again could drop new typing.
+    if (!cvId || cv?.id === cvId) return;
     getCV(cvId).then((found) =>
       found ? setCV({ ...found, data: normalizeData(found.data) }) : setStatus('CV not found'),
     );
   }, [cvId]);
 
+  // Leaving the editor, closing the tab or switching apps saves at once.
   useEffect(() => {
-    if (!dirty) return undefined;
-    const warn = (e) => e.preventDefault();
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [dirty]);
+    const onHide = () => document.visibilityState === 'hidden' && flush();
+    const onUnload = (event) => {
+      flush();
+      if (failed.current) event.preventDefault();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('beforeunload', onUnload);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('beforeunload', onUnload);
+      flush();
+    };
+  }, []);
+
+  // Give a newly saved CV its own URL, unless the user is already going elsewhere.
+  useEffect(() => {
+    if (createdId && !cvId && window.location.hash === `#/editor/${templateId}`) {
+      navigate(`/editor/${templateId}/${createdId}`, { replace: true, state: { draft: draftKey } });
+    }
+  }, [createdId]);
 
   if (!template) return <p className="wrap">Template not found.</p>;
   if (!cv) return <p className="wrap">{status || 'Loading...'}</p>;
 
   function change(data) {
-    setCV({ ...cv, data });
-    setDirty(true);
+    const next = { ...cv, templateId, data };
+    setCV(next);
+    clearTimeout(timer.current);
+    // A new CV is not stored until something is typed into it.
+    if (!stored.current && !hasContent(data)) {
+      pending.current = null;
+      setStatus('');
+      return;
+    }
+    pending.current = next;
     setStatus('Unsaved changes');
+    timer.current = setTimeout(flush, AUTOSAVE_DELAY);
   }
 
-  async function save() {
-    try {
-      const saved = await saveCV({ ...cv, templateId });
-      setCV(saved);
-      setDirty(false);
-      setStatus('Saved');
-      if (!cvId) navigate(`/editor/${templateId}/${saved.id}`, { replace: true, state: { saved: true, step, tab } });
-    } catch {
-      setStatus('Save failed: browser storage is full or blocked');
-    }
+  function save() {
+    pending.current = { ...cv, templateId };
+    flush();
   }
 
   return (

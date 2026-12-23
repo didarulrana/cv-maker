@@ -10,11 +10,14 @@ export default function useSmoothLocation() {
 
   useEffect(() => {
     if (location === shown) return;
+    // A new CV getting its own URL is the same page: no fade and no scroll.
+    const samePage = location.pathname === shown.pathname
+      || Boolean(location.state?.draft && location.pathname.startsWith(`${shown.pathname}/`));
     const update = () => {
       flushSync(() => setShown(location));
-      if (location.pathname !== shown.pathname) window.scrollTo({ top: 0, behavior: 'instant' });
+      if (!samePage) window.scrollTo({ top: 0, behavior: 'instant' });
     };
-    if (document.startViewTransition && location.pathname !== shown.pathname) {
+    if (document.startViewTransition && !samePage) {
       document.startViewTransition(update);
     } else {
       update();

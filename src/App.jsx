@@ -1,4 +1,4 @@
-import { Route, Routes, useParams } from 'react-router-dom';
+import { Route, Routes, useLocation, useParams } from 'react-router-dom';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import About from './pages/About.jsx';
@@ -17,8 +17,11 @@ import MyCVs from './pages/MyCVs.jsx';
 
 // Remounts the editor when the template or CV changes.
 function EditorRoute() {
-  const { templateId, cvId = 'new' } = useParams();
-  return <Editor key={`${templateId}/${cvId}`} />;
+  const { templateId, cvId } = useParams();
+  const { key, state } = useLocation();
+  // A new CV keeps the same key after its first save, so typing is not interrupted.
+  const draftKey = state?.draft || (cvId ? `${templateId}/${cvId}` : `${templateId}/new-${key}`);
+  return <Editor key={draftKey} draftKey={draftKey} />;
 }
 
 export default function App() {

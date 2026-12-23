@@ -2,26 +2,44 @@
 const STOP = new Set(('a an and are as at be been but by can candidate company do etc for from good has have having if in into is it its job '
   + 'knowledge may more must of on or other our position preferred required requirement requirements responsibilities role shall should skill '
   + 'skills strong such team than that the their them they this to under up us we well who will with within work working experience year years '
-  + 'you your ability able all also any both each including must need needs apply applicant applicants minimum least plus least').split(' '));
+  + 'you your ability able all also any both each including must need needs apply applicant applicants minimum least plus least '
+  + 'looking look seeking seek someone somebody anyone everyone join joining hiring hire wanted want ideal good great excellent '
+  + 'who whom whose what which where when how can could would there here about after before between into over per via '
+  + 'so not no yes very just only own same such other new use used using like help ll re ve').split(' '));
 
 // "IT" (the field) is kept apart from the word "it".
 const words = (text) =>
   (text.replace(/\bIT\b/g, 'i.t').toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}+#./-]*/gu) || []).map((w) => w.replace(/[./-]+$/, ''));
 
+// A light stemmer, so "managed networks" matches "manage" and "network".
+// Words with digits or symbols (C++, Node.js, i.t) are left as they are.
+export function stem(word) {
+  if (word.length < 4 || !/^[a-z]+$/.test(word)) return word;
+  let root = word.replace(/ies$|ied$/, 'y').replace(/(ss|ch|sh|x|zz)es$/, '$1').replace(/([^siu])s$/, '$1');
+  const cut = root.replace(/ing$|(?<!e)ed$/, '');
+  if (cut !== root && cut.length > 2 && /[aeiouy]/.test(cut)) root = cut.replace(/([bdgmnprt])\1$/, '$1');
+  return root.length > 3 ? root.replace(/e$/, '').replace(/ll$/, 'l') : root;
+}
+
+const STOP_STEMS = new Set([...STOP].map(stem));
+
 // The most repeated meaningful words of a job description.
 export function keywords(text, limit = 25) {
-  const count = new Map();
+  const found = new Map(); // stem -> the first spelling and how often it appears
   for (const word of words(text)) {
-    if (word.length < 2 || STOP.has(word) || /^\d+$/.test(word)) continue;
-    count.set(word, (count.get(word) || 0) + 1);
+    const root = stem(word);
+    if (word.length < 2 || STOP.has(word) || STOP_STEMS.has(root) || /^\d+$/.test(word)) continue;
+    const entry = found.get(root) || { word, count: 0 };
+    entry.count += 1;
+    found.set(root, entry);
   }
-  return [...count].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([word]) => word);
+  return [...found.values()].sort((a, b) => b.count - a.count).slice(0, limit).map((entry) => entry.word);
 }
 
 export function matchKeywords(cvText, jobText) {
-  const have = new Set(words(cvText).flatMap((w) => [w, ...w.split(/[/-]/)]));
+  const have = new Set(words(cvText).flatMap((w) => [w, ...w.split(/[/-]/)]).map(stem));
   const all = keywords(jobText);
-  return { found: all.filter((k) => have.has(k)), missing: all.filter((k) => !have.has(k)) };
+  return { found: all.filter((k) => have.has(stem(k))), missing: all.filter((k) => !have.has(stem(k))) };
 }
 
 // All visible text of a CV data object (the photo and settings are skipped).
@@ -37,12 +55,28 @@ export function cvText(value) {
 
 const check = (ok, good, bad) => ({ ok: Boolean(ok), text: ok ? good : bad });
 
+// Dates and year ranges such as "2019 - 2023" must not count as phone numbers.
+const DATES = /\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[./-]\d{1,2}[./-](?:19|20)\d{2}\b|(?<![+\d])\b(?:19|20)\d{2}[ \t]*(?:-|–|—|to)[ \t]*(?:19|20)\d{2}\b/g;
+
+export function hasPhone(text) {
+  const clean = text
+    .replace(/[০-৯]/g, (digit) => digit.charCodeAt(0) - 0x09e6) // Bangla digits
+    .replace(DATES, '|');
+  const candidates = clean.match(/\+?\(?\d[\d \t\u00a0().-]*\d/g) || [];
+  return candidates.some((candidate) => {
+    const groups = candidate.match(/\d+/g);
+    const length = groups.join('').length;
+    const allYears = groups.every((group) => /^(19|20)\d\d$/.test(group));
+    return !allYears && length >= (candidate.startsWith('+') ? 8 : 9) && length <= 15;
+  });
+}
+
 export function layoutChecks(text, { data, columns = 1 } = {}) {
   const count = words(text).length;
   const has = (pattern, list) => (data ? list?.length > 0 : pattern.test(text));
   const results = [
     check(/[^\s@]+@[^\s@]+\.[^\s@]+/.test(text), 'Email address found.', 'Add an email address.'),
-    check(/(\+?\d[\d\s()-]{8,}\d)/.test(text), 'Phone number found.', 'Add a phone number.'),
+    check(hasPhone(text), 'Phone number found.', 'Add a phone number.'),
     check(has(/experience|employment/i, data?.experience), 'Experience section found.', 'Add an Experience section (or projects and internships).'),
     check(has(/education/i, data?.education), 'Education section found.', 'Add an Education section.'),
     check(has(/skills/i, data?.skills?.filter((s) => s.trim())), 'Skills section found.', 'Add a Skills section.'),
