@@ -89,7 +89,7 @@ export default function CVForm({ data, fields: allowed, step, onStep, onChange }
   const form = useRef(null);
   const go = (next) => {
     onStep(next);
-    if (form.current.getBoundingClientRect().top < 0) form.current.scrollIntoView();
+    if (form.current.getBoundingClientRect().top < 130) form.current.scrollIntoView();
   };
 
   const repeat = sections.filter(([key]) => show(key));

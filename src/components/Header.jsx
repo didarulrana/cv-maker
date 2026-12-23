@@ -38,7 +38,6 @@ export default function Header() {
         <span />
       </button>
       <nav id="main-menu" className={open ? 'open' : ''}>
-        <button type="button" className="nav-item" onClick={toTemplates}>Templates</button>
         <div className="menu-group">
           <button type="button" className="nav-item" aria-expanded={toolsOpen} onClick={() => setToolsOpen(!toolsOpen)}>
             Career Tools ▾
@@ -55,10 +54,15 @@ export default function Header() {
             </div>
           )}
         </div>
+        <button type="button" className="nav-item" onClick={toTemplates}>Templates</button>
         <NavLink className="nav-item" to="/about" onClick={close}>About</NavLink>
         <NavLink className="nav-item" to="/contact" onClick={close}>Contact</NavLink>
-        <NavLink className="nav-item" to="/my-cvs" onClick={close}>My CVs</NavLink>
+        <NavLink className="nav-item mobile-only" to="/my-cvs" onClick={close}>My CVs</NavLink>
       </nav>
+      {/* Sign in will sit here later. */}
+      <div className="account">
+        <NavLink className="nav-item account-link" to="/my-cvs" onClick={close}>My CVs</NavLink>
+      </div>
     </header>
   );
 }

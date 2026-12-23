@@ -4,7 +4,18 @@ import Field from '../components/Field.jsx';
 import { FACEBOOK_URL } from '../core/config.js';
 import { canSendMessage, sendMessage } from '../services/contact.js';
 
-const empty = { name: '', email: '', message: '' };
+const empty = { name: '', email: '', subject: '', message: '' };
+
+const Info = ({ icon, label, title, children }) => (
+  <li className="info-card">
+    <span className="info-icon" aria-hidden="true">{icon}</span>
+    <div>
+      <span className="info-label">{label}</span>
+      <strong>{title}</strong>
+      <small>{children}</small>
+    </div>
+  </li>
+);
 
 export default function Contact() {
   const [ready, setReady] = useState(null);
@@ -20,7 +31,7 @@ export default function Contact() {
 
   async function submit(event) {
     event.preventDefault();
-    if (Object.values(form).some((v) => !v.trim())) {
+    if (['name', 'email', 'message'].some((key) => !form[key].trim())) {
       setStatus('Please fill in your name, email and message.');
       return;
     }
@@ -37,23 +48,38 @@ export default function Contact() {
   }
 
   return (
-    <div className="wrap prose">
-      <h1>Contact</h1>
-      <p>Questions, problems or a CV design you would like to see? Send a message.</p>
-      {FACEBOOK_URL && <p><a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Message us on Facebook</a></p>}
-      {ready === false && <p role="status">The email form is not set up yet.</p>}
-      {ready && (
-        <form className="card" onSubmit={submit}>
-          <Field label="Your name" value={form.name} onChange={set('name')} />
-          <Field label="Your email" type="email" value={form.email} onChange={set('email')} />
-          <Field label="Message" multiline value={form.message} onChange={set('message')} />
-          {/* Spam trap: people never see or tick this. */}
-          <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
-          <button type="submit" className="btn btn-primary" disabled={sending}>Send message</button>
-          <p role="status">{status}</p>
-          <p className="muted">Your message is delivered by Web3Forms. See the <Link to="/privacy">Privacy Policy</Link>.</p>
-        </form>
-      )}
+    <div className="wrap contact">
+      <section>
+        <span className="pill">Support and feedback</span>
+        <h1>Get in touch with us</h1>
+        <p className="muted">Have a question, a problem or a CV design you would like to see? Send us a message.</p>
+        <ul className="info-list">
+          {FACEBOOK_URL && (
+            <Info icon="f" label="Facebook" title={<a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Message us</a>}>
+              Opens in a new tab.
+            </Info>
+          )}
+          <Info icon="✉" label="Email support" title="Use the message form">We reply to the email address you give.</Info>
+          <Info icon="◷" label="Response time" title="As soon as we can">CV Maker is run by one person.</Info>
+          <Info icon="⌖" label="Based in" title="Dhaka, Bangladesh">Made for job seekers.</Info>
+        </ul>
+        <p className="privacy-note">We use your details only to reply. No newsletters.</p>
+      </section>
+      <form className="card contact-form" onSubmit={submit}>
+        <h2>Send us a message</h2>
+        <p className="muted">Fill in the form below.</p>
+        <div className="pair">
+          <Field label="Name" placeholder="Your name" value={form.name} onChange={set('name')} />
+          <Field label="Email" type="email" placeholder="you@example.com" value={form.email} onChange={set('email')} />
+        </div>
+        <Field label="Subject" placeholder="How can we help?" value={form.subject} onChange={set('subject')} />
+        <Field label="Message" multiline placeholder="Type your message here." value={form.message} onChange={set('message')} />
+        {/* Spam trap: people never see or tick this. */}
+        <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
+        <button type="submit" className="btn btn-primary btn-wide" disabled={!ready || sending}>Send message</button>
+        <p role="status">{ready === false ? 'The email form is not set up yet.' : status}</p>
+        <p className="muted">Your message is delivered by Web3Forms. See the <Link to="/privacy">Privacy Policy</Link>.</p>
+      </form>
     </div>
   );
 }

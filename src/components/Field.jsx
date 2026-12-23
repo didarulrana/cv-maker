@@ -1,11 +1,11 @@
-export default function Field({ label, value = '', onChange, multiline, type = 'text' }) {
+export default function Field({ label, value = '', onChange, multiline, type = 'text', placeholder }) {
   return (
     <label className="field">
       <span>{label}</span>
       {multiline ? (
-        <textarea rows="4" value={value} onChange={(e) => onChange(e.target.value)} />
+        <textarea rows="4" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
       ) : (
-        <input type={type} value={value} onChange={(e) => onChange(e.target.value)} />
+        <input type={type} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
       )}
     </label>
   );
