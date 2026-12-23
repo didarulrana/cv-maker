@@ -1,6 +1,6 @@
 # STATUS
-DONE: step 1-6, website design, fixes, template View, A, B
+DONE: step 1-6, website design, fixes, template View, A, B, C
 Templates: T01, T02, T03
-NEXT: C, D, E; then T04
-Changed: CVForm, CountryStamps, core/countries, Preview, Editor, Gallery, schema, index.css
-Open: not tested on a real phone
+NEXT: D, E; then T04
+Changed: About, Contact, Privacy, services/contact, core/config, App
+Open: add Facebook link + Web3Forms key in src/core/config.js; old phone number in git history

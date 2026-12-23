@@ -1,7 +1,9 @@
 import { Route, Routes, useParams } from 'react-router-dom';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
-import ComingSoon from './pages/ComingSoon.jsx';
+import About from './pages/About.jsx';
+import Contact from './pages/Contact.jsx';
+import Privacy from './pages/Privacy.jsx';
 import Gallery from './pages/Gallery.jsx';
 import useSmoothLocation from './components/useSmoothLocation.js';
 import Editor from './pages/Editor.jsx';
@@ -26,9 +28,9 @@ export default function App() {
             <Route path="/" element={<Gallery />} />
             <Route path="/editor/:templateId/:cvId?" element={<EditorRoute />} />
             <Route path="/my-cvs" element={<MyCVs />} />
-            <Route path="/about" element={<ComingSoon title="About" />} />
-            <Route path="/contact" element={<ComingSoon title="Contact" />} />
-            <Route path="/privacy" element={<ComingSoon title="Privacy Policy" />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<Gallery />} />
           </Routes>
         </div>

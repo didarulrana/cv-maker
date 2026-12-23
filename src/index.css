@@ -123,6 +123,9 @@ fieldset button:disabled { opacity: .4; cursor: default; }
 .progress-bar button.done { background-image: linear-gradient(var(--brand), var(--brand)); }
 .step-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .step-nav .btn:disabled { opacity: .4; cursor: default; }
+.prose { max-width: 720px; min-height: 60vh; }
+.prose h2 { margin-top: 28px; font-size: 19px; }
+.card { padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 @media screen and (max-width: 800px) {
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 36px; }
   .sample-card { justify-self: center; min-height: 0; }
