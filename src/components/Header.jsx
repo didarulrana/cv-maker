@@ -1,0 +1,64 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { tools } from '../core/tools.js';
+
+export default function Header() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false); // mobile menu
+  const [toolsOpen, setToolsOpen] = useState(false);
+
+  const close = () => {
+    setOpen(false);
+    setToolsOpen(false);
+  };
+  useEffect(close, [pathname]);
+
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && close();
+    const onClick = (e) => !e.target.closest('.topbar') && close();
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('click', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('click', onClick);
+    };
+  }, []);
+
+  // HashRouter owns the URL hash, so the section is passed as navigation state.
+  const toTemplates = () => {
+    close();
+    navigate('/', { state: { section: 'templates' } });
+  };
+
+  return (
+    <header className="topbar">
+      <Link to="/" className="brand" onClick={close}>CV Maker</Link>
+      <button type="button" className="burger" aria-label="Menu" aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>
+        <span />
+      </button>
+      <nav id="main-menu" className={open ? 'open' : ''}>
+        <button type="button" className="nav-item" onClick={toTemplates}>Templates</button>
+        <div className="menu-group">
+          <button type="button" className="nav-item" aria-expanded={toolsOpen} onClick={() => setToolsOpen(!toolsOpen)}>
+            Career Tools ▾
+          </button>
+          {toolsOpen && (
+            <div className="submenu">
+              {tools.map((t) =>
+                t.ready ? (
+                  <Link key={t.path} to={t.path} onClick={close}>{t.name}</Link>
+                ) : (
+                  <span key={t.path}>{t.name} <small>Coming soon</small></span>
+                ),
+              )}
+            </div>
+          )}
+        </div>
+        <NavLink className="nav-item" to="/about" onClick={close}>About</NavLink>
+        <NavLink className="nav-item" to="/contact" onClick={close}>Contact</NavLink>
+        <NavLink className="nav-item" to="/my-cvs" onClick={close}>My CVs</NavLink>
+      </nav>
+    </header>
+  );
+}

@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import TemplateViewer from '../components/TemplateViewer.jsx';
 import Thumbnail from '../components/Thumbnail.jsx';
 import { demoData } from '../core/demo.js';
-import { showcaseData } from '../core/showcase.js';
+import { tools } from '../core/tools.js';
 import { templates } from '../templates/registry.js';
 
 const steps = [
@@ -16,6 +16,14 @@ export default function Gallery() {
   const list = useRef(null);
   const first = templates[0];
   const [viewing, setViewing] = useState(null);
+  const { state, key } = useLocation();
+  const scrollToTemplates = () => list.current.scrollIntoView({ behavior: 'smooth' });
+
+  useEffect(() => {
+    if (state?.section !== 'templates') return undefined;
+    const timer = setTimeout(scrollToTemplates, 60);
+    return () => clearTimeout(timer);
+  }, [state, key]);
 
   return (
     <>
@@ -23,19 +31,40 @@ export default function Gallery() {
         <div className="hero-inner">
           <div className="hero-copy">
             <h1>Your CV, ready to send today</h1>
-            <p>Fill in one form, watch the page take shape, and save it as a PDF. Free, with no sign-up.</p>
+            <p>Write once, get the CV format for the country you need.</p>
+            <ul className="stamps" aria-label="Country formats">
+              {['Bangladesh', 'Europe', 'Middle East', 'USA'].map((c) => <li key={c}>{c}</li>)}
+            </ul>
             <div className="actions">
               {first && <Link className="btn btn-accent" to={`/editor/${first.id}`}>Create my CV</Link>}
-              <button type="button" className="btn btn-ghost" onClick={() => list.current.scrollIntoView({ behavior: 'smooth' })}>
-                See templates
-              </button>
+              <button type="button" className="btn btn-ghost" onClick={scrollToTemplates}>See templates</button>
             </div>
           </div>
-          {first && <div className="hero-sheet"><Thumbnail template={first} data={showcaseData} /></div>}
+          <div className="sample-card" aria-hidden="true">
+            <strong>SAMPLE NAME</strong>
+            <span>IT Officer</span>
+            <b>SUMMARY</b>
+            <span>[Short summary]</span>
+            <b>EXPERIENCE</b>
+            <span>[Job title] · [Company]</span>
+            <b>EDUCATION</b>
+            <span>[Degree] · [Institution]</span>
+          </div>
         </div>
       </section>
 
       <div className="wrap">
+        <h2 className="section-title">Career Tools</h2>
+        <div className="tool-grid">
+          {tools.map((t) => (
+            <article key={t.path} className="tool-card" style={{ borderTopColor: t.color }}>
+              <h3>{t.name}</h3>
+              <p>{t.text}</p>
+              {t.ready ? <Link to={t.path}>Open →</Link> : <span className="soon">Coming soon</span>}
+            </article>
+          ))}
+        </div>
+
         <ol className="steps">
           {steps.map(([title, text]) => (
             <li key={title}><strong>{title}</strong><span>{text}</span></li>

@@ -43,6 +43,7 @@ export default function MyCVs() {
           <input className="visually-hidden" type="file" accept=".json,application/json" onChange={importFile} />
         </label>
       </div>
+      <p className="muted">Your CVs are saved only in this browser. Export JSON to keep a backup.</p>
       {error && <p role="alert">{error}</p>}
       {cvs.length === 0 ? (
         <div className="empty">

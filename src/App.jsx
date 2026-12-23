@@ -1,4 +1,7 @@
-import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
+import { Route, Routes, useParams } from 'react-router-dom';
+import Footer from './components/Footer.jsx';
+import Header from './components/Header.jsx';
+import ComingSoon from './pages/ComingSoon.jsx';
 import Gallery from './pages/Gallery.jsx';
 import useSmoothLocation from './components/useSmoothLocation.js';
 import Editor from './pages/Editor.jsx';
@@ -15,13 +18,7 @@ export default function App() {
 
   return (
     <>
-      <header className="topbar">
-        <Link to="/" className="brand">CV Maker</Link>
-        <nav>
-          <NavLink to="/" end>Templates</NavLink>
-          <NavLink to="/my-cvs">My CVs</NavLink>
-        </nav>
-      </header>
+      <Header />
       <main>
         {/* The key replays the fade-in on browsers without View Transitions. */}
         <div className="page-in" key={location.pathname.split('/')[1]}>
@@ -29,14 +26,14 @@ export default function App() {
             <Route path="/" element={<Gallery />} />
             <Route path="/editor/:templateId/:cvId?" element={<EditorRoute />} />
             <Route path="/my-cvs" element={<MyCVs />} />
+            <Route path="/about" element={<ComingSoon title="About" />} />
+            <Route path="/contact" element={<ComingSoon title="Contact" />} />
+            <Route path="/privacy" element={<ComingSoon title="Privacy Policy" />} />
             <Route path="*" element={<Gallery />} />
           </Routes>
         </div>
       </main>
-      <footer className="footer">
-        <p>Your CVs are saved only in this browser. Export JSON to keep a backup.</p>
-        <p>Made by <a href="https://didarulrana.github.io/" target="_blank" rel="noopener noreferrer">Didarul Islam Rana</a></p>
-      </footer>
+      <Footer />
     </>
   );
 }

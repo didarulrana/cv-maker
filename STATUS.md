@@ -1,6 +1,6 @@
 # STATUS
-DONE: step 1-6, website design, fixes (sample text, zoom, branding, smooth, dates/reference/personal, per-template fields, template View)
+DONE: step 1-6, website design, fixes, template View, A (new home theme)
 Templates: T01, T02, T03
-NEXT: step 5 again (next design)
-Changed: core/showcase.js (real phone number removed)
+NEXT: B, C, D, E; then T04
+Changed: Header, Footer, ComingSoon (new), Gallery, App, index.css, core/tools.js
 Open: not tested on a real phone
