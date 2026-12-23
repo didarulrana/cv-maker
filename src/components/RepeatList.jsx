@@ -1,7 +1,9 @@
 import DateField from './DateField.jsx';
 import Field, { LinesField } from './Field.jsx';
+import { useT } from './i18n.jsx';
 
 export default function RepeatList({ title, fields, items, onChange }) {
+  const tr = useT();
   const update = (index, key, value) =>
     onChange(items.map((item, i) => (i === index ? { ...item, [key]: value } : item)));
 
@@ -16,7 +18,7 @@ export default function RepeatList({ title, fields, items, onChange }) {
 
   return (
     <fieldset>
-      <legend>{title}</legend>
+      <legend>{tr(title)}</legend>
       {items.map((item, index) => (
         <div className="entry" key={index}>
           {fields.map((f) =>
@@ -29,13 +31,13 @@ export default function RepeatList({ title, fields, items, onChange }) {
             ),
           )}
           <div className="actions">
-            <button type="button" disabled={index === 0} onClick={() => move(index, -1)}>Up</button>
-            <button type="button" disabled={index === items.length - 1} onClick={() => move(index, 1)}>Down</button>
-            <button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))}>Remove</button>
+            <button type="button" disabled={index === 0} onClick={() => move(index, -1)}>{tr('Up')}</button>
+            <button type="button" disabled={index === items.length - 1} onClick={() => move(index, 1)}>{tr('Down')}</button>
+            <button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))}>{tr('Remove')}</button>
           </div>
         </div>
       ))}
-      <button type="button" onClick={add}>+ Add</button>
+      <button type="button" onClick={add}>{tr('+ Add')}</button>
     </fieldset>
   );
 }

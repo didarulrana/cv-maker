@@ -6,6 +6,7 @@ import PhotoField from './PhotoField.jsx';
 import RepeatList from './RepeatList.jsx';
 import { getCountry } from '../core/countries.js';
 import { hasField } from '../core/fields.js';
+import { useT } from './i18n.jsx';
 
 const basicsFields = [
   ['name', 'Full name'],
@@ -69,20 +70,21 @@ const sections = [
 // Form steps. A step is skipped when the template or country leaves all of it out.
 const steps = [
   { title: 'Your details', basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo'],
-    hint: 'নাম, ফোন আর ইমেইল দিন। নিজের নাম দিয়ে খোলা ইমেইল ব্যবহার করলে ভালো দেখায়।' },
+    hint: 'Add your name, phone and email. An email address made from your name looks best.' },
   { title: 'Summary', basics: ['summary'],
-    hint: '২–৩ লাইনে লিখুন আপনি কী কাজ পারেন, কত বছরের অভিজ্ঞতা আছে, আর কোন পদ খুঁজছেন।' },
+    hint: 'In 2–3 lines, say what you can do, your years of experience and the job you want.' },
   { title: 'Experience', sections: ['experience'],
-    hint: 'সাম্প্রতিক চাকরি আগে দিন। প্রতি লাইনে একটা করে দায়িত্ব লিখুন, সম্ভব হলে সংখ্যাসহ।' },
+    hint: 'Put your latest job first. Write one task per line, with numbers if you can.' },
   { title: 'Education', sections: ['education', 'certifications', 'awards'],
-    hint: 'সর্বশেষ ডিগ্রি আগে দিন। পড়া চলমান থাকলে সম্ভাব্য পাশের সাল লিখুন।' },
+    hint: 'Put your latest degree first. If you are still studying, write the expected year.' },
   { title: 'Skills', sections: ['skills', 'software', 'languages', 'projects', 'hobbies'],
-    hint: 'যে পদে আবেদন করছেন তার সাথে মেলে এমন দক্ষতা প্রতি লাইনে একটা করে লিখুন।' },
+    hint: 'List skills that match the job you are applying for, one per line.' },
   { title: 'Final details', sections: ['references', 'personal'], basics: ['declaration'],
-    hint: 'Reference দেওয়ার আগে তার অনুমতি নিন। ফাঁকা ঘর CV-তে দেখাবে না।' },
+    hint: 'Ask before you list someone as a reference. Empty fields do not show on the CV.' },
 ];
 
 export default function CVForm({ data, fields: allowed, step, onStep, onChange }) {
+  const tr = useT();
   const country = getCountry(data.basics.country);
   const has = (section, key) => !country.hide.includes(key) && hasField(allowed, section, key);
   const hasSection = (section) => !country.hide.includes(section) && (!allowed || Boolean(allowed[section]));
@@ -110,20 +112,20 @@ export default function CVForm({ data, fields: allowed, step, onStep, onChange }
       <CountryStamps value={country.code} onChange={(code) => setBasics('country', code)} />
       <div className="progress">
         <div className="progress-head">
-          <strong>{current.title}</strong>
-          <span>Step {index + 1} of {visible.length}</span>
+          <strong>{tr(current.title)}</strong>
+          <span>{tr('Step {n} of {total}', { n: index + 1, total: visible.length })}</span>
         </div>
         <div className="progress-bar">
           {visible.map((s, i) => (
-            <button key={s.title} type="button" className={i <= index ? 'done' : ''} title={s.title} aria-label={s.title} aria-current={i === index ? 'step' : undefined} onClick={() => go(i)} />
+            <button key={s.title} type="button" className={i <= index ? 'done' : ''} title={tr(s.title)} aria-label={tr(s.title)} aria-current={i === index ? 'step' : undefined} onClick={() => go(i)} />
           ))}
         </div>
-        <p className="hint" lang="bn">{current.hint}</p>
+        <p className="hint">{tr(current.hint)}</p>
       </div>
 
       {current.basics && current.basics.some((key) => has('basics', key)) && (
         <fieldset>
-          <legend>{inStep('declaration') ? 'Declaration' : 'Basics'}</legend>
+          <legend>{tr(inStep('declaration') ? 'Declaration' : 'Basics')}</legend>
           {basicsFields.filter(([key]) => inStep(key)).map(([key, label, type]) => (
             <Field key={key} label={label} type={type} value={data.basics[key]} onChange={(v) => setBasics(key, v)} />
           ))}
@@ -141,9 +143,9 @@ export default function CVForm({ data, fields: allowed, step, onStep, onChange }
       )}
       {lineSections.filter(([key]) => show(key)).map(([key, title]) => (
         <fieldset key={key}>
-          <legend>{title}</legend>
+          <legend>{tr(title)}</legend>
           <LinesField label={title} value={data[key]} onChange={(v) => set(key, v)} />
-          {key === 'software' && <p className="hint">Add a level to draw a bar, e.g. Photoshop 80%</p>}
+          {key === 'software' && <p className="hint">{tr('Add a level to draw a bar, e.g. Photoshop 80%')}</p>}
         </fieldset>
       ))}
       {repeat.map(([key, title, list]) => (
@@ -158,11 +160,11 @@ export default function CVForm({ data, fields: allowed, step, onStep, onChange }
       {show('personal') && <PersonalFields items={data.personal} onChange={(v) => set('personal', v)} />}
 
       <div className="step-nav">
-        <button type="button" className="btn" disabled={index === 0} onClick={() => go(index - 1)}>Back</button>
+        <button type="button" className="btn" disabled={index === 0} onClick={() => go(index - 1)}>{tr('Back')}</button>
         {index < visible.length - 1 ? (
-          <button type="button" className="btn btn-primary" onClick={() => go(index + 1)}>Next</button>
+          <button type="button" className="btn btn-primary" onClick={() => go(index + 1)}>{tr('Next')}</button>
         ) : (
-          <span lang="bn">শেষ! এবার Save PDF চাপুন।</span>
+          <span>{tr('All done. Now press Save PDF.')}</span>
         )}
       </div>
     </form>

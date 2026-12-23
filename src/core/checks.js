@@ -53,7 +53,8 @@ export function cvText(value) {
     .join('\n');
 }
 
-const check = (ok, good, bad) => ({ ok: Boolean(ok), text: ok ? good : bad });
+// {name} parts are filled from vars when the text is shown.
+const check = (ok, good, bad, vars) => ({ ok: Boolean(ok), text: ok ? good : bad, vars });
 
 // Dates and year ranges such as "2019 - 2023" must not count as phone numbers.
 const DATES = /\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[./-]\d{1,2}[./-](?:19|20)\d{2}\b|(?<![+\d])\b(?:19|20)\d{2}[ \t]*(?:-|–|—|to)[ \t]*(?:19|20)\d{2}\b/g;
@@ -82,8 +83,8 @@ export function layoutChecks(text, { data, columns = 1 } = {}) {
     check(has(/skills/i, data?.skills?.filter((s) => s.trim())), 'Skills section found.', 'Add a Skills section.'),
     check(/\d+\s*%|\d+\s*\+|\b\d{1,3}\b\s+(users|people|clients|branches|sites|servers|projects|devices|members)/i.test(text),
       'Results are shown with numbers.', 'Add numbers to your work, e.g. "supported 100+ users".'),
-    check(count >= 200 && count <= 900, `Length is fine (${count} words).`,
-      count < 200 ? `Too short (${count} words). Add more detail.` : `Long (${count} words). Aim for 1–2 pages.`),
+    check(count >= 200 && count <= 900, 'Length is fine ({count} words).',
+      count < 200 ? 'Too short ({count} words). Add more detail.' : 'Long ({count} words). Aim for 1–2 pages.', { count }),
   ];
   if (data) {
     results.push(check(columns < 2, 'Single column layout, easy for ATS to read.', 'Two column layout: some ATS read it in the wrong order. A one column template is safer.'));
@@ -99,12 +100,12 @@ export function summaryChecks(text) {
   const longest = Math.max(0, ...sentences.map((s) => words(s).length));
   const used = CLICHES.filter((c) => text.toLowerCase().includes(c));
   return [
-    check(count >= 30 && count <= 80, `Good length (${count} words).`,
-      count < 30 ? `Too short (${count} words). Aim for 30–80.` : `Too long (${count} words). Aim for 30–80.`),
+    check(count >= 30 && count <= 80, 'Good length ({count} words).',
+      count < 30 ? 'Too short ({count} words). Aim for 30–80.' : 'Too long ({count} words). Aim for 30–80.', { count }),
     check(!/\b(I|me|my|myself)\b/i.test(text), 'No "I" or "my".', 'Remove "I" and "my". Start with your role, e.g. "IT professional with...".'),
     check(/\d/.test(text), 'Includes a number.', 'Add a number, such as years of experience.'),
-    check(used.length === 0, 'No empty buzzwords.', `Replace these with real skills: ${used.join(', ')}.`),
-    check(longest <= 30, 'Sentences are easy to read.', `One sentence has ${longest} words. Split it.`),
+    check(used.length === 0, 'No empty buzzwords.', 'Replace these with real skills: {list}.', { list: used.join(', ') }),
+    check(longest <= 30, 'Sentences are easy to read.', 'One sentence has {longest} words. Split it.', { longest }),
     check(/\b(manag|build|built|develop|design|support|maintain|lead|led|improv|deliver|configur|administ|analy|teach|sell|implement|troubleshoot|creat)\w*/i.test(text),
       'Says what you can do.', 'Say what you do, using words like "manage", "build" or "support".'),
   ];

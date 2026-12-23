@@ -5,8 +5,10 @@ import { downloadCV } from '../components/download.js';
 import { normalizeData } from '../core/schema.js';
 import { deleteCV, importJSON, listCVs } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
+import { useT } from '../components/i18n.jsx';
 
 export default function MyCVs() {
+  const tr = useT();
   const [cvs, setCVs] = useState([]);
   const [error, setError] = useState('');
   const navigate = useNavigate();
@@ -16,7 +18,7 @@ export default function MyCVs() {
   }, []);
 
   async function remove(cv) {
-    if (!window.confirm('Delete this CV?')) return;
+    if (!window.confirm(tr('Delete this CV?'))) return;
     await deleteCV(cv.id);
     setCVs(await listCVs());
   }
@@ -37,18 +39,18 @@ export default function MyCVs() {
   return (
     <div className="wrap">
       <div className="page-head">
-        <h1>My CVs</h1>
+        <h1>{tr('My CVs')}</h1>
         <label className="btn file-btn">
-          Import JSON
+          {tr('Import JSON')}
           <input className="visually-hidden" type="file" accept=".json,application/json" onChange={importFile} />
         </label>
       </div>
-      <p className="muted">Your CVs are saved only in this browser. Export JSON to keep a backup.</p>
-      {error && <p role="alert">{error}</p>}
+      <p className="muted">{tr('Your CVs are saved only in this browser. Export JSON to keep a backup.')}</p>
+      {error && <p role="alert">{tr(error)}</p>}
       {cvs.length === 0 ? (
         <div className="empty">
-          <p>No saved CVs yet. Create one, or import a JSON backup.</p>
-          <Link className="btn btn-primary" to="/">Choose a template</Link>
+          <p>{tr('No saved CVs yet. Create one, or import a JSON backup.')}</p>
+          <Link className="btn btn-primary" to="/">{tr('Choose a template')}</Link>
         </div>
       ) : (
         <ul className="grid list">
@@ -60,12 +62,12 @@ export default function MyCVs() {
                 {template && (
                   <Link to={edit} tabIndex={-1}><Thumbnail template={template} data={normalizeData(cv.data)} /></Link>
                 )}
-                <strong>{cv.data.basics.name || 'Untitled'}</strong>
-                <span className="muted">Saved {new Date(cv.updatedAt).toLocaleString()}</span>
+                <strong>{cv.data.basics.name || tr('Untitled')}</strong>
+                <span className="muted">{tr('Saved')} {new Date(cv.updatedAt).toLocaleString()}</span>
                 <div className="actions">
-                  <Link className="btn btn-primary" to={edit}>Edit</Link>
-                  <button type="button" className="btn" onClick={() => downloadCV(cv)}>Export JSON</button>
-                  <button type="button" className="btn btn-danger" onClick={() => remove(cv)}>Delete</button>
+                  <Link className="btn btn-primary" to={edit}>{tr('Edit')}</Link>
+                  <button type="button" className="btn" onClick={() => downloadCV(cv)}>{tr('Export JSON')}</button>
+                  <button type="button" className="btn btn-danger" onClick={() => remove(cv)}>{tr('Delete')}</button>
                 </div>
               </li>
             );

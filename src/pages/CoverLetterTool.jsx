@@ -3,10 +3,12 @@ import Field from '../components/Field.jsx';
 import { styles, writeLetter } from '../core/coverLetter.js';
 import { saveBlob } from '../core/image.js';
 import { exportPDF } from '../services/export.js';
+import { useT } from '../components/i18n.jsx';
 
 const empty = { name: '', job: '', company: '', manager: '', skills: '', achievement: '' };
 
 export default function CoverLetterTool() {
+  const tr = useT();
   const [form, setForm] = useState(empty);
   const [style, setStyle] = useState(styles[0].id);
   const [edited, setEdited] = useState(null); // the user's own text, once they type in the draft
@@ -14,7 +16,7 @@ export default function CoverLetterTool() {
   const letter = edited ?? writeLetter(style, form);
 
   const set = (key) => (value) => { setForm({ ...form, [key]: value }); setStatus(''); };
-  const discard = () => edited === null || window.confirm('Replace your edited letter with a new draft?');
+  const discard = () => edited === null || window.confirm(tr('Replace your edited letter with a new draft?'));
 
   function choose(id) {
     if (!discard()) return;
@@ -35,11 +37,11 @@ export default function CoverLetterTool() {
   return (
     <div className="wrap">
       <div className="screen-only">
-        <h1>Cover Letter Generator</h1>
-        <p>Fill in your details, pick a style, then edit any sentence. Nothing leaves your browser.</p>
+        <h1>{tr('Cover Letter Generator')}</h1>
+        <p>{tr('Fill in your details, pick a style, then edit any sentence. Nothing leaves your browser.')}</p>
         <div className="letter-grid">
           <section className="card">
-            <h2>1. Application details</h2>
+            <h2>{tr('1. Application details')}</h2>
             <div className="pair">
               <Field label="Your name" placeholder="Your full name" value={form.name} onChange={set('name')} />
               <Field label="Job title" placeholder="e.g. IT Officer" value={form.job} onChange={set('job')} />
@@ -50,24 +52,24 @@ export default function CoverLetterTool() {
             <Field label="Relevant achievement" multiline placeholder="A real project or result" value={form.achievement} onChange={set('achievement')} />
           </section>
           <section className="card">
-            <h2>2. Your draft</h2>
-            <div className="styles" role="group" aria-label="Letter style">
+            <h2>{tr('2. Your draft')}</h2>
+            <div className="styles" role="group" aria-label={tr('Letter style')}>
               {styles.map((s) => (
-                <button key={s.id} type="button" className={`btn${style === s.id ? ' btn-primary' : ''}`} aria-pressed={style === s.id} onClick={() => choose(s.id)}>{s.label}</button>
+                <button key={s.id} type="button" className={`btn${style === s.id ? ' btn-primary' : ''}`} aria-pressed={style === s.id} onClick={() => choose(s.id)}>{tr(s.label)}</button>
               ))}
             </div>
-            <textarea className="draft" aria-label="Cover letter (editable)" value={letter} onChange={(e) => { setEdited(e.target.value); setStatus(''); }} />
+            <textarea className="draft" aria-label={tr('Cover letter (editable)')} value={letter} onChange={(e) => { setEdited(e.target.value); setStatus(''); }} />
             {edited !== null && (
               <p className="muted">
-                You edited the letter, so the form no longer changes it.{' '}
-                <button type="button" className="link" onClick={() => discard() && setEdited(null)}>Start again from the form</button>
+                {tr('You edited the letter, so the form no longer changes it.')}{' '}
+                <button type="button" className="link" onClick={() => discard() && setEdited(null)}>{tr('Start again from the form')}</button>
               </p>
             )}
             <div className="actions">
-              <button type="button" className="btn btn-accent" onClick={() => exportPDF(`Cover Letter ${form.name}`.trim())}>Save PDF</button>
-              <button type="button" className="btn" onClick={copy}>Copy</button>
-              <button type="button" className="btn" onClick={() => saveBlob(new Blob([letter], { type: 'text/plain' }), 'cover-letter.txt')}>Download .txt</button>
-              <span role="status">{status}</span>
+              <button type="button" className="btn btn-accent" onClick={() => exportPDF(`Cover Letter ${form.name}`.trim())}>{tr('Save PDF')}</button>
+              <button type="button" className="btn" onClick={copy}>{tr('Copy')}</button>
+              <button type="button" className="btn" onClick={() => saveBlob(new Blob([letter], { type: 'text/plain' }), 'cover-letter.txt')}>{tr('Download .txt')}</button>
+              <span role="status">{tr(status)}</span>
             </div>
           </section>
         </div>

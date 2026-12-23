@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { drawFrame } from '../core/image.js';
+import { useT } from './i18n.jsx';
 
 const start = { zoom: 1, x: 0, y: 0 };
 
 // Pick an image, then drag and zoom it inside a frame of width × height.
 // fit: 'cover' fills the frame; 'contain' shows the whole image on white.
 export default function Cropper({ width, height, fit = 'cover', guide, onReady }) {
+  const tr = useT();
   const [image, setImage] = useState(null);
   const [view, setView] = useState(start);
   const [error, setError] = useState('');
@@ -57,17 +59,17 @@ export default function Cropper({ width, height, fit = 'cover', guide, onReady }
   return (
     <div className="cropper">
       <label className="field">
-        <span>Choose image</span>
+        <span>{tr('Choose image')}</span>
         <input type="file" accept="image/*" onChange={pick} />
       </label>
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{tr(error)}</p>}
       {image && (
         <>
           <div className="crop-frame" style={{ aspectRatio: ratio, width: `min(100%, ${Math.round(Math.min(420, 380 * ratio))}px)` }}>
             <canvas
               ref={canvas}
               tabIndex={0}
-              aria-label="Crop area. Drag or use the arrow keys to move the image."
+              aria-label={tr('Crop area. Drag or use the arrow keys to move the image.')}
               onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }}
               onPointerMove={pointerMove}
               onPointerUp={() => { drag.current = null; }}
@@ -77,10 +79,10 @@ export default function Cropper({ width, height, fit = 'cover', guide, onReady }
             {guide && <div className="face-guide" aria-hidden="true" />}
           </div>
           <label className="field">
-            <span>Zoom</span>
+            <span>{tr('Zoom')}</span>
             <input type="range" min={fit === 'contain' ? 0.5 : 1} max="4" step="0.01" value={view.zoom} onChange={(e) => setView({ ...view, zoom: Number(e.target.value) })} />
           </label>
-          <p className="muted">Drag the image to move it.</p>
+          <p className="muted">{tr('Drag the image to move it.')}</p>
         </>
       )}
     </div>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { tools } from '../core/tools.js';
 import { templates } from '../templates/registry.js';
+import { useT } from './i18n.jsx';
 
 const Column = ({ title, links }) => (
   <div>
@@ -12,21 +13,22 @@ const Column = ({ title, links }) => (
 );
 
 export default function Footer() {
+  const tr = useT();
   return (
     <footer className="footer">
       <div className="footer-top">
         <div>
           <Link className="brand" to="/">CV Maker</Link>
-          <p>A free CV and job application toolkit that runs in your browser.</p>
+          <p>{tr('A free CV and job application toolkit that runs in your browser.')}</p>
         </div>
-        <Column title="Career tools" links={tools.filter((t) => t.ready).map((t) => [t.path, t.name])} />
-        <Column title="Templates" links={templates.map((t) => [`/editor/${t.id}`, t.name])} />
-        <Column title="Company" links={[['/services', 'Services'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy']]} />
+        <Column title={tr('Career tools')} links={tools.filter((t) => t.ready).map((t) => [t.path, tr(t.name)])} />
+        <Column title={tr('Templates')} links={templates.map((t) => [`/editor/${t.id}`, t.name])} />
+        <Column title={tr('Company')} links={[['/services', tr('Services')], ['/about', tr('About')], ['/contact', tr('Contact')], ['/privacy', tr('Privacy Policy')]]} />
       </div>
       <div className="footer-bottom">
         <span>© 2026 CV Maker</span>
         <span>
-          Made by{' '}
+          {tr('Made by')}{' '}
           <a href="https://didarulrana.github.io/" target="_blank" rel="noopener noreferrer">Didarul Islam Rana</a>
         </span>
       </div>

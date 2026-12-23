@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Cropper from '../components/Cropper.jsx';
 import { exportFrame, saveBlob } from '../core/image.js';
+import { useT } from '../components/i18n.jsx';
 
 const DPI = 300;
 const sizes = [
@@ -12,6 +13,7 @@ const sizes = [
 const px = (mm) => Math.round((mm / 25.4) * DPI);
 
 export default function PassportTool() {
+  const tr = useT();
   const [id, setId] = useState(sizes[0].id);
   const [picked, setPicked] = useState(null);
   const size = sizes.find((s) => s.id === id);
@@ -25,19 +27,19 @@ export default function PassportTool() {
 
   return (
     <div className="wrap prose">
-      <h1>Passport Photo</h1>
-      <p>Crop a photo to the size you need. The image never leaves your device.</p>
+      <h1>{tr('Passport Photo')}</h1>
+      <p>{tr('Crop a photo to the size you need. The image never leaves your device.')}</p>
       <div className="card">
         <label className="field">
-          <span>Size</span>
+          <span>{tr('Size')}</span>
           <select value={id} onChange={(e) => setId(e.target.value)}>
-            {sizes.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+            {sizes.map((s) => <option key={s.id} value={s.id}>{tr(s.label)}</option>)}
           </select>
         </label>
-        <p className="muted">Fit your head inside the oval. Check the photo rules of the office you apply to.</p>
+        <p className="muted">{tr('Fit your head inside the oval. Check the photo rules of the office you apply to.')}</p>
         <Cropper width={width} height={height} guide onReady={setPicked} />
-        <button type="button" className="btn btn-accent" disabled={!picked} onClick={download}>Download JPG</button>
-        <p className="muted">{width} × {height} px at {DPI} dpi</p>
+        <button type="button" className="btn btn-accent" disabled={!picked} onClick={download}>{tr('Download JPG')}</button>
+        <p className="muted">{width} × {height} px, {DPI} dpi</p>
       </div>
     </div>
   );

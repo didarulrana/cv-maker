@@ -3,11 +3,11 @@
 export const countries = [
   {
     code: 'BD', name: 'Bangladesh', ready: true, hide: [],
-    hint: 'বাংলাদেশি CV-তে সাধারণত ব্যক্তিগত তথ্য ও reference দেওয়া হয়।',
+    hint: 'Bangladeshi CVs usually include personal details and references.',
   },
   {
     code: 'EU', name: 'Europe', ready: true, hide: ['personal', 'references', 'declaration'],
-    hint: 'ইউরোপের CV-তে সাধারণত ব্যক্তিগত তথ্য, reference ও declaration থাকে না। ছবির নিয়ম দেশভেদে আলাদা।',
+    hint: 'European CVs usually leave out personal details, references and the declaration. Photo rules differ by country.',
   },
   { code: 'ME', name: 'Middle East', ready: false, hide: [] },
   { code: 'US', name: 'USA', ready: false, hide: [] },

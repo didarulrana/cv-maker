@@ -4,12 +4,14 @@ import { applyCountry, getCountry } from '../core/countries.js';
 import { pickFields } from '../core/fields.js';
 import { toDisplay } from '../core/format.js';
 import { withPlaceholders } from '../core/placeholder.js';
+import { useT } from './i18n.jsx';
 
 const A4_WIDTH = 794; // px at 96dpi
 const STEPS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]; // relative to "fit width"
 
 // editing: zoom buttons and light sample text for empty fields (screen only).
 export default function Preview({ template, data, editing = false }) {
+  const tr = useT();
   const { Component } = template;
   const box = useRef(null);
   const page = useRef(null);
@@ -43,16 +45,16 @@ export default function Preview({ template, data, editing = false }) {
     <div className="preview" ref={box}>
       {editing && (
         <div className="zoom-bar">
-          <button type="button" aria-label="Zoom out" disabled={step === 0} onClick={() => setStep(step - 1)}>−</button>
-          <button type="button" title="Reset zoom" onClick={() => setStep(STEPS.indexOf(1))}>{Math.round(scale * 100)}%</button>
-          <button type="button" aria-label="Zoom in" disabled={step === STEPS.length - 1} onClick={() => setStep(step + 1)}>+</button>
+          <button type="button" aria-label={tr('Zoom out')} disabled={step === 0} onClick={() => setStep(step - 1)}>−</button>
+          <button type="button" title={tr('Reset zoom')} onClick={() => setStep(STEPS.indexOf(1))}>{Math.round(scale * 100)}%</button>
+          <button type="button" aria-label={tr('Zoom in')} disabled={step === STEPS.length - 1} onClick={() => setStep(step + 1)}>+</button>
         </div>
       )}
-      <div className={`preview-scale${ghost ? ' screen-only' : ''}`} ref={page} style={{ zoom: scale }}>
+      <div lang="en" className={`preview-scale${ghost ? ' screen-only' : ''}`} ref={page} style={{ zoom: scale }}>
         <Component data={shown} />
       </div>
       {ghost && (
-        <div className="print-only">
+        <div lang="en" className="print-only">
           <Component data={printed} />
         </div>
       )}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Preview from './Preview.jsx';
 import { demoData } from '../core/demo.js';
+import { useT } from './i18n.jsx';
 
 const LABELS = [
   ['Photo', 'basics', 'photo'],
@@ -28,6 +29,7 @@ const includes = (fields) =>
   );
 
 export default function TemplateViewer({ template, onClose }) {
+  const tr = useT();
   const dialog = useRef(null);
 
   useEffect(() => {
@@ -39,18 +41,18 @@ export default function TemplateViewer({ template, onClose }) {
     <dialog
       ref={dialog}
       className="viewer"
-      aria-label={`${template.name} template`}
+      aria-label={tr('{name} template', { name: template.name })}
       onClose={onClose}
       onClick={(e) => e.target === dialog.current && dialog.current.close()}
     >
       <div className="viewer-box">
         <div className="viewer-head">
           <h2>{template.name}</h2>
-          <Link className="btn btn-primary" to={`/editor/${template.id}`}>Use this template</Link>
-          <button type="button" className="btn" onClick={() => dialog.current.close()}>Close</button>
+          <Link className="btn btn-primary" to={`/editor/${template.id}`}>{tr('Use this template')}</Link>
+          <button type="button" className="btn" onClick={() => dialog.current.close()}>{tr('Close')}</button>
         </div>
-        <ul className="chips" aria-label="Sections in this template">
-          {includes(template.fields).map((label) => <li key={label}>{label}</li>)}
+        <ul className="chips" aria-label={tr('Sections in this template')}>
+          {includes(template.fields).map((label) => <li key={label}>{tr(label)}</li>)}
         </ul>
         <div className="viewer-page">
           <Preview template={template} data={demoData} />

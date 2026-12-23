@@ -7,10 +7,12 @@ import { pickFields } from '../core/fields.js';
 import { normalizeData } from '../core/schema.js';
 import { listCVs } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
+import { useT } from '../components/i18n.jsx';
 
 const label = (word) => (word === 'i.t' ? 'IT' : word);
 
 export default function AtsTool() {
+  const tr = useT();
   const [cvs, setCVs] = useState([]);
   const [cvId, setCvId] = useState('');
   const [pasted, setPasted] = useState('');
@@ -44,38 +46,38 @@ export default function AtsTool() {
 
   return (
     <div className="wrap prose">
-      <h1>ATS Checker</h1>
-      <p>Check keywords and layout. It follows simple rules in your browser; it is a guide, not a real hiring system.</p>
+      <h1>{tr('ATS Checker')}</h1>
+      <p>{tr('Check keywords and layout. It follows simple rules in your browser; it is a guide, not a real hiring system.')}</p>
       <div className="card">
         <label className="field">
-          <span>Your CV</span>
+          <span>{tr('Your CV')}</span>
           <select value={cvId} onChange={(e) => change(setCvId)(e.target.value)}>
-            <option value="">Paste text below</option>
+            <option value="">{tr('Paste text below')}</option>
             {cvs.map((cv) => (
-              <option key={cv.id} value={cv.id}>{cv.data.basics.name || 'Untitled'} ({getTemplate(cv.templateId)?.name || cv.templateId})</option>
+              <option key={cv.id} value={cv.id}>{cv.data.basics.name || tr('Untitled')} ({getTemplate(cv.templateId)?.name || cv.templateId})</option>
             ))}
           </select>
         </label>
         {!cvId && <Field label="CV text" multiline value={pasted} onChange={change(setPasted)} />}
         <Field label="Job description (for keyword check)" multiline value={job} onChange={change(setJob)} />
-        <button type="button" className="btn btn-primary" onClick={run}>Check CV</button>
+        <button type="button" className="btn btn-primary" onClick={run}>{tr('Check CV')}</button>
       </div>
       <div role="status">
-        {result?.error && <p>{result.error}</p>}
+        {result?.error && <p>{tr(result.error)}</p>}
         {result?.match && (
           <>
-            <h2>Keywords</h2>
-            <p><strong>{result.match.found.length} of {result.match.found.length + result.match.missing.length} found</strong></p>
+            <h2>{tr('Keywords')}</h2>
+            <p><strong>{tr('{n} of {total} found', { n: result.match.found.length, total: result.match.found.length + result.match.missing.length })}</strong></p>
             <ul className="chips">
               {result.match.found.map((k) => <li key={k} className="ok">{label(k)}</li>)}
-              {result.match.missing.map((k) => <li key={k} className="fix">{label(k)} (missing)</li>)}
+              {result.match.missing.map((k) => <li key={k} className="fix">{label(k)} ({tr('missing')})</li>)}
             </ul>
-            <p className="muted">Add a missing word only if it is true for you.</p>
+            <p className="muted">{tr('Add a missing word only if it is true for you.')}</p>
           </>
         )}
         {result?.layout && (
           <>
-            <h2>Layout and content</h2>
+            <h2>{tr('Layout and content')}</h2>
             <CheckList results={result.layout} />
           </>
         )}

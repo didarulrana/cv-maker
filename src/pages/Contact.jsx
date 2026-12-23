@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import Field from '../components/Field.jsx';
 import { FACEBOOK_URL } from '../core/config.js';
 import { canSendMessage, sendMessage } from '../services/contact.js';
+import { useT } from '../components/i18n.jsx';
 
 const empty = { name: '', email: '', subject: '', message: '' };
 
@@ -18,6 +19,7 @@ const Info = ({ icon, label, title, children }) => (
 );
 
 export default function Contact() {
+  const tr = useT();
   const [ready, setReady] = useState(null);
   const { state } = useLocation();
   const [form, setForm] = useState({ ...empty, subject: state?.subject || '' });
@@ -51,24 +53,24 @@ export default function Contact() {
   return (
     <div className="wrap contact">
       <section>
-        <span className="pill">Support and feedback</span>
-        <h1>Get in touch with us</h1>
-        <p className="muted">Have a question, a problem or a CV design you would like to see? Send us a message.</p>
+        <span className="pill">{tr('Support and feedback')}</span>
+        <h1>{tr('Get in touch with us')}</h1>
+        <p className="muted">{tr('Have a question, a problem or a CV design you would like to see? Send us a message.')}</p>
         <ul className="info-list">
           {FACEBOOK_URL && (
-            <Info icon="f" label="Facebook" title={<a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Message us</a>}>
-              Opens in a new tab.
+            <Info icon="f" label="Facebook" title={<a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">{tr('Message us')}</a>}>
+              {tr('Opens in a new tab.')}
             </Info>
           )}
-          <Info icon="✉" label="Email support" title="Use the message form">We reply to the email address you give.</Info>
-          <Info icon="◷" label="Response time" title="As soon as we can">CV Maker is run by one person.</Info>
-          <Info icon="⌖" label="Based in" title="Dhaka, Bangladesh">Made for job seekers.</Info>
+          <Info icon="✉" label={tr('Email support')} title={tr('Use the message form')}>{tr('We reply to the email address you give.')}</Info>
+          <Info icon="◷" label={tr('Response time')} title={tr('As soon as we can')}>{tr('CV Maker is run by one person.')}</Info>
+          <Info icon="⌖" label={tr('Based in')} title={tr('Dhaka, Bangladesh')}>{tr('Made for job seekers.')}</Info>
         </ul>
-        <p className="privacy-note">We use your details only to reply. No newsletters.</p>
+        <p className="privacy-note">{tr('We use your details only to reply. No newsletters.')}</p>
       </section>
       <form className="card contact-form" onSubmit={submit}>
-        <h2>Send us a message</h2>
-        <p className="muted">Fill in the form below.</p>
+        <h2>{tr('Send us a message')}</h2>
+        <p className="muted">{tr('Fill in the form below.')}</p>
         <div className="pair">
           <Field label="Name" placeholder="Your name" value={form.name} onChange={set('name')} />
           <Field label="Email" type="email" placeholder="you@example.com" value={form.email} onChange={set('email')} />
@@ -77,9 +79,9 @@ export default function Contact() {
         <Field label="Message" multiline placeholder="Type your message here." value={form.message} onChange={set('message')} />
         {/* Spam trap: people never see or tick this. */}
         <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
-        <button type="submit" className="btn btn-primary btn-wide" disabled={!ready || sending}>Send message</button>
-        <p role="status">{ready === false ? 'The email form is not set up yet.' : status}</p>
-        <p className="muted">Your message is delivered by Web3Forms. See the <Link to="/privacy">Privacy Policy</Link>.</p>
+        <button type="submit" className="btn btn-primary btn-wide" disabled={!ready || sending}>{tr('Send message')}</button>
+        <p role="status">{tr(ready === false ? 'The email form is not set up yet.' : status)}</p>
+        <p className="muted">{tr('Your message is delivered by Web3Forms. See the')} <Link to="/privacy">{tr('Privacy Policy')}</Link>.</p>
       </form>
     </div>
   );

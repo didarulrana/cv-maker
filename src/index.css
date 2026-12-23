@@ -12,7 +12,8 @@ h1, h2, h3, .brand { font-family: var(--display); }
 
 .topbar { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; height: var(--header); padding: 0 max(20px, calc((100% - 1136px) / 2)); background: rgb(255 255 255 / .78); backdrop-filter: blur(10px) saturate(1.4); -webkit-backdrop-filter: blur(10px) saturate(1.4); border-bottom: 4px solid var(--gold); box-shadow: 0 6px 18px #13231e14; view-transition-name: topbar; }
 .brand { justify-self: start; }
-.account { justify-self: end; }
+.account { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.lang-switch { border: 1px solid var(--line); }
 .account-link { border: 1px solid var(--line); }
 .topbar nav .mobile-only { display: none; }
 ::view-transition-old(topbar) { display: none; }
@@ -226,8 +227,11 @@ fieldset button:disabled { opacity: .4; cursor: default; }
   .burger { display: block; justify-self: end; }
   .footer-top { grid-template-columns: 1fr 1fr; }
   .footer-top > div:first-child { grid-column: 1 / -1; }
-  .topbar { grid-template-columns: 1fr auto; }
-  .account { display: none; }
+  .topbar { grid-template-columns: 1fr auto auto; }
+  .account { order: 1; }
+  .account-link { display: none; }
+  .lang-switch { min-height: 44px; }
+  .burger { order: 2; }
   .topbar nav .mobile-only { display: block; }
   .letter-grid, .contact { grid-template-columns: minmax(0, 1fr); }
   .topbar nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 8px 12px 12px; background: #fff; border-bottom: 4px solid var(--gold); }
@@ -288,3 +292,19 @@ html:has(.viewer[open]) { overflow: hidden; }
 input:not([type='range']):focus, textarea:focus, select:focus, summary:focus:not(:focus-visible) { outline: none; }
 .field input:focus, .field textarea:focus, .field select:focus, .draft:focus { border-color: #9aaca6; }
 .footer .brand { color: #fff; }
+
+/* Compact editor controls on phones, so the form starts higher. Tap targets stay 40px or more. */
+@media screen and (max-width: 500px) {
+  .wrap-wide { padding-inline: 12px; }
+  .toolbar { gap: 6px; padding: 8px 0; margin-bottom: 6px; }
+  .toolbar .btn { flex: 1; min-height: 40px; padding: 8px 6px; font-size: 14px; }
+  .toolbar [role='status'] { order: 1; font-size: 12px; line-height: 16px; }
+  .tabs { margin-bottom: 8px; padding: 3px; }
+  .tabs button { min-height: 40px; }
+  .stamp-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .stamp { min-height: 44px; padding: 2px; font-size: 10.5px; line-height: 1.15; }
+  .stamp small { font-size: 9px; }
+  .country .hint { margin: 6px 0 8px; font-size: 13px; }
+  .progress-head { margin-bottom: 2px; }
+  .progress .hint { margin: 4px 0 8px; font-size: 13px; }
+}

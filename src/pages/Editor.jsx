@@ -8,12 +8,14 @@ import { createCV, normalizeData } from '../core/schema.js';
 import { exportPDF } from '../services/export.js';
 import { getCV, saveCV } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
+import { useT } from '../components/i18n.jsx';
 
 const AUTOSAVE_DELAY = 800; // ms after the last change
 const hasContent = (data) => Boolean(cvText(data).trim() || data.basics.photo);
 
 // draftKey keeps this editor mounted when a new CV gets its own URL.
 export default function Editor({ draftKey }) {
+  const tr = useT();
   const { templateId, cvId } = useParams();
   const navigate = useNavigate();
   const template = getTemplate(templateId);
@@ -78,8 +80,8 @@ export default function Editor({ draftKey }) {
     }
   }, [createdId]);
 
-  if (!template) return <p className="wrap">Template not found.</p>;
-  if (!cv) return <p className="wrap">{status || 'Loading...'}</p>;
+  if (!template) return <p className="wrap">{tr('Template not found.')}</p>;
+  if (!cv) return <p className="wrap">{tr(status || 'Loading...')}</p>;
 
   function change(data) {
     const next = { ...cv, templateId, data };
@@ -105,15 +107,15 @@ export default function Editor({ draftKey }) {
     <div className="wrap wrap-wide">
       <div className="actions toolbar">
         <strong className="toolbar-name">{template.name}</strong>
-        <span role="status">{status}</span>
-        <button type="button" className="btn" onClick={() => downloadCV(cv)}>Export JSON</button>
-        <button type="button" className="btn" onClick={save}>Save</button>
-        <button type="button" className="btn btn-primary" onClick={() => exportPDF(`CV ${cv.data.basics.name}`.trim())}>Save PDF</button>
+        <span role="status">{tr(status)}</span>
+        <button type="button" className="btn" onClick={() => downloadCV(cv)}>{tr('Export JSON')}</button>
+        <button type="button" className="btn" onClick={save}>{tr('Save')}</button>
+        <button type="button" className="btn btn-primary" onClick={() => exportPDF(`CV ${cv.data.basics.name}`.trim())}>{tr('Save PDF')}</button>
       </div>
       <div className="tabs">
         {['form', 'preview'].map((name) => (
           <button key={name} type="button" aria-pressed={tab === name} onClick={() => setTab(name)}>
-            {name === 'form' ? 'Form' : 'Preview'}
+            {tr(name === 'form' ? 'Form' : 'Preview')}
           </button>
         ))}
       </div>
