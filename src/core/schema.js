@@ -11,6 +11,9 @@ export function createEmptyData() {
     certifications: [], // { name, issuer, year }
     references: [], // { name, role, email, phone }
     personal: [], // { label, value }
+    hobbies: [],
+    awards: [], // { name, year }
+    software: [], // "Name 80%"
   };
 }
 

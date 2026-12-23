@@ -15,6 +15,13 @@ const basicsFields = [
   ['address', 'Address'],
 ];
 
+// Sections that are a plain list, one item per line.
+const lineSections = [
+  ['skills', 'Skills'],
+  ['software', 'Software'],
+  ['hobbies', 'Hobbies'],
+];
+
 const sections = [
   ['experience', 'Experience', [
     { key: 'role', label: 'Role' },
@@ -42,6 +49,10 @@ const sections = [
     { key: 'desc', label: 'Description' },
     { key: 'link', label: 'Link' },
   ]],
+  ['awards', 'Awards', [
+    { key: 'name', label: 'Award' },
+    { key: 'year', label: 'Year' },
+  ]],
   ['certifications', 'Certifications', [
     { key: 'name', label: 'Name' },
     { key: 'issuer', label: 'Issuer' },
@@ -63,9 +74,9 @@ const steps = [
     hint: '২–৩ লাইনে লিখুন আপনি কী কাজ পারেন, কত বছরের অভিজ্ঞতা আছে, আর কোন পদ খুঁজছেন।' },
   { title: 'Experience', sections: ['experience'],
     hint: 'সাম্প্রতিক চাকরি আগে দিন। প্রতি লাইনে একটা করে দায়িত্ব লিখুন, সম্ভব হলে সংখ্যাসহ।' },
-  { title: 'Education', sections: ['education', 'certifications'],
+  { title: 'Education', sections: ['education', 'certifications', 'awards'],
     hint: 'সর্বশেষ ডিগ্রি আগে দিন। পড়া চলমান থাকলে সম্ভাব্য পাশের সাল লিখুন।' },
-  { title: 'Skills', sections: ['skills', 'languages', 'projects'],
+  { title: 'Skills', sections: ['skills', 'software', 'languages', 'projects', 'hobbies'],
     hint: 'যে পদে আবেদন করছেন তার সাথে মেলে এমন দক্ষতা প্রতি লাইনে একটা করে লিখুন।' },
   { title: 'Final details', sections: ['references', 'personal'], basics: ['declaration'],
     hint: 'Reference দেওয়ার আগে তার অনুমতি নিন। ফাঁকা ঘর CV-তে দেখাবে না।' },
@@ -128,12 +139,13 @@ export default function CVForm({ data, fields: allowed, step, onStep, onChange }
           )}
         </fieldset>
       )}
-      {show('skills') && (
-        <fieldset>
-          <legend>Skills</legend>
-          <LinesField label="Skills" value={data.skills} onChange={(v) => set('skills', v)} />
+      {lineSections.filter(([key]) => show(key)).map(([key, title]) => (
+        <fieldset key={key}>
+          <legend>{title}</legend>
+          <LinesField label={title} value={data[key]} onChange={(v) => set(key, v)} />
+          {key === 'software' && <p className="hint">Add a level to draw a bar, e.g. Photoshop 80%</p>}
         </fieldset>
-      )}
+      ))}
       {repeat.map(([key, title, list]) => (
         <RepeatList
           key={key}

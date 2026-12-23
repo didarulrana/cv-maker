@@ -27,5 +27,8 @@ export const sampleData = {
     { label: "Home District", value: "Dhaka" },
     { label: "Permanent Address", value: "Village, Post, Police Station, District" },
   ],
+  hobbies: ['Reading', 'Cycling'],
+  awards: [{ name: 'Employee of the year', year: '2023' }],
+  software: ['Figma 80%', 'VS Code 90%'],
   certifications: [{ name: 'Cloud Fundamentals', issuer: 'Example Institute', year: '2023' }],
 };
