@@ -8,6 +8,7 @@ import CoverLetterTool from './pages/CoverLetterTool.jsx';
 import PassportTool from './pages/PassportTool.jsx';
 import PhotoTool from './pages/PhotoTool.jsx';
 import Privacy from './pages/Privacy.jsx';
+import Services from './pages/Services.jsx';
 import SummaryTool from './pages/SummaryTool.jsx';
 import Gallery from './pages/Gallery.jsx';
 import useSmoothLocation from './components/useSmoothLocation.js';
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="/" element={<Gallery />} />
             <Route path="/editor/:templateId/:cvId?" element={<EditorRoute />} />
             <Route path="/my-cvs" element={<MyCVs />} />
+            <Route path="/services" element={<Services />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />

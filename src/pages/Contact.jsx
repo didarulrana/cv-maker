@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Field from '../components/Field.jsx';
 import { FACEBOOK_URL } from '../core/config.js';
 import { canSendMessage, sendMessage } from '../services/contact.js';
@@ -19,7 +19,8 @@ const Info = ({ icon, label, title, children }) => (
 
 export default function Contact() {
   const [ready, setReady] = useState(null);
-  const [form, setForm] = useState(empty);
+  const { state } = useLocation();
+  const [form, setForm] = useState({ ...empty, subject: state?.subject || '' });
   const [status, setStatus] = useState('');
   const [sending, setSending] = useState(false);
 

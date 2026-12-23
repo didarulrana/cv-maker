@@ -21,7 +21,7 @@ export default function Footer() {
         </div>
         <Column title="Career tools" links={tools.filter((t) => t.ready).map((t) => [t.path, t.name])} />
         <Column title="Templates" links={templates.map((t) => [`/editor/${t.id}`, t.name])} />
-        <Column title="Company" links={[['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy']]} />
+        <Column title="Company" links={[['/services', 'Services'], ['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy Policy']]} />
       </div>
       <div className="footer-bottom">
         <span>© 2026 CV Maker</span>

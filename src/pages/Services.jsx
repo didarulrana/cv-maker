@@ -1,0 +1,102 @@
+import { Link } from 'react-router-dom';
+import Thumbnail from '../components/Thumbnail.jsx';
+import { demoData } from '../core/demo.js';
+import { process, services } from '../core/services.js';
+import { templates } from '../templates/registry.js';
+
+const Ask = ({ service, className = 'btn btn-primary', children }) => (
+  <Link className={className} to="/contact" state={{ subject: service ? `Service request: ${service.name}` : 'Service request' }}>
+    {children}
+  </Link>
+);
+
+export default function Services() {
+  const [cv, letter, linkedin] = services;
+  const design = templates[templates.length - 1];
+
+  const features = [
+    [cv, design && <div className="visual-page"><Thumbnail template={design} data={demoData} /></div>],
+    [letter, (
+      <div className="visual-letter">
+        <strong>Dear Hiring Manager,</strong>
+        <p>I am writing to apply for the IT Officer position at [Company].</p>
+        <p>My relevant skills include [your skills].</p>
+        <p>Sincerely,<br />[Your name]</p>
+      </div>
+    )],
+    [linkedin, (
+      <div className="visual-profile">
+        <div className="cover" />
+        <span className="avatar" />
+        <strong>Sample Name</strong>
+        <span>IT Officer · Networking and support</span>
+        <b>About</b>
+        <span>[A short, clear story about your work]</span>
+      </div>
+    )],
+  ];
+
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-copy">
+          <span className="pill">Writing services</span>
+          <h1>Get your job documents written for you</h1>
+          <p>No time to write? Send your details and get help with your CV, cover letter or LinkedIn profile.</p>
+          <div className="hero-actions">
+            <Ask>Request a service</Ask>
+            <Link className="btn" to="/">Make it yourself for free</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <h2 className="section-title">How it works</h2>
+          <ol className="steps">
+            {process.map(([title, text]) => (
+              <li key={title} className="box"><strong>{title}</strong><span>{text}</span></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {features.map(([service, visual]) => (
+        <section key={service.id} className="wrap feature">
+          <div>
+            <h2>{service.name}</h2>
+            <p>{service.text}</p>
+            <ul className="points">{service.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            <Ask service={service}>Request {service.name}</Ask>
+          </div>
+          <div className="visual" aria-hidden="true">{visual}</div>
+        </section>
+      ))}
+
+      <section className="band">
+        <div className="wrap">
+          <h2 className="section-title">Choose your service</h2>
+          <p className="section-text">We confirm the price before any work starts.</p>
+          <div className="card-grid three">
+            {services.map((s) => (
+              <article key={s.id} className="box">
+                <h3>{s.name}</h3>
+                <strong className="price">{s.price || 'Price on request'}</strong>
+                <ul className="points">{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                <Ask service={s}>Choose</Ask>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap">
+        <div className="cta">
+          <h2>Prefer to do it yourself?</h2>
+          <p>The CV maker and career tools are free.</p>
+          <Link className="btn" to="/">Start free</Link>
+        </div>
+      </section>
+    </>
+  );
+}

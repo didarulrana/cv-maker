@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { tools } from '../core/tools.js';
 
+// Where the menu is a bar (not the mobile list), it opens on hover.
+const isDesktop = () => window.matchMedia('(min-width: 801px)').matches;
+
 export default function Header() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -38,8 +41,12 @@ export default function Header() {
         <span />
       </button>
       <nav id="main-menu" className={open ? 'open' : ''}>
-        <div className="menu-group">
-          <button type="button" className="nav-item" aria-expanded={toolsOpen} onClick={() => setToolsOpen(!toolsOpen)}>
+        <div
+          className="menu-group"
+          onPointerEnter={(e) => e.pointerType === 'mouse' && isDesktop() && setToolsOpen(true)}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && isDesktop() && setToolsOpen(false)}
+        >
+          <button type="button" className="nav-item" aria-expanded={toolsOpen} onClick={(e) => setToolsOpen(isDesktop() && e.detail > 0 && e.nativeEvent.pointerType === 'mouse' ? true : !toolsOpen)}>
             Career Tools ▾
           </button>
           {toolsOpen && (
@@ -55,6 +62,7 @@ export default function Header() {
           )}
         </div>
         <button type="button" className="nav-item" onClick={toTemplates}>Templates</button>
+        <NavLink className="nav-item" to="/services" onClick={close}>Services</NavLink>
         <NavLink className="nav-item" to="/about" onClick={close}>About</NavLink>
         <NavLink className="nav-item" to="/contact" onClick={close}>Contact</NavLink>
         <NavLink className="nav-item mobile-only" to="/my-cvs" onClick={close}>My CVs</NavLink>
