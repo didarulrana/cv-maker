@@ -109,6 +109,20 @@ fieldset button { padding: 6px 14px; font: inherit; font-weight: 600; color: var
 fieldset button:disabled { opacity: .4; cursor: default; }
 .entry { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 
+.stamp-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.stamp { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 14px; font: 700 13px var(--display); text-transform: uppercase; color: #8a6a0c; background: #fff; border: 3px double #d4a72c; border-radius: 8px; rotate: -2deg; cursor: pointer; }
+.stamp:nth-child(even) { border-radius: 999px; rotate: 2deg; }
+.stamp[aria-pressed='true'] { color: #fff; background: var(--brand); }
+.stamp:disabled { opacity: .55; cursor: default; }
+.stamp small { font: 400 10px var(--display); text-transform: none; }
+.hint { margin: 8px 0 14px; font-size: 14px; color: var(--muted); }
+.progress-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.progress-head span { font-size: 14px; color: var(--muted); }
+.progress-bar { display: flex; gap: 4px; }
+.progress-bar button { flex: 1; height: 18px; padding: 0; background: linear-gradient(var(--line), var(--line)) center / 100% 6px no-repeat; border: 0; cursor: pointer; }
+.progress-bar button.done { background-image: linear-gradient(var(--brand), var(--brand)); }
+.step-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.step-nav .btn:disabled { opacity: .4; cursor: default; }
 @media screen and (max-width: 800px) {
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 36px; }
   .sample-card { justify-self: center; min-height: 0; }

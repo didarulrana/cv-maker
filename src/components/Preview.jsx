@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import useGhostText, { canGhost } from './useGhostText.js';
+import { applyCountry, getCountry } from '../core/countries.js';
 import { pickFields } from '../core/fields.js';
 import { toDisplay } from '../core/format.js';
 import { withPlaceholders } from '../core/placeholder.js';
@@ -17,11 +18,15 @@ export default function Preview({ template, data, editing = false }) {
   const scale = fit * STEPS[step];
   const ghost = editing && canGhost;
   const { fields } = template;
+  const country = getCountry(data.basics.country);
   const shown = useMemo(
-    () => toDisplay(pickFields(ghost ? withPlaceholders(data) : data, fields)),
-    [ghost, data, fields],
+    () => toDisplay(applyCountry(pickFields(ghost ? withPlaceholders(data) : data, fields), country)),
+    [ghost, data, fields, country],
   );
-  const printed = useMemo(() => toDisplay(pickFields(data, fields)), [data, fields]);
+  const printed = useMemo(
+    () => toDisplay(applyCountry(pickFields(data, fields), country)),
+    [data, fields, country],
+  );
   useGhostText(page, shown);
 
   // Fits the A4 page to the panel width. Printing ignores this (print.css).

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import TemplateViewer from '../components/TemplateViewer.jsx';
 import Thumbnail from '../components/Thumbnail.jsx';
 import { demoData } from '../core/demo.js';
+import { countries } from '../core/countries.js';
 import { tools } from '../core/tools.js';
 import { templates } from '../templates/registry.js';
 
@@ -33,7 +34,7 @@ export default function Gallery() {
             <h1>Your CV, ready to send today</h1>
             <p>Write once, get the CV format for the country you need.</p>
             <ul className="stamps" aria-label="Country formats">
-              {['Bangladesh', 'Europe', 'Middle East', 'USA'].map((c) => <li key={c}>{c}</li>)}
+              {countries.map((c) => <li key={c.code}>{c.name}{!c.ready && <small> soon</small>}</li>)}
             </ul>
             <div className="actions">
               {first && <Link className="btn btn-accent" to={`/editor/${first.id}`}>Create my CV</Link>}

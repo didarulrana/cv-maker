@@ -1,7 +1,10 @@
+import { useRef } from 'react';
+import CountryStamps from './CountryStamps.jsx';
 import Field, { LinesField } from './Field.jsx';
 import PersonalFields from './PersonalFields.jsx';
 import PhotoField from './PhotoField.jsx';
 import RepeatList from './RepeatList.jsx';
+import { getCountry } from '../core/countries.js';
 import { hasField } from '../core/fields.js';
 
 const basicsFields = [
@@ -52,34 +55,86 @@ const sections = [
   ]],
 ];
 
-export default function CVForm({ data, fields: allowed, onChange }) {
-  const has = (section, key) => hasField(allowed, section, key);
-  const hasSection = (section) => !allowed || Boolean(allowed[section]);
+// Form steps. A step is skipped when the template or country leaves all of it out.
+const steps = [
+  { title: 'Your details', basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo'],
+    hint: 'নাম, ফোন আর ইমেইল দিন। নিজের নাম দিয়ে খোলা ইমেইল ব্যবহার করলে ভালো দেখায়।' },
+  { title: 'Summary', basics: ['summary'],
+    hint: '২–৩ লাইনে লিখুন আপনি কী কাজ পারেন, কত বছরের অভিজ্ঞতা আছে, আর কোন পদ খুঁজছেন।' },
+  { title: 'Experience', sections: ['experience'],
+    hint: 'সাম্প্রতিক চাকরি আগে দিন। প্রতি লাইনে একটা করে দায়িত্ব লিখুন, সম্ভব হলে সংখ্যাসহ।' },
+  { title: 'Education', sections: ['education', 'certifications'],
+    hint: 'সর্বশেষ ডিগ্রি আগে দিন। পড়া চলমান থাকলে সম্ভাব্য পাশের সাল লিখুন।' },
+  { title: 'Skills', sections: ['skills', 'languages', 'projects'],
+    hint: 'যে পদে আবেদন করছেন তার সাথে মেলে এমন দক্ষতা প্রতি লাইনে একটা করে লিখুন।' },
+  { title: 'Final details', sections: ['references', 'personal'], basics: ['declaration'],
+    hint: 'Reference দেওয়ার আগে তার অনুমতি নিন। ফাঁকা ঘর CV-তে দেখাবে না।' },
+];
+
+export default function CVForm({ data, fields: allowed, step, onStep, onChange }) {
+  const country = getCountry(data.basics.country);
+  const has = (section, key) => !country.hide.includes(key) && hasField(allowed, section, key);
+  const hasSection = (section) => !country.hide.includes(section) && (!allowed || Boolean(allowed[section]));
   const setBasics = (key, value) => onChange({ ...data, basics: { ...data.basics, [key]: value } });
   const set = (key, value) => onChange({ ...data, [key]: value });
 
+  const visible = steps.filter(
+    (s) => s.basics?.some((key) => has('basics', key)) || s.sections?.some(hasSection),
+  );
+  const index = Math.min(step, visible.length - 1);
+  const current = visible[index];
+  const inStep = (key) => current.basics?.includes(key) && has('basics', key);
+  const show = (section) => current.sections?.includes(section) && hasSection(section);
+
+  const form = useRef(null);
+  const go = (next) => {
+    onStep(next);
+    if (form.current.getBoundingClientRect().top < 0) form.current.scrollIntoView();
+  };
+
+  const repeat = sections.filter(([key]) => show(key));
+
   return (
-    <form onSubmit={(e) => e.preventDefault()}>
-      <fieldset>
-        <legend>Basics</legend>
-        {basicsFields.filter(([key]) => has('basics', key)).map(([key, label, type]) => (
-          <Field key={key} label={label} type={type} value={data.basics[key]} onChange={(v) => setBasics(key, v)} />
-        ))}
-        {has('basics', 'links') && (
-          <LinesField label="Links" value={data.basics.links} onChange={(v) => setBasics('links', v)} />
-        )}
-        {has('basics', 'photo') && <PhotoField value={data.basics.photo} onChange={(v) => setBasics('photo', v)} />}
-        {has('basics', 'summary') && (
-          <Field label="Summary" multiline value={data.basics.summary} onChange={(v) => setBasics('summary', v)} />
-        )}
-      </fieldset>
-      {hasSection('skills') && (
+    <form ref={form} onSubmit={(e) => e.preventDefault()}>
+      <CountryStamps value={country.code} onChange={(code) => setBasics('country', code)} />
+      <div className="progress">
+        <div className="progress-head">
+          <strong>{current.title}</strong>
+          <span>Step {index + 1} of {visible.length}</span>
+        </div>
+        <div className="progress-bar">
+          {visible.map((s, i) => (
+            <button key={s.title} type="button" className={i <= index ? 'done' : ''} title={s.title} aria-label={s.title} aria-current={i === index ? 'step' : undefined} onClick={() => go(i)} />
+          ))}
+        </div>
+        <p className="hint" lang="bn">{current.hint}</p>
+      </div>
+
+      {current.basics && current.basics.some((key) => has('basics', key)) && (
+        <fieldset>
+          <legend>{inStep('declaration') ? 'Declaration' : 'Basics'}</legend>
+          {basicsFields.filter(([key]) => inStep(key)).map(([key, label, type]) => (
+            <Field key={key} label={label} type={type} value={data.basics[key]} onChange={(v) => setBasics(key, v)} />
+          ))}
+          {inStep('links') && (
+            <LinesField label="Links" value={data.basics.links} onChange={(v) => setBasics('links', v)} />
+          )}
+          {inStep('photo') && <PhotoField value={data.basics.photo} onChange={(v) => setBasics('photo', v)} />}
+          {inStep('summary') && (
+            <Field label="Summary" multiline value={data.basics.summary} onChange={(v) => setBasics('summary', v)} />
+          )}
+          {inStep('declaration') && (
+            <Field label="Declaration text" multiline value={data.basics.declaration} onChange={(v) => setBasics('declaration', v)} />
+          )}
+        </fieldset>
+      )}
+      {show('skills') && (
         <fieldset>
           <legend>Skills</legend>
           <LinesField label="Skills" value={data.skills} onChange={(v) => set('skills', v)} />
         </fieldset>
       )}
-      {sections.filter(([key]) => hasSection(key)).map(([key, title, list]) => (
+      {repeat.map(([key, title, list]) => (
         <RepeatList
           key={key}
           title={title}
@@ -88,13 +143,16 @@ export default function CVForm({ data, fields: allowed, onChange }) {
           onChange={(v) => set(key, v)}
         />
       ))}
-      {hasSection('personal') && <PersonalFields items={data.personal} onChange={(v) => set('personal', v)} />}
-      {has('basics', 'declaration') && (
-        <fieldset>
-          <legend>Declaration</legend>
-          <Field label="Declaration text" multiline value={data.basics.declaration} onChange={(v) => setBasics('declaration', v)} />
-        </fieldset>
-      )}
+      {show('personal') && <PersonalFields items={data.personal} onChange={(v) => set('personal', v)} />}
+
+      <div className="step-nav">
+        <button type="button" className="btn" disabled={index === 0} onClick={() => go(index - 1)}>Back</button>
+        {index < visible.length - 1 ? (
+          <button type="button" className="btn btn-primary" onClick={() => go(index + 1)}>Next</button>
+        ) : (
+          <span lang="bn">শেষ! এবার Save PDF চাপুন।</span>
+        )}
+      </div>
     </form>
   );
 }

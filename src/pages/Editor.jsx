@@ -16,7 +16,8 @@ export default function Editor() {
   const [cv, setCV] = useState(() => (cvId ? null : createCV(templateId)));
   const [status, setStatus] = useState(state?.saved ? 'Saved' : '');
   const [dirty, setDirty] = useState(false);
-  const [tab, setTab] = useState('form');
+  const [tab, setTab] = useState(state?.tab || 'form');
+  const [step, setStep] = useState(state?.step || 0);
 
   useEffect(() => {
     if (!cvId) return;
@@ -47,7 +48,7 @@ export default function Editor() {
       setCV(saved);
       setDirty(false);
       setStatus('Saved');
-      if (!cvId) navigate(`/editor/${templateId}/${saved.id}`, { replace: true, state: { saved: true } });
+      if (!cvId) navigate(`/editor/${templateId}/${saved.id}`, { replace: true, state: { saved: true, step, tab } });
     } catch {
       setStatus('Save failed: browser storage is full or blocked');
     }
@@ -70,7 +71,7 @@ export default function Editor() {
         ))}
       </div>
       <div className={`editor show-${tab}`}>
-        <CVForm data={cv.data} fields={template.fields} onChange={change} />
+        <CVForm data={cv.data} fields={template.fields} step={step} onStep={setStep} onChange={change} />
         <Preview template={template} data={cv.data} editing />
       </div>
     </div>
