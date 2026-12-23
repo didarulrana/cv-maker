@@ -1,6 +1,6 @@
 # STATUS
-DONE: step 1-6, website design, fixes, template View, A-E, cover letter, new home, Services, T04
+DONE: step 1-6, design, tools, Services, T04, autosave, phone check, keyword match, contact form
 Templates: T01, T02, T03, T04
 NEXT: step 5 again (next design)
-Changed: templates/T04, schema, sample, demo, CVForm, TemplateViewer
-Open: Facebook link + Web3Forms key in core/config.js (Services requests need it); prices in core/services.js; old phone in git history
+Changed: Editor, App, useSmoothLocation, core/checks, core/config
+Open: send a real test message from the live Contact page; Facebook link; service prices; old phone in git history
