@@ -3,6 +3,8 @@ import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
+import PassportTool from './pages/PassportTool.jsx';
+import PhotoTool from './pages/PhotoTool.jsx';
 import Privacy from './pages/Privacy.jsx';
 import Gallery from './pages/Gallery.jsx';
 import useSmoothLocation from './components/useSmoothLocation.js';
@@ -31,6 +33,8 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/tools/photo" element={<PhotoTool />} />
+            <Route path="/tools/passport" element={<PassportTool />} />
             <Route path="*" element={<Gallery />} />
           </Routes>
         </div>
