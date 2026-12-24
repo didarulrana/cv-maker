@@ -7,7 +7,7 @@ export const reasons = [
   ['file', 'Clean A4 PDF', 'Selectable text that is ready to print or email.'],
   ['phone', 'Works on mobile', 'Switch between the form and the preview with one tap.'],
   ['lock', 'Private', 'Your CV stays in your own browser.'],
-  ['globe', 'Country formats', 'Bangladesh and Europe formats. More are coming.'],
+  ['globe', 'Country formats', 'Formats for Bangladesh, Europe, the Middle East and the USA.'],
 ];
 
 export const tips = [

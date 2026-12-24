@@ -70,7 +70,7 @@ export const bn = {
   'Switch between the form and the preview with one tap.': 'এক ট্যাপে ফর্ম আর প্রিভিউ বদলান।',
   'Private': 'গোপনীয়',
   'Your CV stays in your own browser.': 'আপনার CV আপনার ব্রাউজারেই থাকে।',
-  'Bangladesh and Europe formats. More are coming.': 'বাংলাদেশ ও ইউরোপ ফরম্যাট। আরও আসছে।',
+  'Formats for Bangladesh, Europe, the Middle East and the USA.': 'বাংলাদেশ, ইউরোপ, মধ্যপ্রাচ্য ও যুক্তরাষ্ট্রের ফরম্যাট।',
   'Everything else you need for an application.': 'আবেদনের জন্য আর যা যা লাগে।',
   'SohojCV': 'SohojCV',
   'Build a CV with a live preview and save it as a PDF.': 'লাইভ প্রিভিউ দেখে CV বানান, PDF সেভ করুন।',
@@ -407,6 +407,9 @@ export const bn = {
   'Ask before you list someone as a reference. Empty fields do not show on the CV.': 'Reference দেওয়ার আগে তার অনুমতি নিন। ফাঁকা ঘর CV-তে দেখাবে না।',
   'All done. Now press Save PDF.': 'শেষ! এবার Save PDF চাপুন।',
   'Bangladeshi CVs usually include personal details and references.': 'বাংলাদেশি CV-তে সাধারণত ব্যক্তিগত তথ্য ও reference দেওয়া হয়।',
+  'Gulf CVs often include a photo, nationality, date of birth and visa status. Leave out passport and ID numbers. Personal details show only in templates with that section, such as Corporate Navy.': 'Gulf দেশের CV-তে প্রায়ই ছবি, nationality, জন্ম তারিখ ও visa status থাকে। Passport বা ID নম্বর দেবেন না। ব্যক্তিগত তথ্য শুধু সেই section থাকা template-এ দেখায়, যেমন Corporate Navy।',
+  'US resumes leave out the photo, date of birth, marital status, religion and references. Aim for 1–2 pages.': 'US resume-তে ছবি, জন্ম তারিখ, বৈবাহিক অবস্থা, ধর্ম ও reference থাকে না। ১–২ পৃষ্ঠার মধ্যে রাখুন।',
+  'Visa Status': 'ভিসার অবস্থা',
   'European CVs usually leave out personal details, references and the declaration. Photo rules differ by country.': 'ইউরোপের CV-তে সাধারণত ব্যক্তিগত তথ্য, reference ও declaration থাকে না। ছবির নিয়ম দেশভেদে আলাদা।',
 
   // Templates page

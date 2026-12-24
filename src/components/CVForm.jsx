@@ -157,7 +157,7 @@ export default function CVForm({ data, fields: allowed, step, onStep, onChange }
           onChange={(v) => set(key, v)}
         />
       ))}
-      {show('personal') && <PersonalFields items={data.personal} onChange={(v) => set('personal', v)} />}
+      {show('personal') && <PersonalFields items={data.personal} extra={country.personal} onChange={(v) => set('personal', v)} />}
 
       <div className="step-nav">
         <button type="button" className="btn" disabled={index === 0} onClick={() => go(index - 1)}>{tr('Back')}</button>
