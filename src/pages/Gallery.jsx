@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import TemplateViewer from '../components/TemplateViewer.jsx';
-import Thumbnail from '../components/Thumbnail.jsx';
-import { demoData } from '../core/demo.js';
+import TemplateCard from '../components/TemplateCard.jsx';
 import Icon from '../components/Icon.jsx';
 import { countries } from '../core/countries.js';
 import { faqs, reasons, ticks, tips } from '../core/home.js';
@@ -14,15 +13,9 @@ export default function Gallery() {
   const tr = useT();
   const list = useRef(null);
   const first = templates[0];
+  const featured = templates.filter((t) => t.featured).slice(0, 6);
   const [viewing, setViewing] = useState(null);
-  const { state, key } = useLocation();
   const scrollToTemplates = () => list.current.scrollIntoView({ behavior: 'smooth' });
-
-  useEffect(() => {
-    if (state?.section !== 'templates') return undefined;
-    const timer = setTimeout(scrollToTemplates, 60);
-    return () => clearTimeout(timer);
-  }, [state, key]);
 
   return (
     <>
@@ -48,23 +41,10 @@ export default function Gallery() {
         <div className="wrap">
           <h2 ref={list} className="section-title">{tr('CV templates')}</h2>
           <p className="section-text">{tr('Look inside a design first, then use the one you like.')}</p>
-        <div className="grid">
-          {templates.map((t) => (
-            <article key={t.id} className="tile">
-              <div className="tile-open" onClick={() => setViewing(t)}>
-                <Thumbnail template={t} data={demoData} />
-              </div>
-              <span className="tile-name">
-                <strong>{t.name}</strong>
-                <span className="badge">{tr(t.tier === 'free' ? 'Free' : 'Paid')}</span>
-              </span>
-              <div className="tile-actions">
-                <button type="button" className="btn" aria-label={tr('View {name}', { name: t.name })} onClick={() => setViewing(t)}>{tr('View')}</button>
-                <Link className="btn btn-primary" aria-label={tr('Use {name}', { name: t.name })} to={`/editor/${t.id}`}>{tr('Use template')}</Link>
-              </div>
-            </article>
-          ))}
-        </div>
+          <div className="tile-row">
+            {featured.map((t) => <TemplateCard key={t.id} template={t} onView={setViewing} />)}
+          </div>
+          <p className="view-all"><Link className="btn" to="/templates">{tr('View All Templates')}</Link></p>
         </div>
       </section>
 

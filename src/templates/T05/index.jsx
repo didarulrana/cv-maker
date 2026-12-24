@@ -1,6 +1,9 @@
 import './style.css';
 
 export const meta = { id: 'T05', name: 'Timeline Portfolio', tier: 'free',
+  category: 'Creative',
+  description: 'A timeline for your jobs and dot ratings for skills.',
+  featured: true, // shown on the home page
   // Only what the original design has.
   columns: 2,
   fields: {

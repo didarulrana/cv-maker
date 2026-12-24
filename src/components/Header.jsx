@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { tools } from '../core/tools.js';
 import { LanguageSwitch, useT } from './i18n.jsx';
 
@@ -9,7 +9,6 @@ const isDesktop = () => window.matchMedia('(min-width: 801px)').matches;
 export default function Header() {
   const tr = useT();
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false); // mobile menu
   const [toolsOpen, setToolsOpen] = useState(false);
 
@@ -29,12 +28,6 @@ export default function Header() {
       document.removeEventListener('click', onClick);
     };
   }, []);
-
-  // HashRouter owns the URL hash, so the section is passed as navigation state.
-  const toTemplates = () => {
-    close();
-    navigate('/', { state: { section: 'templates' } });
-  };
 
   return (
     <header className="topbar">
@@ -63,7 +56,7 @@ export default function Header() {
             </div>
           )}
         </div>
-        <button type="button" className="nav-item" onClick={toTemplates}>{tr('Templates')}</button>
+        <NavLink className="nav-item" to="/templates" onClick={close}>{tr('Templates')}</NavLink>
         <NavLink className="nav-item" to="/services" onClick={close}>{tr('Services')}</NavLink>
         <NavLink className="nav-item" to="/about" onClick={close}>{tr('About')}</NavLink>
         <NavLink className="nav-item" to="/contact" onClick={close}>{tr('Contact')}</NavLink>

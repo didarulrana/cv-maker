@@ -4,6 +4,9 @@ import '@fontsource/carlito/700.css';
 import './style.css';
 
 export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free',
+  category: 'Corporate',
+  description: 'A single navy column that is easy to read.',
+  featured: true, // shown on the home page
   // Only what the original design has.
   fields: {
     basics: ['name', 'title', 'email', 'phone', 'address', 'photo', 'summary', 'declaration'],

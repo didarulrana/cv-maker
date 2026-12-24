@@ -408,4 +408,22 @@ export const bn = {
   'All done. Now press Save PDF.': 'শেষ! এবার Save PDF চাপুন।',
   'Bangladeshi CVs usually include personal details and references.': 'বাংলাদেশি CV-তে সাধারণত ব্যক্তিগত তথ্য ও reference দেওয়া হয়।',
   'European CVs usually leave out personal details, references and the declaration. Photo rules differ by country.': 'ইউরোপের CV-তে সাধারণত ব্যক্তিগত তথ্য, reference ও declaration থাকে না। ছবির নিয়ম দেশভেদে আলাদা।',
+
+  // Templates page
+  'View All Templates': 'সব টেমপ্লেট দেখুন',
+  'Explore CV Templates': 'CV টেমপ্লেট ঘুরে দেখুন',
+  'Find the perfect professional CV template for your career.': 'আপনার ক্যারিয়ারের জন্য মানানসই প্রফেশনাল CV টেমপ্লেট খুঁজে নিন।',
+  'Search templates': 'টেমপ্লেট খুঁজুন',
+  'Categories': 'ক্যাটাগরি',
+  'All': 'সব',
+  'No templates match your search.': 'আপনার খোঁজের সাথে কোনো টেমপ্লেট মেলেনি।',
+  'Corporate': 'কর্পোরেট',
+  'Creative': 'ক্রিয়েটিভ',
+  'Modern': 'মডার্ন',
+  'Two columns with a photo, for experience-rich CVs.': 'ছবিসহ দুই কলাম, বেশি অভিজ্ঞতার CV-র জন্য।',
+  'A green accent with your photo and contacts up front.': 'সবুজ রঙের ছোঁয়া, ছবি আর যোগাযোগের তথ্য সামনে।',
+  'A single navy column that is easy to read.': 'নেভি রঙের এক কলাম, পড়তে সহজ।',
+  'A grey sidebar with skill and language bars.': 'ধূসর সাইডবার, দক্ষতা ও ভাষার বারসহ।',
+  'A timeline for your jobs and dot ratings for skills.': 'চাকরির টাইমলাইন আর দক্ষতার ডট রেটিং।',
+  'A wide name header above education and experience.': 'উপরে বড় নাম, নিচে শিক্ষা ও অভিজ্ঞতা।',
 };

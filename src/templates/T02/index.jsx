@@ -1,6 +1,9 @@
 import './style.css';
 
 export const meta = { id: 'T02', name: 'Green Profile', tier: 'free',
+  category: 'Creative',
+  description: 'A green accent with your photo and contacts up front.',
+  featured: true, // shown on the home page
   // Only what the original design has.
   columns: 2,
   fields: {

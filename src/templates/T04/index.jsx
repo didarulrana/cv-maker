@@ -1,6 +1,8 @@
 import './style.css';
 
 export const meta = { id: 'T04', name: 'Grey Sidebar', tier: 'free',
+  category: 'Modern',
+  description: 'A grey sidebar with skill and language bars.',
   // Only what the original design has.
   columns: 2,
   fields: {

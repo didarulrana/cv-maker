@@ -3,6 +3,9 @@ import '@fontsource/carlito/700.css';
 import './style.css';
 
 export const meta = { id: 'T01', name: 'Classic Two Column', tier: 'free',
+  category: 'Professional',
+  description: 'Two columns with a photo, for experience-rich CVs.',
+  featured: true, // shown on the home page
   // Only what the original design has.
   columns: 2,
   fields: {

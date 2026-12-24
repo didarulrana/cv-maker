@@ -1,6 +1,9 @@
 import './style.css';
 
 export const meta = { id: 'T06', name: 'Header Band', tier: 'free',
+  category: 'Modern',
+  description: 'A wide name header above education and experience.',
+  featured: true, // shown on the home page
   // Only what the original design has.
   columns: 2,
   fields: {
