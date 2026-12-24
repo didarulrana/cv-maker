@@ -9,7 +9,7 @@ export async function sendMessage({ name, email, subject, message, botcheck = fa
   const response = await fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: subject?.trim() || 'CV Maker contact form', name, email, message, botcheck }),
+    body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: subject?.trim() || 'SohojCV contact form', name, email, message, botcheck }),
   });
   const result = await response.json();
   if (!response.ok || !result.success) throw new Error(result.message || 'Send failed');

@@ -95,7 +95,7 @@ export default function Services() {
       <section className="wrap">
         <div className="cta">
           <h2>{tr('Prefer to do it yourself?')}</h2>
-          <p>{tr('The CV maker and career tools are free.')}</p>
+          <p>{tr('SohojCV and its career tools are free.')}</p>
           <Link className="btn" to="/">{tr('Start free')}</Link>
         </div>
       </section>

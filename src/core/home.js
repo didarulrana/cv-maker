@@ -18,7 +18,7 @@ export const tips = [
 ];
 
 export const faqs = [
-  ['Is CV Maker really free?', 'Yes. You can make and download your CV without paying or signing up.'],
+  ['Is SohojCV really free?', 'Yes. You can make and download your CV without paying or signing up.'],
   ['Where is my information saved?', 'Only in this browser on your device. Use Export JSON to keep a backup, because clearing browser data deletes saved CVs.'],
   ['Can I make a CV on my phone?', 'Yes. Fill in the Form tab, check the Preview tab, then tap Save PDF.'],
   ['How long should my CV be?', 'One page is good for freshers. Two pages is fine with several years of experience.'],

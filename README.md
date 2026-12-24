@@ -1,1 +1,1 @@
-# cv-maker
+# SohojCV

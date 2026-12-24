@@ -57,7 +57,9 @@ main { min-height: 70vh; }
 .muted { color: var(--muted); font-size: 15px; }
 
 .hero { padding: 56px 20px 48px; text-align: center; background: radial-gradient(70% 90% at 15% 0%, #dff1e8, transparent 70%), radial-gradient(50% 70% at 90% 10%, #fbf0d0, transparent 70%); }
+.logo { display: block; width: auto; height: 38px; }
 .hero-copy { max-width: 780px; margin: 0 auto; }
+.hero-art { display: block; width: min(420px, 100%); height: auto; margin: -24px auto 18px; }
 .hero-copy h1 { margin: 18px 0 14px; font-size: clamp(36px, 6vw, 62px); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
 .hero-copy p { max-width: 52ch; margin: 0 auto 26px; font-size: 19px; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }

@@ -21,6 +21,7 @@ export default function Gallery() {
     <>
       <section className="hero">
         <div className="hero-copy">
+          <img className="hero-art" src={`${import.meta.env.BASE_URL}brand/hero.svg`} alt={tr('SohojCV: building a CV that moves your career forward')} width="480" height="244" />
           <span className="pill">{tr('Free CV maker for job seekers')}</span>
           <h1>{tr('Your CV, ready to send today')}</h1>
           <p>{tr('Pick a template, fill in your details, watch the preview and save it as a PDF.')}</p>
@@ -47,7 +48,7 @@ export default function Gallery() {
       </section>
 
       <section className="wrap">
-        <h2 className="section-title">{tr('Why use CV Maker?')}</h2>
+        <h2 className="section-title">{tr('Why use SohojCV?')}</h2>
         <p className="section-text">{tr('Simple things that save you time when you apply.')}</p>
         <div className="card-grid three">
           {reasons.map(([icon, title, text]) => (
@@ -68,7 +69,7 @@ export default function Gallery() {
             {first && (
               <article className="box">
                 <Icon name="file" />
-                <h3>{tr('CV Maker')}</h3>
+                <h3>{tr('SohojCV')}</h3>
                 <p>{tr('Build a CV with a live preview and save it as a PDF.')}</p>
                 <Link className="btn btn-primary" to={`/editor/${first.id}`}>{tr('Start your CV')}</Link>
               </article>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { tools } from '../core/tools.js';
 import { templates } from '../templates/registry.js';
 import { useT } from './i18n.jsx';
+import Logo from './Logo.jsx';
 
 const Column = ({ title, links }) => (
   <div>
@@ -18,7 +19,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-top">
         <div>
-          <Link className="brand" to="/">CV Maker</Link>
+          <Link className="brand" to="/"><Logo dark /></Link>
           <p>{tr('A free CV and job application toolkit that runs in your browser.')}</p>
         </div>
         <Column title={tr('Career tools')} links={tools.filter((t) => t.ready).map((t) => [t.path, tr(t.name)])} />
@@ -26,7 +27,7 @@ export default function Footer() {
         <Column title={tr('Company')} links={[['/services', tr('Services')], ['/about', tr('About')], ['/contact', tr('Contact')], ['/privacy', tr('Privacy Policy')]]} />
       </div>
       <div className="footer-bottom">
-        <span>© 2026 CV Maker</span>
+        <span>© 2026 SohojCV</span>
         <span>
           {tr('Made by')}{' '}
           <a href="https://didarulrana.github.io/" target="_blank" rel="noopener noreferrer">Didarul Islam Rana</a>

@@ -63,7 +63,7 @@ export default function Contact() {
             </Info>
           )}
           <Info icon="✉" label={tr('Email support')} title={tr('Use the message form')}>{tr('We reply to the email address you give.')}</Info>
-          <Info icon="◷" label={tr('Response time')} title={tr('As soon as we can')}>{tr('CV Maker is run by one person.')}</Info>
+          <Info icon="◷" label={tr('Response time')} title={tr('As soon as we can')}>{tr('SohojCV is run by one person.')}</Info>
           <Info icon="⌖" label={tr('Based in')} title={tr('Dhaka, Bangladesh')}>{tr('Made for job seekers.')}</Info>
         </ul>
         <p className="privacy-note">{tr('We use your details only to reply. No newsletters.')}</p>
