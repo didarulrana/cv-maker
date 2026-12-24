@@ -7,7 +7,7 @@ import { cvText } from '../core/checks.js';
 import { createCV, normalizeData } from '../core/schema.js';
 import { exportPDF } from '../services/export.js';
 import { getCV, saveCV } from '../services/storage.js';
-import { getTemplate } from '../templates/registry.js';
+import { getTemplate, templates } from '../templates/registry.js';
 import { useT } from '../components/i18n.jsx';
 
 const AUTOSAVE_DELAY = 800; // ms after the last change
@@ -103,10 +103,23 @@ export default function Editor({ draftKey }) {
     flush();
   }
 
+  // Only the design changes: the data stays, including parts this design does not show.
+  async function switchTemplate(id) {
+    const next = { ...cv, templateId: id };
+    setCV(next);
+    if (stored.current || pending.current) {
+      pending.current = next;
+      await flush();
+    }
+    navigate(stored.current ? `/editor/${id}/${next.id}` : `/editor/${id}`, { replace: true, state: { draft: draftKey } });
+  }
+
   return (
     <div className="wrap wrap-wide">
       <div className="actions toolbar">
-        <strong className="toolbar-name">{template.name}</strong>
+        <select className="toolbar-template" aria-label={tr('Template')} value={template.id} onChange={(e) => switchTemplate(e.target.value)}>
+          {templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+        </select>
         <span role="status">{tr(status)}</span>
         <button type="button" className="btn" onClick={() => downloadCV(cv)}>{tr('Export JSON')}</button>
         <button type="button" className="btn" onClick={save}>{tr('Save')}</button>

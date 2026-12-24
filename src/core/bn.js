@@ -447,4 +447,7 @@ export const bn = {
   'ATS score: {n}/100': 'ATS স্কোর: {n}/100',
   'An estimate by our own rules: keywords 60%, layout and content 40%. Real hiring systems differ.': 'আমাদের নিজস্ব নিয়মে আন্দাজ: keyword ৬০%, layout ও content ৪০%। আসল hiring system আলাদা হতে পারে।',
   'An estimate by our own rules, from layout and content only. Add a job description to include keywords.': 'আমাদের নিজস্ব নিয়মে আন্দাজ, শুধু layout ও content থেকে। Keyword ধরতে job description দিন।',
+  'Template': 'টেমপ্লেট',
+  'ATS': 'ATS',
+  'One column layouts, which ATS software reads more reliably.': 'এক column-এর layout, যা ATS software তুলনামূলক ভালো পড়তে পারে।',
 };

@@ -108,7 +108,7 @@ main { min-height: 70vh; }
 .empty { padding: 48px 20px; text-align: center; background: #fff; border: 2px dashed var(--line); border-radius: 12px; }
 
 .toolbar { position: sticky; top: var(--header); z-index: 2; padding: 12px 0; margin-bottom: 12px; background: var(--desk); }
-.toolbar-name { font: 700 20px var(--display); }
+.toolbar-template { min-height: 44px; padding: 6px 10px; font: 700 18px var(--display); color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .toolbar [role='status'] { margin-right: auto; color: var(--muted); font-size: 15px; }
 .tabs { display: none; }
 .editor { display: grid; grid-template-columns: minmax(300px, 440px) minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -243,7 +243,7 @@ fieldset button:disabled { opacity: .4; cursor: default; }
   .steps { grid-template-columns: 1fr; }
   .wrap { padding: 16px 12px; }
   .wrap-wide { padding-top: 0; }
-  .toolbar-name { display: none; }
+  .toolbar-template { flex-basis: 100%; min-height: 40px; font-size: 15px; }
   .toolbar [role='status'] { flex-basis: 100%; }
   .toolbar [role='status']:empty { display: none; }
   .toolbar { position: static; }
