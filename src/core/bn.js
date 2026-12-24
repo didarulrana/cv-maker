@@ -410,6 +410,10 @@ export const bn = {
   'European CVs usually leave out personal details, references and the declaration. Photo rules differ by country.': 'ইউরোপের CV-তে সাধারণত ব্যক্তিগত তথ্য, reference ও declaration থাকে না। ছবির নিয়ম দেশভেদে আলাদা।',
 
   // Templates page
+  'Previous templates': 'আগের টেমপ্লেট',
+  'Next templates': 'পরের টেমপ্লেট',
+  'Pause slideshow': 'স্লাইড থামান',
+  'Play slideshow': 'স্লাইড চালান',
   'View All Templates': 'সব টেমপ্লেট দেখুন',
   'Explore CV Templates': 'CV টেমপ্লেট ঘুরে দেখুন',
   'Find the perfect professional CV template for your career.': 'আপনার ক্যারিয়ারের জন্য মানানসই প্রফেশনাল CV টেমপ্লেট খুঁজে নিন।',

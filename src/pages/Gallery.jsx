@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import TemplateViewer from '../components/TemplateViewer.jsx';
-import TemplateCard from '../components/TemplateCard.jsx';
+import TemplateCarousel from '../components/TemplateCarousel.jsx';
 import Icon from '../components/Icon.jsx';
 import { countries } from '../core/countries.js';
 import { faqs, reasons, ticks, tips } from '../core/home.js';
@@ -41,9 +41,7 @@ export default function Gallery() {
         <div className="wrap">
           <h2 ref={list} className="section-title">{tr('CV templates')}</h2>
           <p className="section-text">{tr('Look inside a design first, then use the one you like.')}</p>
-          <div className="tile-row">
-            {featured.map((t) => <TemplateCard key={t.id} template={t} onView={setViewing} />)}
-          </div>
+          <TemplateCarousel templates={featured} onView={setViewing} stop={Boolean(viewing)} />
           <p className="view-all"><Link className="btn" to="/templates">{tr('View All Templates')}</Link></p>
         </div>
       </section>
