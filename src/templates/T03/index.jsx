@@ -9,7 +9,7 @@ export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free',
   featured: true, // shown on the home page
   // Only what the original design has.
   fields: {
-    basics: ['name', 'title', 'email', 'phone', 'address', 'photo', 'summary', 'declaration'],
+    basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary', 'declaration'],
     experience: ['role', 'company', 'location', 'start', 'end', 'bullets'],
     education: ['degree', 'school', 'end', 'result'],
     skills: true,

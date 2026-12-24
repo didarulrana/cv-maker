@@ -2,7 +2,7 @@ export const SCHEMA_VERSION = 1;
 
 export function createEmptyData() {
   return {
-    basics: { name: '', title: '', email: '', phone: '', address: '', links: [], photo: '', summary: '', declaration: '', country: 'BD' },
+    basics: { name: '', title: '', email: '', phone: '', address: '', links: [], linkedin: '', github: '', portfolio: '', photo: '', summary: '', declaration: '', country: 'BD' },
     experience: [], // { role, company, location, start, end, desc, bullets[] }
     education: [], // { degree, school, location, start, end, result }
     skills: [],

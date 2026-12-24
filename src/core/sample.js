@@ -5,7 +5,7 @@ export const sampleData = {
   ...createEmptyData(),
   basics: {
     name: 'Tanvir Ahmed', title: 'Software Engineer', email: 'tanvir@example.com', phone: '+880 1XXX-XXXXXX',
-    address: 'Dhaka, Bangladesh', links: ['example.com/tanvir'], photo: '',
+    address: 'Dhaka, Bangladesh', links: [], portfolio: 'example.com/tanvir', photo: '',
     summary: 'Software engineer with five years of experience building web applications that are fast, reliable and easy to use. Comfortable working from the first sketch to release.',
     declaration: 'I declare that the information above is true to the best of my knowledge.',
   },

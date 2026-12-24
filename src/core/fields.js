@@ -1,7 +1,11 @@
 // A template's meta.fields lists what its design has: a missing section is not
 // shown in the form or printed. `true` keeps a whole section. Saved data is never deleted.
 export const hasField = (fields, section, key) =>
-  !fields || fields[section] === true || Boolean(fields[section]?.includes(key));
+  !fields || fields[section] === true
+  || Boolean(fields[section]?.includes(section === 'basics' && SOCIAL.includes(key) ? 'links' : key));
+
+// The profile fields are links too, so a template that shows links shows them.
+const SOCIAL = ['linkedin', 'github', 'portfolio'];
 
 const empty = (value) => (Array.isArray(value) ? [] : '');
 
@@ -14,7 +18,10 @@ export function pickFields(data, fields) {
     Object.entries(data).map(([section, value]) => {
       const allowed = fields[section];
       if (allowed === true) return [section, value];
-      if (section === 'basics') return [section, pick(value, allowed || [])];
+      if (section === 'basics') {
+        const keys = allowed || [];
+        return [section, pick(value, keys.includes('links') ? [...keys, ...SOCIAL] : keys)];
+      }
       return [section, allowed ? value.map((item) => pick(item, allowed)) : []];
     }),
   );

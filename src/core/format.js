@@ -16,6 +16,11 @@ const fullDate = (value) => {
 export function toDisplay(data) {
   return {
     ...data,
+    // Templates print one list of links.
+    basics: {
+      ...data.basics,
+      links: [data.basics.linkedin, data.basics.github, data.basics.portfolio, ...data.basics.links].filter(Boolean),
+    },
     experience: data.experience.map((e) => ({ ...e, start: monthYear(e.start), end: monthYear(e.end) })),
     references: data.references.map(({ name, role, phone, email, contact }) => ({
       name,

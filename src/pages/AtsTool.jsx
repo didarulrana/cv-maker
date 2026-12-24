@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import CheckList from '../components/CheckList.jsx';
 import Field from '../components/Field.jsx';
-import { cvText, layoutChecks, matchKeywords } from '../core/checks.js';
+import { atsScore, cvText, layoutChecks, matchKeywords } from '../core/checks.js';
 import { applyCountry, getCountry } from '../core/countries.js';
 import { pickFields } from '../core/fields.js';
 import { normalizeData } from '../core/schema.js';
@@ -39,7 +39,9 @@ export default function AtsTool() {
       setResult({ error: 'Choose a saved CV or paste your CV text first.' });
       return;
     }
-    setResult({ layout: layoutChecks(text, { data, columns }), match: job.trim() ? matchKeywords(text, job) : null });
+    const layout = layoutChecks(text, { data, columns });
+    const match = job.trim() ? matchKeywords(text, job) : null;
+    setResult({ layout, match, score: atsScore(layout, match) });
   }
 
   const change = (set) => (value) => { set(value); setResult(null); };
@@ -54,7 +56,7 @@ export default function AtsTool() {
           <select value={cvId} onChange={(e) => change(setCvId)(e.target.value)}>
             <option value="">{tr('Paste text below')}</option>
             {cvs.map((cv) => (
-              <option key={cv.id} value={cv.id}>{cv.data.basics.name || tr('Untitled')} ({getTemplate(cv.templateId)?.name || cv.templateId})</option>
+              <option key={cv.id} value={cv.id}>{cv.name || cv.data.basics.name || tr('Untitled')} ({getTemplate(cv.templateId)?.name || cv.templateId})</option>
             ))}
           </select>
         </label>
@@ -64,6 +66,13 @@ export default function AtsTool() {
       </div>
       <div role="status">
         {result?.error && <p>{tr(result.error)}</p>}
+        {result?.layout && (
+          <div className="card">
+            <h2>{tr('ATS score: {n}/100', { n: result.score })}</h2>
+            <progress max="100" value={result.score} />
+            <p className="muted">{tr(result.match ? 'An estimate by our own rules: keywords 60%, layout and content 40%. Real hiring systems differ.' : 'An estimate by our own rules, from layout and content only. Add a job description to include keywords.')}</p>
+          </div>
+        )}
         {result?.match && (
           <>
             <h2>{tr('Keywords')}</h2>

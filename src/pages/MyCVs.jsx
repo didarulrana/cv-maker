@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Thumbnail from '../components/Thumbnail.jsx';
-import { downloadCV } from '../components/download.js';
+import { downloadBackup, downloadCV } from '../components/download.js';
 import { normalizeData } from '../core/schema.js';
-import { deleteCV, importJSON, listCVs } from '../services/storage.js';
+import { deleteCV, duplicateCV, importJSON, listCVs, renameCV } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
 import { useT } from '../components/i18n.jsx';
 
@@ -23,13 +23,37 @@ export default function MyCVs() {
     setCVs(await listCVs());
   }
 
+  const title = (cv) => cv.name || cv.data.basics.name || tr('Untitled');
+
+  // Runs a storage change, then shows the new list.
+  async function change(action) {
+    setError('');
+    try {
+      await action();
+    } catch {
+      setError('Save failed: browser storage is full or blocked');
+    }
+    setCVs(await listCVs());
+  }
+
+  function rename(cv) {
+    const name = window.prompt(tr('New name for this CV'), title(cv));
+    if (name !== null) change(() => renameCV(cv.id, name));
+  }
+
   async function importFile(event) {
     const input = event.target;
     const file = input.files[0];
     if (!file) return;
     try {
       const cv = await importJSON(await file.text());
-      navigate(`/editor/${cv.templateId}/${cv.id}`);
+      if (cv) {
+        navigate(`/editor/${cv.templateId}/${cv.id}`);
+        return;
+      }
+      setError('');
+      setCVs(await listCVs());
+      input.value = '';
     } catch (e) {
       setError(e.message);
       input.value = '';
@@ -40,12 +64,15 @@ export default function MyCVs() {
     <div className="wrap">
       <div className="page-head">
         <h1>{tr('My CVs')}</h1>
-        <label className="btn file-btn">
-          {tr('Import JSON')}
-          <input className="visually-hidden" type="file" accept=".json,application/json" onChange={importFile} />
-        </label>
+        <div className="actions">
+          {cvs.length > 0 && <button type="button" className="btn" onClick={downloadBackup}>{tr('Backup all CVs')}</button>}
+          <label className="btn file-btn">
+            {tr('Restore / Import')}
+            <input className="visually-hidden" type="file" accept=".json,application/json" onChange={importFile} />
+          </label>
+        </div>
       </div>
-      <p className="muted">{tr('Your CVs are saved only in this browser. Export JSON to keep a backup.')}</p>
+      <p className="muted">{tr('Your CVs are saved only in this browser. Back them up to keep a copy.')}</p>
       {error && <p role="alert">{tr(error)}</p>}
       {cvs.length === 0 ? (
         <div className="empty">
@@ -62,10 +89,12 @@ export default function MyCVs() {
                 {template && (
                   <Link to={edit} tabIndex={-1}><Thumbnail template={template} data={normalizeData(cv.data)} /></Link>
                 )}
-                <strong>{cv.data.basics.name || tr('Untitled')}</strong>
+                <strong>{title(cv)}</strong>
                 <span className="muted">{tr('Saved')} {new Date(cv.updatedAt).toLocaleString()}</span>
                 <div className="actions">
                   <Link className="btn btn-primary" to={edit}>{tr('Edit')}</Link>
+                  <button type="button" className="btn" onClick={() => rename(cv)}>{tr('Rename')}</button>
+                  <button type="button" className="btn" onClick={() => change(() => duplicateCV(cv.id, `${title(cv)} (${tr('copy')})`))}>{tr('Duplicate')}</button>
                   <button type="button" className="btn" onClick={() => downloadCV(cv)}>{tr('Export JSON')}</button>
                   <button type="button" className="btn btn-danger" onClick={() => remove(cv)}>{tr('Delete')}</button>
                 </div>

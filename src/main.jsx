@@ -5,6 +5,8 @@ import App from './App.jsx';
 import { LanguageProvider } from './components/i18n.jsx';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
+import '@fontsource/noto-sans-bengali/bengali-400.css';
+import '@fontsource/noto-sans-bengali/bengali-700.css';
 import './index.css';
 import './print.css';
 

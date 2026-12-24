@@ -2,7 +2,7 @@
 @font-face { font-family: 'T02 Poppins'; font-weight: 600; font-display: swap; src: url('./fonts/poppins-latin-600-normal.woff2') format('woff2'); }
 @font-face { font-family: 'T02 Poppins'; font-weight: 700; font-display: swap; src: url('./fonts/poppins-latin-700-normal.woff2') format('woff2'); }
 
-.t02 { display: grid; grid-template-columns: minmax(0, 58mm) minmax(0, 1fr); column-gap: 12mm; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 14mm; background: #fff; color: #414042; font-family: 'T02 Poppins', sans-serif; font-size: 9pt; line-height: 1.5; overflow-wrap: anywhere; }
+.t02 { display: grid; grid-template-columns: minmax(0, 58mm) minmax(0, 1fr); column-gap: 12mm; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 14mm; background: #fff; color: #414042; font-family: 'T02 Poppins', 'Noto Sans Bengali', sans-serif; font-size: 9pt; line-height: 1.5; overflow-wrap: anywhere; }
 .t02 h1, .t02 h2, .t02 h3 { margin: 0; color: #282926; font-family: inherit; letter-spacing: normal; }
 .t02 h1 { font-size: 27pt; font-weight: 700; line-height: 1.1; overflow-wrap: break-word; }
 .t02 h2 { margin: 7mm 0 3mm; color: #40ad49; font-size: 10.5pt; font-weight: 700; text-transform: uppercase; }

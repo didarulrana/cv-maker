@@ -92,6 +92,13 @@ export function layoutChecks(text, { data, columns = 1 } = {}) {
   return results;
 }
 
+// 0–100 from our own rules. With a job description, keywords count for 60%.
+export function atsScore(layout, match) {
+  const passed = layout.filter((r) => r.ok).length / layout.length;
+  const total = match ? match.found.length + match.missing.length : 0;
+  return Math.round(100 * (total ? 0.6 * (match.found.length / total) + 0.4 * passed : passed));
+}
+
 const CLICHES = ['hardworking', 'hard working', 'hard-working', 'team player', 'go-getter', 'self-motivated', 'dynamic', 'passionate', 'detail-oriented', 'synergy', 'think outside the box', 'quick learner', 'sincere', 'punctual'];
 
 export function summaryChecks(text) {

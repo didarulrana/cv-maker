@@ -14,6 +14,9 @@ const basicsFields = [
   ['email', 'Email', 'email'],
   ['phone', 'Phone', 'tel'],
   ['address', 'Address'],
+  ['linkedin', 'LinkedIn', 'url'],
+  ['github', 'GitHub', 'url'],
+  ['portfolio', 'Portfolio website', 'url'],
 ];
 
 // Sections that are a plain list, one item per line.
@@ -69,7 +72,7 @@ const sections = [
 
 // Form steps. A step is skipped when the template or country leaves all of it out.
 const steps = [
-  { title: 'Your details', basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo'],
+  { title: 'Your details', basics: ['name', 'title', 'email', 'phone', 'address', 'linkedin', 'github', 'portfolio', 'links', 'photo'],
     hint: 'Add your name, phone and email. An email address made from your name looks best.' },
   { title: 'Summary', basics: ['summary'],
     hint: 'In 2–3 lines, say what you can do, your years of experience and the job you want.' },
@@ -130,7 +133,7 @@ export default function CVForm({ data, fields: allowed, step, onStep, onChange }
             <Field key={key} label={label} type={type} value={data.basics[key]} onChange={(v) => setBasics(key, v)} />
           ))}
           {inStep('links') && (
-            <LinesField label="Links" value={data.basics.links} onChange={(v) => setBasics('links', v)} />
+            <LinesField label="Other links" value={data.basics.links} onChange={(v) => setBasics('links', v)} />
           )}
           {inStep('photo') && <PhotoField value={data.basics.photo} onChange={(v) => setBasics('photo', v)} />}
           {inStep('summary') && (
