@@ -308,3 +308,9 @@ input:not([type='range']):focus, textarea:focus, select:focus, summary:focus:not
   .progress-head { margin-bottom: 2px; }
   .progress .hint { margin: 4px 0 8px; font-size: 13px; }
 }
+
+/* Phones: cards and service sections are centred. */
+@media screen and (max-width: 800px) {
+  .box, .feature > div:first-child { align-items: center; text-align: center; }
+  .box .points li, .feature .points li { padding-left: 0; text-indent: 0; }
+}
