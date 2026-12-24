@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { tools } from '../core/tools.js';
-import Logo from './Logo.jsx';
+import HomeLink from './HomeLink.jsx';
 import { LanguageSwitch, useT } from './i18n.jsx';
 
 // Where the menu is a bar (not the mobile list), it opens on hover.
@@ -32,7 +32,7 @@ export default function Header() {
 
   return (
     <header className="topbar">
-      <Link to="/" className="brand" onClick={close}><Logo /></Link>
+      <HomeLink onClick={close} />
       <button type="button" className="burger" aria-label={tr('Menu')} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>
         <span />
       </button>

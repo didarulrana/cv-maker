@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { tools } from '../core/tools.js';
 import { templates } from '../templates/registry.js';
 import { useT } from './i18n.jsx';
-import Logo from './Logo.jsx';
+import HomeLink from './HomeLink.jsx';
 
 const Column = ({ title, links }) => (
   <div>
@@ -19,7 +19,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-top">
         <div>
-          <Link className="brand" to="/"><Logo dark /></Link>
+          <HomeLink dark />
           <p>{tr('A free CV and job application toolkit that runs in your browser.')}</p>
         </div>
         <Column title={tr('Career tools')} links={tools.filter((t) => t.ready).map((t) => [t.path, tr(t.name)])} />

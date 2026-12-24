@@ -414,7 +414,6 @@ export const bn = {
   'Next templates': 'পরের টেমপ্লেট',
   'Pause slideshow': 'স্লাইড থামান',
   'Play slideshow': 'স্লাইড চালান',
-  'SohojCV: building a CV that moves your career forward': 'SohojCV: ক্যারিয়ার এগিয়ে নেওয়ার CV তৈরি',
   'View All Templates': 'সব টেমপ্লেট দেখুন',
   'Explore CV Templates': 'CV টেমপ্লেট ঘুরে দেখুন',
   'Find the perfect professional CV template for your career.': 'আপনার ক্যারিয়ারের জন্য মানানসই প্রফেশনাল CV টেমপ্লেট খুঁজে নিন।',

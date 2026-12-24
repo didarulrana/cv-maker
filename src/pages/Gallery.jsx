@@ -21,7 +21,6 @@ export default function Gallery() {
     <>
       <section className="hero">
         <div className="hero-copy">
-          <img className="hero-art" src={`${import.meta.env.BASE_URL}brand/hero.svg`} alt={tr('SohojCV: building a CV that moves your career forward')} width="480" height="244" />
           <span className="pill">{tr('Free CV maker for job seekers')}</span>
           <h1>{tr('Your CV, ready to send today')}</h1>
           <p>{tr('Pick a template, fill in your details, watch the preview and save it as a PDF.')}</p>
