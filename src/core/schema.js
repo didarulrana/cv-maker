@@ -1,9 +1,13 @@
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export function createEmptyData() {
   return {
     basics: { name: '', title: '', email: '', phone: '', address: '', links: [], linkedin: '', github: '', portfolio: '', photo: '', summary: '', declaration: '', country: 'BD' },
     experience: [], // { role, company, location, start, end, desc, bullets[] }
+    internships: [], // { role, org, start, end, bullets[] }
+    volunteer: [], // { role, org, start, end, bullets[] }
+    trainings: [], // { name, org, year }
+    workshops: [], // { name, org, year }
     education: [], // { degree, school, location, start, end, result }
     skills: [],
     languages: [], // { name, level }
@@ -36,7 +40,9 @@ export function normalizeData(data = {}) {
   for (const key of Object.keys(empty)) {
     if (key !== 'basics') result[key] = Array.isArray(data[key]) ? data[key] : [];
   }
-  result.experience = result.experience.map((e) => ({ ...e, bullets: Array.isArray(e?.bullets) ? e.bullets : [] }));
+  for (const key of ['experience', 'internships', 'volunteer']) {
+    result[key] = result[key].map((e) => ({ ...e, bullets: Array.isArray(e?.bullets) ? e.bullets : [] }));
+  }
   // Older CVs kept phone and email together in one "contact" string.
   result.references = result.references.map(({ contact, ...r }) => {
     if (!contact || r.email || r.phone) return { email: '', phone: '', ...r };

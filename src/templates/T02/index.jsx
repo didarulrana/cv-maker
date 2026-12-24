@@ -1,4 +1,6 @@
 import './style.css';
+import ExtraSections from '../../components/ExtraSections.jsx';
+import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T02', name: 'Green Profile', tier: 'free',
   category: 'Creative',
@@ -7,6 +9,7 @@ export const meta = { id: 'T02', name: 'Green Profile', tier: 'free',
   // Only what the original design has.
   columns: 2,
   fields: {
+    ...extraFields,
     basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary'],
     experience: ['role', 'company', 'start', 'end', 'desc', 'bullets'],
     education: ['degree', 'school', 'start', 'end'],
@@ -130,6 +133,7 @@ export default function T02({ data }) {
             <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
           </>
         )} />
+        <ExtraSections data={data} Section={Section} />
         <Section title="Projects" items={data.projects} render={(p) => (
           <>
             <h3>{p.name}</h3>

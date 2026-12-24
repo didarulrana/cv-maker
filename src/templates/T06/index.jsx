@@ -1,4 +1,6 @@
 import './style.css';
+import ExtraSections from '../../components/ExtraSections.jsx';
+import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T06', name: 'Header Band', tier: 'free',
   category: 'Modern',
@@ -7,6 +9,7 @@ export const meta = { id: 'T06', name: 'Header Band', tier: 'free',
   // Only what the original design has.
   columns: 2,
   fields: {
+    ...extraFields,
     basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary'],
     experience: ['role', 'company', 'location', 'start', 'end', 'desc', 'bullets'],
     education: ['degree', 'school', 'start', 'end'],
@@ -166,6 +169,7 @@ export default function T06({ data }) {
               </div>
             </>
           )} />
+          <ExtraSections data={data} Section={Section} />
           <Section title="Awards" className="t06-awards" items={data.awards} render={(a) => (
             <>
               <h3>{a.name}</h3>

@@ -1,6 +1,8 @@
 import '@fontsource/carlito/400.css';
 import '@fontsource/carlito/700.css';
 import './style.css';
+import ExtraSections from '../../components/ExtraSections.jsx';
+import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T01', name: 'Classic Two Column', tier: 'free',
   category: 'Professional',
@@ -9,6 +11,7 @@ export const meta = { id: 'T01', name: 'Classic Two Column', tier: 'free',
   // Only what the original design has.
   columns: 2,
   fields: {
+    ...extraFields,
     basics: ['name', 'email', 'phone', 'address', 'links', 'photo', 'summary'],
     experience: ['role', 'company', 'location', 'start', 'end', 'desc', 'bullets'],
     education: ['degree', 'school', 'location', 'start', 'end', 'result'],
@@ -126,6 +129,7 @@ export default function T01({ data }) {
               <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
             </>
           )} />
+          <ExtraSections data={data} Section={Section} className="t01-ruled" />
           <Section title="TECHNICAL SKILLS" as="ul" className="t01-keep" items={data.skills} render={skill} />
           <Section title="PROJECTS" className="t01-ruled" items={data.projects} render={(p) => (
             <>

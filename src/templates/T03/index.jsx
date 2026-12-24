@@ -2,6 +2,8 @@ import '@fontsource/carlito/400.css';
 import '@fontsource/carlito/400-italic.css';
 import '@fontsource/carlito/700.css';
 import './style.css';
+import ExtraSections from '../../components/ExtraSections.jsx';
+import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free',
   category: 'Corporate',
@@ -9,6 +11,7 @@ export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free',
   featured: true, // shown on the home page
   // Only what the original design has.
   fields: {
+    ...extraFields,
     basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary', 'declaration'],
     experience: ['role', 'company', 'location', 'start', 'end', 'bullets'],
     education: ['degree', 'school', 'end', 'result'],
@@ -76,6 +79,7 @@ export default function T03({ data }) {
           <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
         </>
       )} />
+      <ExtraSections data={data} Section={Section} />
       <Section title="Technical Skills & Abilities" as="ul" items={data.skills} render={(s) => s} />
       <Section title="Education" items={data.education} render={(e) => (
         <>

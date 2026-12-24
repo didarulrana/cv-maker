@@ -1,5 +1,8 @@
 // A template's meta.fields lists what its design has: a missing section is not
 // shown in the form or printed. `true` keeps a whole section. Saved data is never deleted.
+// Every design that draws <ExtraSections> adds these to its fields.
+export const extraFields = { internships: true, trainings: true, workshops: true, volunteer: true };
+
 export const hasField = (fields, section, key) =>
   !fields || fields[section] === true
   || Boolean(fields[section]?.includes(section === 'basics' && SOCIAL.includes(key) ? 'links' : key));

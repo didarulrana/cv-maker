@@ -450,4 +450,10 @@ export const bn = {
   'Template': 'টেমপ্লেট',
   'ATS': 'ATS',
   'One column layouts, which ATS software reads more reliably.': 'এক column-এর layout, যা ATS software তুলনামূলক ভালো পড়তে পারে।',
+  'Internship, training and volunteering': 'ইন্টার্নশিপ, ট্রেনিং ও ভলান্টিয়ার',
+  'Internships': 'ইন্টার্নশিপ',
+  'Training': 'ট্রেনিং',
+  'Workshops': 'ওয়ার্কশপ',
+  'Volunteer Experience': 'ভলান্টিয়ার অভিজ্ঞতা',
+  'Organization': 'প্রতিষ্ঠান',
 };

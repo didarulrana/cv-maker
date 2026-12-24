@@ -21,6 +21,7 @@
 .t06-pair .t06-item + .t06-item { margin-top: 5mm; }
 .t06-pair:empty { display: none; }
 .t06-pair + section { margin-top: 9mm; }
+.t06-main > section + section:not(.t06-awards) { margin-top: 9mm; }
 .t06-profile { display: flex; align-items: center; gap: 2.5mm; }
 .t06-profile + .t06-profile { margin-top: 4mm; }
 .t06-profile small { display: block; color: #808080; font-size: 7pt; }

@@ -78,7 +78,7 @@ export function layoutChecks(text, { data, columns = 1 } = {}) {
   const results = [
     check(/[^\s@]+@[^\s@]+\.[^\s@]+/.test(text), 'Email address found.', 'Add an email address.'),
     check(hasPhone(text), 'Phone number found.', 'Add a phone number.'),
-    check(has(/experience|employment/i, data?.experience), 'Experience section found.', 'Add an Experience section (or projects and internships).'),
+    check(has(/experience|employment|internship/i, data && [...data.experience, ...(data.internships || [])]), 'Experience section found.', 'Add an Experience section (or projects and internships).'),
     check(has(/education/i, data?.education), 'Education section found.', 'Add an Education section.'),
     check(has(/skills/i, data?.skills?.filter((s) => s.trim())), 'Skills section found.', 'Add a Skills section.'),
     check(/\d+\s*%|\d+\s*\+|\b\d{1,3}\b\s+(users|people|clients|branches|sites|servers|projects|devices|members)/i.test(text),

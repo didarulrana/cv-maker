@@ -1,4 +1,6 @@
 import './style.css';
+import ExtraSections from '../../components/ExtraSections.jsx';
+import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T04', name: 'Grey Sidebar', tier: 'free',
   category: 'Modern',
@@ -6,6 +8,7 @@ export const meta = { id: 'T04', name: 'Grey Sidebar', tier: 'free',
   // Only what the original design has.
   columns: 2,
   fields: {
+    ...extraFields,
     basics: ['name', 'title', 'email', 'phone', 'address', 'photo', 'summary'],
     experience: ['role', 'company', 'start', 'end', 'desc', 'bullets'],
     education: ['degree', 'school', 'start', 'end'],
@@ -133,6 +136,7 @@ export default function T04({ data }) {
               <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
             </>
           )} />
+          <ExtraSections data={data} Section={Section} />
           <div className="t04-pair">
             <Section title="Language" items={data.languages} render={(l) => {
               const level = text(l.level);

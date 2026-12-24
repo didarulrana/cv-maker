@@ -13,6 +13,8 @@ const fullDate = (value) => {
   return m ? `${m[3]} ${MONTHS[m[2] - 1]} ${m[1]}` : value;
 };
 
+const period = (e) => ({ ...e, start: monthYear(e.start), end: monthYear(e.end) });
+
 export function toDisplay(data) {
   return {
     ...data,
@@ -21,7 +23,9 @@ export function toDisplay(data) {
       ...data.basics,
       links: [data.basics.linkedin, data.basics.github, data.basics.portfolio, ...data.basics.links].filter(Boolean),
     },
-    experience: data.experience.map((e) => ({ ...e, start: monthYear(e.start), end: monthYear(e.end) })),
+    experience: data.experience.map(period),
+    internships: (data.internships || []).map(period),
+    volunteer: (data.volunteer || []).map(period),
     references: data.references.map(({ name, role, phone, email, contact }) => ({
       name,
       role,

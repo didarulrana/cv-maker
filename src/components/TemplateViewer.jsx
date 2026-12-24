@@ -10,6 +10,7 @@ const LABELS = [
   ['Links', 'basics', 'links'],
   ['Summary', 'basics', 'summary'],
   ['Experience', 'experience'],
+  ['Internship, training and volunteering', 'internships'],
   ['Education', 'education'],
   ['Skills', 'skills'],
   ['Languages', 'languages'],
