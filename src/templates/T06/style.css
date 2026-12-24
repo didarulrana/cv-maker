@@ -1,0 +1,48 @@
+.t06 { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 12.7mm 12.7mm 0; background: #fff; color: #444; font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; line-height: 1.5; overflow-wrap: anywhere; }
+.t06 h1, .t06 h2, .t06 h3, .t06 h4 { margin: 0; color: #282828; letter-spacing: normal; line-height: 1.3; }
+.t06 h1 { font: 400 36pt/1.1 'Times New Roman', Times, serif; overflow-wrap: break-word; }
+.t06 h2 { margin-bottom: 3.5mm; font: 700 9.5pt/1.4 Arial, Helvetica, sans-serif; text-transform: uppercase; }
+.t06 h3 { font-family: 'Times New Roman', Times, serif; font-size: 9.5pt; font-weight: 700; }
+.t06 h4 { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: 700; }
+.t06 p { margin: 0; text-align: justify; white-space: pre-line; }
+.t06 header { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(45mm, auto) minmax(20mm, auto); border-bottom: 1px solid #777; }
+.t06 header.has-photo { grid-template-columns: 51mm minmax(0, 1fr); }
+.t06-photo { grid-row: 1 / 3; width: 51mm; height: 100%; min-height: 65mm; max-height: 75mm; object-fit: cover; }
+.t06-band { display: flex; flex-direction: column; justify-content: center; padding: 6mm 8mm; background: #e6e7e9; }
+.t06-title { margin-top: 3mm !important; color: #7d7e80; font: 700 10pt 'Times New Roman', Times, serif; text-transform: uppercase; }
+.t06-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 3mm 7mm; padding: 4mm 0 4mm 8mm; color: #282828; }
+.t06-contacts span { display: flex; align-items: center; gap: 2mm; }
+.t06-contacts svg { flex: none; width: 6.5mm; height: 6.5mm; fill: none; stroke: #444; stroke-width: 1.2; border: 1px solid #777; border-radius: 50%; }
+.t06-body { flex: 1; display: grid; grid-template-columns: 51mm minmax(0, 1fr); column-gap: 8mm; margin-top: 11mm; }
+.t06 aside section + section { margin-top: 12mm; }
+.t06-main { padding: 0 0 8mm 8mm; border-left: 1px solid #777; }
+.t06-muted { color: #808080; }
+.t06-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(45mm, 1fr)); gap: 6mm; align-items: start; }
+.t06-pair .t06-item + .t06-item { margin-top: 5mm; }
+.t06-pair:empty { display: none; }
+.t06-pair + section { margin-top: 9mm; }
+.t06-profile { display: flex; align-items: center; gap: 2.5mm; }
+.t06-profile + .t06-profile { margin-top: 4mm; }
+.t06-profile small { display: block; color: #808080; font-size: 7pt; }
+.t06-profile strong { font-family: 'Times New Roman', Times, serif; font-size: 8.5pt; }
+.t06-mark { display: grid; flex: none; place-items: center; width: 6.5mm; height: 6.5mm; color: #fff; background: #282828; border-radius: 50%; font-size: 8pt; font-weight: 700; }
+.t06-skill + .t06-skill { margin-top: 3mm; }
+.t06-rating { display: flex; gap: .7mm; margin-top: 1.8mm; }
+.t06-rating i { width: 2.6mm; height: 2.6mm; background: #aaa; border-radius: 50%; }
+.t06-rating i.on { background: #222; }
+.t06-timeline .t06-item { position: relative; display: grid; grid-template-columns: 34mm minmax(0, 1fr); column-gap: 3mm; padding-left: 6.5mm; }
+.t06-timeline .t06-item::before { content: ''; position: absolute; left: 0; top: .5mm; width: 2.8mm; height: 2.8mm; background: #222; border-radius: 50%; }
+.t06-timeline .t06-item::after { content: ''; position: absolute; left: 1.4mm; top: 5mm; bottom: 0; border-left: 1px solid #777; }
+.t06-timeline .t06-item + .t06-item { margin-top: 3mm; }
+.t06-years { display: block; margin-bottom: 1.5mm; color: #808080; font-family: 'Times New Roman', Times, serif; }
+.t06-timeline ul { margin: 2.5mm 0 0; padding-left: 4.5mm; list-style: circle; }
+.t06-awards { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 6mm; margin-top: 9mm; }
+.t06-awards h2 { grid-column: 1 / -1; margin-bottom: 0; }
+
+@media print {
+  .t06 { display: block; width: auto; min-height: 0; margin: 0; padding: 4mm 5mm 0; }
+  .t06-body { min-height: 190mm; margin-top: 9mm; }
+  .t06-main { padding-bottom: 0; }
+  .t06 h2, .t06 h3, .t06 h4 { break-after: avoid; }
+  .t06 header, .t06-timeline .t06-item, .t06 aside .t06-item, .t06-pair .t06-item, .t06-awards .t06-item, .t06-profile, .t06-skill { break-inside: avoid; }
+}
