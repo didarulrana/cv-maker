@@ -46,13 +46,13 @@ export default function Gallery() {
         )}
       </section>
 
-      <section className="showcase">
+      <section className="band">
         <div className="wrap">
           <h2 ref={list} className="section-title">{tr('CV templates')}</h2>
           <p className="section-text">{tr('Look inside a design first, then use the one you like.')}</p>
+          <TemplateCarousel templates={featured} onView={setViewing} stop={Boolean(viewing)} />
+          <p className="view-all"><Link className="btn" to="/templates">{tr('View All Templates')}</Link></p>
         </div>
-        <TemplateCarousel templates={featured} onView={setViewing} stop={Boolean(viewing)} />
-        <p className="view-all"><Link className="btn" to="/templates">{tr('View All Templates')}</Link></p>
       </section>
 
       <section className="wrap">

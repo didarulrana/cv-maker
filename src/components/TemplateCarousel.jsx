@@ -12,17 +12,9 @@ export default function TemplateCarousel({ templates, onView, stop }) {
   const tr = useT();
   const row = useRef(null);
   const touched = useRef(0);
-  const [playing, setPlaying] = useState(() => !reducedMotion());
+  const [playing] = useState(() => !reducedMotion()); // no autoplay with reduced motion
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
-
-  // Start in the middle, so a card peeks in from both sides.
-  useEffect(() => {
-    const node = row.current;
-    const card = node.children[Math.floor(node.children.length / 2)];
-    if (!card) return;
-    node.scrollLeft += card.getBoundingClientRect().left - node.getBoundingClientRect().left - (node.clientWidth - card.offsetWidth) / 2;
-  }, []);
 
   const move = (direction) => {
     const node = row.current;
@@ -49,7 +41,6 @@ export default function TemplateCarousel({ templates, onView, stop }) {
     <div className="carousel">
       <div className="carousel-buttons">
         <button type="button" className="btn" aria-label={tr('Previous templates')} onClick={() => { touch(); move(-1); }}>‹</button>
-        <button type="button" className="btn" aria-label={tr(playing ? 'Pause slideshow' : 'Play slideshow')} onClick={() => { touched.current = 0; setPlaying(!playing); }}>{playing ? '❚❚' : '▶'}</button>
         <button type="button" className="btn" aria-label={tr('Next templates')} onClick={() => { touch(); move(1); }}>›</button>
       </div>
       <div
