@@ -8,6 +8,7 @@ export const bn = {
   'Career tools': 'ক্যারিয়ার টুলস',
   'Templates': 'টেমপ্লেট',
   'Services': 'সার্ভিস',
+  'Email us, or use the message form.': 'ইমেইল করুন, অথবা message form ব্যবহার করুন।',
   'About': 'আমাদের সম্পর্কে',
   'Contact': 'যোগাযোগ',
   'Company': 'কোম্পানি',

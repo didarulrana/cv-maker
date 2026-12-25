@@ -379,3 +379,7 @@ input[type='file'] { max-width: 100%; }
   .tabs { position: sticky; top: var(--header); z-index: 3; }
   .step-nav { position: sticky; bottom: 0; z-index: 3; margin: 0 -12px; padding: 10px 12px; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 16px #13231e14; }
 }
+.about { min-height: 0; padding-bottom: 0; text-align: center; }
+.info-card div { min-width: 0; }
+.info-card a { overflow-wrap: anywhere; }
+@media screen { #root { display: flex; flex-direction: column; min-height: 100vh; } #root > main { flex: 1 0 auto; } }

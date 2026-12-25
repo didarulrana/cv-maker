@@ -4,9 +4,10 @@ import TemplateViewer from '../components/TemplateViewer.jsx';
 import Thumbnail from '../components/Thumbnail.jsx';
 import { demoData } from '../core/demo.js';
 import TemplateCarousel from '../components/TemplateCarousel.jsx';
+import Faq from '../components/Faq.jsx';
 import Icon from '../components/Icon.jsx';
 import { countries } from '../core/countries.js';
-import { faqs, reasons, ticks, tips } from '../core/home.js';
+import { reasons, ticks, tips } from '../core/home.js';
 import { tools } from '../core/tools.js';
 import { templates } from '../templates/registry.js';
 import { useT } from '../components/i18n.jsx';
@@ -106,15 +107,7 @@ export default function Gallery() {
         </div>
       </section>
 
-      <section className="wrap faq">
-        <h2 className="section-title">{tr('Frequently asked questions')}</h2>
-        {faqs.map(([question, answer]) => (
-          <details key={question}>
-            <summary>{tr(question)}</summary>
-            <p>{tr(answer)}</p>
-          </details>
-        ))}
-      </section>
+      <Faq />
 
       <section className="wrap">
         <div className="cta">
