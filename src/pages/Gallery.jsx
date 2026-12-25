@@ -46,7 +46,7 @@ export default function Gallery() {
         )}
       </section>
 
-      <section className="band">
+      <section className="band templates-band">
         <div className="wrap">
           <h2 ref={list} className="section-title">{tr('CV templates')}</h2>
           <p className="section-text">{tr('Look inside a design first, then use the one you like.')}</p>
