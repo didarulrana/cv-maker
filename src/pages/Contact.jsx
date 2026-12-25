@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Icon from '../components/Icon.jsx';
 import { Link, useLocation } from 'react-router-dom';
 import Field from '../components/Field.jsx';
 import { FACEBOOK_URL } from '../core/config.js';
@@ -9,7 +10,7 @@ const empty = { name: '', email: '', subject: '', message: '' };
 
 const Info = ({ icon, label, title, children }) => (
   <li className="info-card">
-    <span className="info-icon" aria-hidden="true">{icon}</span>
+    <Icon name={icon} />
     <div>
       <span className="info-label">{label}</span>
       <strong>{title}</strong>
@@ -62,9 +63,9 @@ export default function Contact() {
               {tr('Opens in a new tab.')}
             </Info>
           )}
-          <Info icon="✉" label={tr('Email support')} title={tr('Use the message form')}>{tr('We reply to the email address you give.')}</Info>
-          <Info icon="◷" label={tr('Response time')} title={tr('As soon as we can')}>{tr('SohojCV is run by one person.')}</Info>
-          <Info icon="⌖" label={tr('Based in')} title={tr('Dhaka, Bangladesh')}>{tr('Made for job seekers.')}</Info>
+          <Info icon="mail" label={tr('Email support')} title={tr('Use the message form')}>{tr('We reply to the email address you give.')}</Info>
+          <Info icon="clock" label={tr('Response time')} title={tr('As soon as we can')}>{tr('SohojCV is run by one person.')}</Info>
+          <Info icon="pin" label={tr('Based in')} title={tr('Dhaka, Bangladesh')}>{tr('Made for job seekers.')}</Info>
         </ul>
         <p className="privacy-note">{tr('We use your details only to reply. No newsletters.')}</p>
       </section>
@@ -79,7 +80,7 @@ export default function Contact() {
         <Field label="Message" multiline placeholder="Type your message here." value={form.message} onChange={set('message')} />
         {/* Spam trap: people never see or tick this. */}
         <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
-        <button type="submit" className="btn btn-primary btn-wide" disabled={!ready || sending}>{tr('Send message')}</button>
+        <button type="submit" className="btn btn-primary btn-wide" disabled={!ready || sending} aria-busy={sending}>{sending && <span className="spinner" aria-hidden="true" />}{tr('Send message')}</button>
         <p role="status">{tr(ready === false ? 'The email form is not set up yet.' : status)}</p>
         <p className="muted">{tr('Your message is delivered by Web3Forms. See the')} <Link to="/privacy">{tr('Privacy Policy')}</Link>.</p>
       </form>

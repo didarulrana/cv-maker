@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import CVForm from '../components/CVForm.jsx';
+import Loading from '../components/Loading.jsx';
 import Preview from '../components/Preview.jsx';
 import { downloadCV } from '../components/download.js';
 import { cvText } from '../core/checks.js';
@@ -81,7 +82,7 @@ export default function Editor({ draftKey }) {
   }, [createdId]);
 
   if (!template) return <p className="wrap">{tr('Template not found.')}</p>;
-  if (!cv) return <p className="wrap">{tr(status || 'Loading...')}</p>;
+  if (!cv) return status ? <p className="wrap">{tr(status)}</p> : <Loading />;
 
   function change(data) {
     const next = { ...cv, templateId, data };

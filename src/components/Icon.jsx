@@ -10,6 +10,8 @@ const paths = {
   check: 'M12 3a9 9 0 100 18 9 9 0 000-18z M8 12l3 3 5-6',
   pen: 'M4 20l4-1L19 8l-3-3L5 16z M14 7l3 3',
   mail: 'M3 6h18v12H3z M3 7l9 7 9-7',
+  clock: 'M12 3a9 9 0 100 18 9 9 0 000-18z M12 7v5l3 3',
+  pin: 'M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z M12 8a2 2 0 100 4 2 2 0 000-4z',
 };
 
 export default function Icon({ name, color }) {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Thumbnail from '../components/Thumbnail.jsx';
+import Loading from '../components/Loading.jsx';
 import { downloadBackup, downloadCV } from '../components/download.js';
 import { normalizeData } from '../core/schema.js';
 import { deleteCV, duplicateCV, importJSON, listCVs, renameCV } from '../services/storage.js';
@@ -9,7 +10,7 @@ import { useT } from '../components/i18n.jsx';
 
 export default function MyCVs() {
   const tr = useT();
-  const [cvs, setCVs] = useState([]);
+  const [cvs, setCVs] = useState(null); // null while loading
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
@@ -65,7 +66,7 @@ export default function MyCVs() {
       <div className="page-head">
         <h1>{tr('My CVs')}</h1>
         <div className="actions">
-          {cvs.length > 0 && <button type="button" className="btn" onClick={downloadBackup}>{tr('Backup all CVs')}</button>}
+          {cvs?.length > 0 && <button type="button" className="btn" onClick={downloadBackup}>{tr('Backup all CVs')}</button>}
           <label className="btn file-btn">
             {tr('Restore / Import')}
             <input className="visually-hidden" type="file" accept=".json,application/json" onChange={importFile} />
@@ -74,7 +75,7 @@ export default function MyCVs() {
       </div>
       <p className="muted">{tr('Your CVs are saved only in this browser. Back them up to keep a copy.')}</p>
       {error && <p role="alert">{tr(error)}</p>}
-      {cvs.length === 0 ? (
+      {cvs === null ? <Loading /> : cvs.length === 0 ? (
         <div className="empty">
           <p>{tr('No saved CVs yet. Create one, or import a JSON backup.')}</p>
           <Link className="btn btn-primary" to="/">{tr('Choose a template')}</Link>
