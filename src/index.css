@@ -443,3 +443,12 @@ p { line-height: 1.6; }
 .feature h2::after { width: min(240px, 80%); margin-left: 0; }
 /* No stroke on the FAQ, the closing banner or the Services page */
 .cta h2::after, .faq h2::after, :has(> section.feature) h2::after, :has(> section.feature) .section-text::after { content: none !important; }
+/* My CVs cards: room around the page, name and buttons */
+.list .tile { padding: 14px 14px 16px; gap: 8px; }
+.list .tile .thumb { border: 1px solid var(--line); border-radius: 8px; box-shadow: none; }
+.list .tile:hover .thumb { translate: 0; scale: 1; }
+.list .tile > strong { margin-top: 6px; font-size: var(--t-lead); overflow-wrap: anywhere; }
+.list .tile > .muted { font-size: var(--t-small); }
+.list .tile .actions { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px 8px; margin-top: 8px; }
+.list .tile .actions .btn { grid-column: span 2; justify-content: center; padding-inline: 6px; text-align: center; }
+.list .tile .actions .btn:nth-child(n + 4) { grid-column: span 3; }
