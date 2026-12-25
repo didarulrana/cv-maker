@@ -1,0 +1,51 @@
+.t09 { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #555; font-family: Arial, Helvetica, 'Noto Sans Bengali', sans-serif; font-size: 8.6pt; line-height: 1.55; overflow-wrap: anywhere; }
+.t09 h1, .t09 h2, .t09 h3 { margin: 0; color: #222; font-family: inherit; letter-spacing: normal; line-height: 1.3; }
+.t09 h3 { font-size: 9pt; font-weight: 700; }
+.t09 p { margin: 1.5mm 0 0; text-align: justify; white-space: pre-line; }
+.t09 ul { margin: 2mm 0 0; padding-left: 5mm; list-style: circle; }
+.t09 section + section { margin-top: 6mm; }
+.t09 svg { width: 4mm; height: 4mm; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.t09 .t09-contacts { margin: 0; padding: 0; list-style: none; }
+.t09 .t09-contacts li { display: flex; align-items: center; }
+.t09 .t09-icon { display: grid; flex: none; place-items: center; width: 8mm; height: 8mm; }
+.t09 .t09-item + .t09-item { margin-top: 3.5mm; }
+.t09 .t09-levels .t09-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 3mm; margin-top: 0; text-transform: uppercase; }
+.t09 .t09-levels .t09-item + .t09-item { margin-top: 2.5mm; }
+.t09 .t09-levels .t09-item > span:only-child { grid-column: 1 / -1; text-transform: none; }
+.t09 .t09-levels small { display: block; font-size: 7pt; text-transform: none; }
+.t09 .t09-bar { display: block; position: relative; height: 1.8mm; background: #ccc; border-radius: 1mm; }
+.t09 .t09-bar i { display: block; height: 100%; background: #666; border-radius: inherit; }
+.t09 .t09-pair .t09-items { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; }
+.t09 .t09-pair .t09-item + .t09-item { margin-top: 0; }
+.t09 .t09-badge { display: grid; place-items: center; width: 9mm; height: 9mm; color: #fff; background: #58595b; border-radius: 50%; font-weight: 700; }
+.t09 { padding: 11mm 13mm 0; }
+.t09 .t09-body { flex: 1; display: grid; grid-template-columns: 57mm minmax(0, 1fr); column-gap: 11mm; }
+.t09 aside { padding-bottom: 8mm; }
+.t09 .t09-top { padding: 7mm 3mm; background: #f0f1f1; }
+.t09 .t09-contacts { border: 1px solid #999; font-size: 7.6pt; }
+.t09 .t09-contacts li + li { border-top: 1px solid #999; }
+.t09 .t09-contacts li > span:last-child { min-width: 0; padding: 1mm 2mm; }
+.t09 .t09-icon { align-self: stretch; width: 7mm; border-right: 1px solid #999; }
+.t09 .t09-photo { display: block; width: 47mm; height: 47mm; margin: 4mm auto 8mm; object-fit: cover; background: #ccc; border: 3mm solid #fff; outline: 2mm solid #f0f1f1; border-radius: 50%; }
+.t09 aside section { padding: 0 1mm; }
+.t09 aside h2 { margin: 0 -1mm 5mm; padding: 2.5mm 0; background: #f0f1f1; font-size: 9pt; text-align: center; text-transform: uppercase; }
+.t09 header { text-align: center; margin-bottom: 6mm; }
+.t09 h1 { font-size: 24pt; font-weight: 400; }
+.t09 h1 strong { font-weight: 700; }
+.t09 header p { text-align: center; text-transform: uppercase; }
+.t09 .t09-body > div h2 { margin-bottom: 4mm; padding: 2mm 0; border-block: 1px solid #aaa; font-size: 9pt; text-align: center; text-transform: uppercase; }
+.t09 .t09-bar i { position: relative; background: #555; }
+.t09 .t09-bar i::after { content: ''; position: absolute; right: -1.5mm; top: -.9mm; width: 3.4mm; height: 3.4mm; background: #555; border: .5mm solid #ddd; border-radius: 50%; box-sizing: border-box; }
+.t09 .t09-software .t09-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4mm; }
+.t09 .t09-software .t09-item { display: flex; flex-direction: column; align-items: center; gap: 1.5mm; margin: 0; text-align: center; }
+.t09 .t09-dots { display: flex; gap: .7mm; }
+.t09 .t09-dots i { width: 2mm; height: 2mm; background: #ddd; border-radius: 50%; }
+.t09 .t09-dots i.on { background: #555; }
+
+@media print {
+  .t09 { display: block; width: auto; min-height: 0; margin: 0; }
+  .t09 h2, .t09 h3, .t09 .t09-head { break-after: avoid; }
+  .t09 .t09-head, .t09 li, .t09 .t09-levels .t09-item, .t09 .t09-pair, .t09 .t09-software .t09-item { break-inside: avoid; }
+  .t09 { padding: 4mm 6mm 0; }
+  .t09 aside section .t09-item { break-inside: avoid; }
+}
