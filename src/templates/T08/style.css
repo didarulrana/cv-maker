@@ -1,0 +1,54 @@
+.t08 { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #555; font-family: Arial, Helvetica, 'Noto Sans Bengali', sans-serif; font-size: 8.6pt; line-height: 1.55; overflow-wrap: anywhere; }
+.t08 h1, .t08 h2, .t08 h3 { margin: 0; color: #222; font-family: inherit; letter-spacing: normal; line-height: 1.3; }
+.t08 h3 { font-size: 9pt; font-weight: 700; }
+.t08 p { margin: 1.5mm 0 0; text-align: justify; white-space: pre-line; }
+.t08 ul { margin: 2mm 0 0; padding-left: 5mm; list-style: circle; }
+.t08 section + section { margin-top: 6mm; }
+.t08 svg { width: 4mm; height: 4mm; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.t08 .t08-contacts { margin: 0; padding: 0; list-style: none; }
+.t08 .t08-contacts li { display: flex; align-items: center; }
+.t08 .t08-icon { display: grid; flex: none; place-items: center; width: 8mm; height: 8mm; }
+.t08 .t08-item + .t08-item { margin-top: 3.5mm; }
+.t08 .t08-levels .t08-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 3mm; margin-top: 0; text-transform: uppercase; }
+.t08 .t08-levels .t08-item + .t08-item { margin-top: 2.5mm; }
+.t08 .t08-levels .t08-item > span:only-child { grid-column: 1 / -1; text-transform: none; }
+.t08 .t08-levels small { display: block; font-size: 7pt; text-transform: none; }
+.t08 .t08-bar { display: block; position: relative; height: 1.8mm; background: #ccc; border-radius: 1mm; }
+.t08 .t08-bar i { display: block; height: 100%; background: #666; border-radius: inherit; }
+.t08 .t08-pair .t08-items { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; }
+.t08 .t08-pair .t08-item + .t08-item { margin-top: 0; }
+.t08 .t08-badge { display: grid; place-items: center; width: 9mm; height: 9mm; color: #fff; background: #58595b; border-radius: 50%; font-weight: 700; }
+.t08 { padding: 12mm 14mm 0; }
+.t08 header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; margin-bottom: 8mm; }
+.t08 .t08-name { flex: 1; min-width: 0; }
+.t08 h1 { font-size: 23pt; font-weight: 400; }
+.t08 h1 strong { font-weight: 700; }
+.t08 header .t08-title { margin: 3mm 0 5mm; text-transform: uppercase; border-bottom: 1px solid #999; }
+.t08 .t08-title span { display: inline-block; padding: 0 2mm; color: #fff; background: #231f20; font-family: 'Times New Roman', Times, serif; }
+.t08 .t08-contact { flex: none; width: 58mm; border: 1px solid #999; }
+.t08 .t08-contact h2 { padding: 3mm; margin: 0; border: 0; }
+.t08 .t08-contact li { border-top: 1px solid #999; }
+.t08 .t08-contact li > span:last-child { min-width: 0; padding: 1.5mm 3mm; }
+.t08 .t08-contact .t08-icon { align-self: stretch; width: 11mm; border-right: 1px solid #999; }
+.t08 h2 { margin-bottom: 4mm; font-size: 9pt; text-transform: uppercase; }
+.t08 .t08-body { flex: 1; display: grid; grid-template-columns: 55mm minmax(0, 1fr); column-gap: 11mm; }
+.t08 aside { padding: 4mm 8mm 8mm; background: #f0f1f1; margin-bottom: 8mm; }
+.t08 aside.has-photo { padding-top: 0; }
+.t08 .t08-photo { display: block; width: 47mm; height: 47mm; margin: -2mm auto 8mm; object-fit: cover; background: #ccc; border: 3mm solid #fff; outline: 2mm solid #f0f1f1; border-radius: 50%; }
+.t08 .t08-body > div h2 { padding: 2mm 0; border-block: 1px solid #aaa; text-align: center; }
+.t08 .t08-bullets .t08-item { position: relative; padding-left: 5mm; }
+.t08 .t08-bullets .t08-item::before { content: ''; position: absolute; left: 0; top: .5em; width: 1.6mm; height: 1.6mm; background: #333; border-radius: 50%; }
+.t08 .t08-bullets .t08-item + .t08-item { margin-top: 2mm; }
+.t08 .t08-bullets .t08-bar { margin-top: 1mm; }
+.t08 .t08-bar { border-radius: 0; }
+.t08 .t08-bar i { background: #58595b; }
+
+@media print {
+  .t08 { display: block; width: auto; min-height: 0; margin: 0; }
+  .t08 h2, .t08 h3, .t08 .t08-head { break-after: avoid; }
+  .t08 .t08-head, .t08 li, .t08 .t08-levels .t08-item, .t08 .t08-pair, .t08 .t08-software .t08-item { break-inside: avoid; }
+  .t08 { padding: 4mm 6mm 0; }
+  .t08 .t08-body { min-height: 215mm; }
+  .t08 aside { margin-bottom: 0; }
+  .t08 aside .t08-item { break-inside: avoid; }
+}
