@@ -40,6 +40,9 @@ export function LanguageSwitch() {
   const next = language === 'bn' ? 'en' : 'bn';
   return (
     <button type="button" className="nav-item lang-switch" lang={next} onClick={() => change(next)}>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18" />
+      </svg>
       {next === 'bn' ? 'বাংলা' : 'English'}
     </button>
   );

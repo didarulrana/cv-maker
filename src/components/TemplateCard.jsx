@@ -10,17 +10,13 @@ export default function TemplateCard({ template, onView, details }) {
     <article className="tile">
       <div className="tile-open" onClick={() => onView(template)}>
         <Thumbnail template={template} data={demoData} />
+        <span className="badge">{tr(template.tier === 'free' ? 'Free' : 'Paid')}</span>
       </div>
       <span className="tile-name">
         <strong>{template.name}</strong>
-        <span className="badge">{tr(template.tier === 'free' ? 'Free' : 'Paid')}</span>
+        {template.category && <span className="tile-category">{tr(template.category)}</span>}
       </span>
-      {details && (
-        <>
-          {template.category && <span className="tile-category">{tr(template.category)}</span>}
-          {template.description && <p className="tile-text">{tr(template.description)}</p>}
-        </>
-      )}
+      {details && template.description && <p className="tile-text">{tr(template.description)}</p>}
       <div className="tile-actions">
         <button type="button" className="btn" aria-label={tr('View {name}', { name: template.name })} onClick={() => onView(template)}>{tr('View')}</button>
         <Link className="btn btn-primary" aria-label={tr('Use {name}', { name: template.name })} to={`/editor/${template.id}`}>{tr('Use template')}</Link>
