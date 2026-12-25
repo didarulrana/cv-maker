@@ -470,4 +470,8 @@ export const bn = {
   'Content': 'লেখা',
   '+ Add section': '+ Section যোগ করুন',
   'New section': 'নতুন section',
+  'A grey photo header with level bars on the side.': 'ছবিসহ ধূসর হেডার, পাশে লেভেল বার।',
+  'A boxed contact card with a soft grey side column.': 'বক্স করা যোগাযোগ কার্ড ও হালকা ধূসর সাইড কলাম।',
+  'A grey photo panel, slider bars and software dots.': 'ধূসর ছবি প্যানেল, স্লাইডার বার ও সফটওয়্যার ডট।',
+  'A dark sidebar with your name and photo, bars below.': 'নাম ও ছবিসহ গাঢ় সাইডবার, নিচে বার।',
 };
