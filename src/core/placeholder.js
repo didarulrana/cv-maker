@@ -26,6 +26,10 @@ export function withPlaceholders(data) {
   const result = { basics: fill(data.basics, samples.basics) };
   for (const [key, list] of Object.entries(data)) {
     if (key === 'basics') continue;
+    if (['custom', 'order', 'hidden'].includes(key)) {
+      result[key] = list;
+      continue;
+    }
     if (key === 'personal') {
       // Show every common field, so the user sees what can be filled in.
       const real = (label) => list.find((p) => p.label === label)?.value;

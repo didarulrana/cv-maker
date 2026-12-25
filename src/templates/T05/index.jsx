@@ -1,5 +1,7 @@
 import './style.css';
-import ExtraSections from '../../components/ExtraSections.jsx';
+import Arrange from '../../components/Arrange.jsx';
+import customSections from '../../components/customSections.jsx';
+import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T05', name: 'Timeline Portfolio', tier: 'free',
@@ -8,6 +10,8 @@ export const meta = { id: 'T05', name: 'Timeline Portfolio', tier: 'free',
   featured: true, // shown on the home page
   // Only what the original design has.
   columns: 2,
+  // Section order of the design, one list per column.
+  layout: [['education', 'references'], ['summary', 'experience', 'internships', 'trainings', 'workshops', 'volunteer', 'skills', 'custom']],
   fields: {
     ...extraFields,
     basics: ['name', 'email', 'phone', 'address', 'links', 'photo', 'summary'],
@@ -86,84 +90,89 @@ export default function T05({ data }) {
     <article className="t05">
       <div className="t05-body">
         <aside>
-          {basics.photo && <img className="t05-photo" src={basics.photo} alt="" />}
-          <h1>{basics.name}</h1>
-          {profiles.length > 0 && (
-            <section className="t05-profiles">
-              {profiles.map((p, i) => (
-                <div className="t05-profile" key={i}>
-                  <span className="t05-mark">{p.mark}</span>
-                  <div>
-                    <small>{p.label}:</small>
-                    <strong>{p.handle}</strong>
+          <Arrange order={data.order}>
+            {basics.photo && <img className="t05-photo" src={basics.photo} alt="" />}
+            <h1>{basics.name}</h1>
+            {profiles.length > 0 && (
+              <section className="t05-profiles">
+                {profiles.map((p, i) => (
+                  <div className="t05-profile" key={i}>
+                    <span className="t05-mark">{p.mark}</span>
+                    <div>
+                      <small>{p.label}:</small>
+                      <strong>{p.handle}</strong>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </section>
-          )}
-          <Section title="Education" items={data.education} render={(e) => {
-            // "Master Degree, Communication" prints the subject on its own line.
-            const [degree, ...subject] = text(e.degree).split(', ');
-            return (
+                ))}
+              </section>
+            )}
+            <Section sid="education" title="Education" items={data.education} render={(e) => {
+              // "Master Degree, Communication" prints the subject on its own line.
+              const [degree, ...subject] = text(e.degree).split(', ');
+              return (
+                <>
+                  <h3>{degree}</h3>
+                  {subject.length > 0 && <div className="t05-muted">{subject.join(', ')}</div>}
+                  <div>{join([e.school, join([e.start, e.end], '-')], ' | ')}</div>
+                </>
+              );
+            }} />
+            <Section sid="references" title="References" items={data.references} render={(r) => (
               <>
-                <h3>{degree}</h3>
-                {subject.length > 0 && <div className="t05-muted">{subject.join(', ')}</div>}
-                <div>{join([e.school, join([e.start, e.end], '-')], ' | ')}</div>
+                <h3>{r.name}</h3>
+                <div className="t05-muted">{r.role}</div>
+                <div>{r.contact}</div>
               </>
-            );
-          }} />
-          <Section title="References" items={data.references} render={(r) => (
-            <>
-              <h3>{r.name}</h3>
-              <div className="t05-muted">{r.role}</div>
-              <div>{r.contact}</div>
-            </>
-          )} />
+            )} />
+          </Arrange>
         </aside>
 
         <div className="t05-main">
-          <Section title="About Me" items={[basics.summary]} render={(s) => <p>{s}</p>} />
-          {contacts.length > 0 && (
-            <section>
-              <h2>Contact Information</h2>
-              <div className="t05-contacts">
-                {contacts.map(([icon, value], i) => (
-                  <span key={i}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[icon]} /></svg>
-                    {value}
-                  </span>
-                ))}
-              </div>
-            </section>
-          )}
-          <Section title="Professional Experience" className="t05-timeline" items={data.experience} render={(e) => (
-            <>
-              <div className="t05-head">
-                <h3>{join([e.role, e.company], ' ')}</h3>
-                <strong>{join([e.start, e.end], ' - ')}</strong>
-                {text(e.desc) && <p>{e.desc}</p>}
-              </div>
-              <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
-            </>
-          )} />
-          <ExtraSections data={data} Section={Section} />
-          {skills.length > 0 && (
-            <section>
-              <h2>Professional Skills</h2>
-              <div className={rated ? 't05-skills' : ''}>
-                {skills.map(([name, value], i) => (
-                  <div className="t05-skill" key={i}>
-                    <div>{name}</div>
-                    {value !== null && (
-                      <div className="t05-rating" role="img" aria-label={`${value}%`}>
-                        {Array.from({ length: 10 }, (_, n) => <i key={n} className={n < Math.round(value / 10) ? 'on' : ''} />)}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
+          <Arrange order={data.order}>
+            <Section sid="summary" title="About Me" items={[basics.summary]} render={(s) => <p>{s}</p>} />
+            {contacts.length > 0 && (
+              <section>
+                <h2>Contact Information</h2>
+                <div className="t05-contacts">
+                  {contacts.map(([icon, value], i) => (
+                    <span key={i}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[icon]} /></svg>
+                      {value}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
+            <Section sid="experience" title="Professional Experience" className="t05-timeline" items={data.experience} render={(e) => (
+              <>
+                <div className="t05-head">
+                  <h3>{join([e.role, e.company], ' ')}</h3>
+                  <strong>{join([e.start, e.end], ' - ')}</strong>
+                  {text(e.desc) && <p>{e.desc}</p>}
+                </div>
+                <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
+              </>
+            )} />
+            {extraSections(data, Section)}
+            {skills.length > 0 && (
+              <section sid="skills">
+                <h2>Professional Skills</h2>
+                <div className={rated ? 't05-skills' : ''}>
+                  {skills.map(([name, value], i) => (
+                    <div className="t05-skill" key={i}>
+                      <div>{name}</div>
+                      {value !== null && (
+                        <div className="t05-rating" role="img" aria-label={`${value}%`}>
+                          {Array.from({ length: 10 }, (_, n) => <i key={n} className={n < Math.round(value / 10) ? 'on' : ''} />)}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+            {customSections(data, Section)}
+          </Arrange>
         </div>
       </div>
     </article>

@@ -4,6 +4,7 @@ import Field, { LinesField } from './Field.jsx';
 import PersonalFields from './PersonalFields.jsx';
 import PhotoField from './PhotoField.jsx';
 import RepeatList from './RepeatList.jsx';
+import SectionManager from './SectionManager.jsx';
 import { getCountry } from '../core/countries.js';
 import { hasField } from '../core/fields.js';
 import { useT } from './i18n.jsx';
@@ -108,10 +109,13 @@ const steps = [
     hint: 'List skills that match the job you are applying for, one per line.' },
   { title: 'Final details', sections: ['references', 'personal'], basics: ['declaration'],
     hint: 'Ask before you list someone as a reference. Empty fields do not show on the CV.' },
+  { title: 'Sections', arrange: true,
+    hint: 'Drag to change the order, untick to hide, or add your own section. Hidden sections are not deleted.' },
 ];
 
-export default function CVForm({ data, fields: allowed, step, onStep, onChange }) {
+export default function CVForm({ data, template, step, onStep, onChange }) {
   const tr = useT();
+  const { fields: allowed } = template;
   const country = getCountry(data.basics.country);
   const has = (section, key) => !country.hide.includes(key) && hasField(allowed, section, key);
   const hasSection = (section) => !country.hide.includes(section) && (!allowed || Boolean(allowed[section]));
@@ -119,7 +123,7 @@ export default function CVForm({ data, fields: allowed, step, onStep, onChange }
   const set = (key, value) => onChange({ ...data, [key]: value });
 
   const visible = steps.filter(
-    (s) => s.basics?.some((key) => has('basics', key)) || s.sections?.some(hasSection),
+    (s) => s.arrange || s.basics?.some((key) => has('basics', key)) || s.sections?.some(hasSection),
   );
   const index = Math.min(step, visible.length - 1);
   const current = visible[index];
@@ -185,6 +189,15 @@ export default function CVForm({ data, fields: allowed, step, onStep, onChange }
         />
       ))}
       {show('personal') && <PersonalFields items={data.personal} extra={country.personal} onChange={(v) => set('personal', v)} />}
+      {current.arrange && (
+        <SectionManager
+          data={data}
+          template={template}
+          // Only what this design and country can show.
+          allowed={(id) => (id === 'summary' || id === 'declaration' ? has('basics', id) : id.startsWith('custom-') || hasSection(id))}
+          onChange={onChange}
+        />
+      )}
 
       <div className="step-nav">
         <button type="button" className="btn" disabled={index === 0} onClick={() => go(index - 1)}>{tr('Back')}</button>

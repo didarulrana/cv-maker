@@ -133,7 +133,7 @@ export default function Editor({ draftKey }) {
         ))}
       </div>
       <div className={`editor show-${tab}`}>
-        <CVForm data={cv.data} fields={template.fields} step={step} onStep={setStep} onChange={change} />
+        <CVForm data={cv.data} template={template} step={step} onStep={setStep} onChange={change} />
         <Preview template={template} data={cv.data} editing />
       </div>
     </div>

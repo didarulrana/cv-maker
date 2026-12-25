@@ -1,5 +1,7 @@
 import './style.css';
-import ExtraSections from '../../components/ExtraSections.jsx';
+import Arrange from '../../components/Arrange.jsx';
+import customSections from '../../components/customSections.jsx';
+import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T02', name: 'Green Profile', tier: 'free',
@@ -8,6 +10,8 @@ export const meta = { id: 'T02', name: 'Green Profile', tier: 'free',
   featured: true, // shown on the home page
   // Only what the original design has.
   columns: 2,
+  // Section order of the design, one list per column.
+  layout: [['skills', 'education', 'languages'], ['summary', 'experience', 'internships', 'trainings', 'workshops', 'volunteer', 'projects', 'certifications', 'references', 'custom']],
   fields: {
     ...extraFields,
     basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary'],
@@ -92,68 +96,73 @@ export default function T02({ data }) {
   return (
     <article className="t02">
       <aside>
-        {basics.photo && <img className="t02-photo" src={basics.photo} alt="" />}
-        <h1>{basics.name}</h1>
-        {text(basics.title) && <p className="t02-title">{basics.title}</p>}
-        <div className="t02-contacts">
-          <Contact icon="phone" label="Phone Number:" value={basics.phone} />
-          <Contact icon="mail" label="E-mail Address:" value={basics.email} />
-          <Contact icon="link" label="Website:" value={websites.map(short).join(', ')} />
-          <Contact icon="pin" label="Location:" value={basics.address} />
-        </div>
-        <Section title="Professional Skills" className="t02-skills" items={data.skills} render={skill} />
-        <Section title="Education" items={data.education} render={(e) => (
-          <>
-            <h3>{e.degree}</h3>
-            <div className="t02-muted">{join([e.school, e.location], ', ')}</div>
-            <div className="t02-muted">{join([join([e.start, e.end], ' - '), e.result], ' | ')}</div>
-          </>
-        )} />
-        <Section title="Languages" items={data.languages} render={(l) => (
-          <>{l.name}{text(l.level) && ` (${text(l.level)})`}</>
-        )} />
+        <Arrange order={data.order}>
+          {basics.photo && <img className="t02-photo" src={basics.photo} alt="" />}
+          <h1>{basics.name}</h1>
+          {text(basics.title) && <p className="t02-title">{basics.title}</p>}
+          <div className="t02-contacts">
+            <Contact icon="phone" label="Phone Number:" value={basics.phone} />
+            <Contact icon="mail" label="E-mail Address:" value={basics.email} />
+            <Contact icon="link" label="Website:" value={websites.map(short).join(', ')} />
+            <Contact icon="pin" label="Location:" value={basics.address} />
+          </div>
+          <Section sid="skills" title="Professional Skills" className="t02-skills" items={data.skills} render={skill} />
+          <Section sid="education" title="Education" items={data.education} render={(e) => (
+            <>
+              <h3>{e.degree}</h3>
+              <div className="t02-muted">{join([e.school, e.location], ', ')}</div>
+              <div className="t02-muted">{join([join([e.start, e.end], ' - '), e.result], ' | ')}</div>
+            </>
+          )} />
+          <Section sid="languages" title="Languages" items={data.languages} render={(l) => (
+            <>{l.name}{text(l.level) && ` (${text(l.level)})`}</>
+          )} />
+        </Arrange>
       </aside>
 
       <div className="t02-main">
-        {social.length > 0 && (
-          <div className="t02-social">
-            {social.map((link, i) => (
-              <span key={i}><Icon name={socialIcon(link)} />{short(link).replace(/^.*\//, '')}</span>
-            ))}
-          </div>
-        )}
-        <Section title="About Me" items={[basics.summary]} render={(s) => <p className="t02-about">{s}</p>} />
-        <Section title="Professional Experience" items={data.experience} render={(e) => (
-          <>
-            <div className="t02-head">
-              <h3>{join([e.role, e.company], ', ')}</h3>
-              <div className="t02-muted">{join([join([e.start, e.end], ' - '), e.location], ' | ')}</div>
-              {text(e.desc) && <p>{e.desc}</p>}
+        <Arrange order={data.order}>
+          {social.length > 0 && (
+            <div className="t02-social">
+              {social.map((link, i) => (
+                <span key={i}><Icon name={socialIcon(link)} />{short(link).replace(/^.*\//, '')}</span>
+              ))}
             </div>
-            <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
-          </>
-        )} />
-        <ExtraSections data={data} Section={Section} />
-        <Section title="Projects" items={data.projects} render={(p) => (
-          <>
-            <h3>{p.name}</h3>
-            <p>{p.desc}</p>
-            <div className="t02-muted">{p.link}</div>
-          </>
-        )} />
-        <Section title="Certifications" items={data.certifications} render={(c) => (
-          <>
-            <h3>{c.name}</h3>
-            <div className="t02-muted">{join([c.issuer, c.year], ', ')}</div>
-          </>
-        )} />
-        <Section title="References" className="t02-refs" items={data.references} render={(r) => (
-          <>
-            <h3>{r.name}</h3>
-            <div className="t02-muted">{r.role}</div>
-            {text(r.contact).split(',').map((line, i) => <div key={i}>{line.trim()}</div>)}
-          </>
-        )} />
+          )}
+          <Section sid="summary" title="About Me" items={[basics.summary]} render={(s) => <p className="t02-about">{s}</p>} />
+          <Section sid="experience" title="Professional Experience" items={data.experience} render={(e) => (
+            <>
+              <div className="t02-head">
+                <h3>{join([e.role, e.company], ', ')}</h3>
+                <div className="t02-muted">{join([join([e.start, e.end], ' - '), e.location], ' | ')}</div>
+                {text(e.desc) && <p>{e.desc}</p>}
+              </div>
+              <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
+            </>
+          )} />
+          {extraSections(data, Section)}
+          <Section sid="projects" title="Projects" items={data.projects} render={(p) => (
+            <>
+              <h3>{p.name}</h3>
+              <p>{p.desc}</p>
+              <div className="t02-muted">{p.link}</div>
+            </>
+          )} />
+          <Section sid="certifications" title="Certifications" items={data.certifications} render={(c) => (
+            <>
+              <h3>{c.name}</h3>
+              <div className="t02-muted">{join([c.issuer, c.year], ', ')}</div>
+            </>
+          )} />
+          <Section sid="references" title="References" className="t02-refs" items={data.references} render={(r) => (
+            <>
+              <h3>{r.name}</h3>
+              <div className="t02-muted">{r.role}</div>
+              {text(r.contact).split(',').map((line, i) => <div key={i}>{line.trim()}</div>)}
+            </>
+          )} />
+          {customSections(data, Section)}
+        </Arrange>
       </div>
     </article>
   );

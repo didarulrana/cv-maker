@@ -1,5 +1,7 @@
 import './style.css';
-import ExtraSections from '../../components/ExtraSections.jsx';
+import Arrange from '../../components/Arrange.jsx';
+import customSections from '../../components/customSections.jsx';
+import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T04', name: 'Grey Sidebar', tier: 'free',
@@ -7,6 +9,8 @@ export const meta = { id: 'T04', name: 'Grey Sidebar', tier: 'free',
   description: 'A grey sidebar with skill and language bars.',
   // Only what the original design has.
   columns: 2,
+  // Section order of the design, one list per column.
+  layout: [['education', 'hobbies', 'awards', 'software'], ['summary', 'experience', 'internships', 'trainings', 'workshops', 'volunteer', 'languages skills', 'custom']],
   fields: {
     ...extraFields,
     basics: ['name', 'title', 'email', 'phone', 'address', 'photo', 'summary'],
@@ -91,64 +95,71 @@ export default function T04({ data }) {
 
       <div className="t04-body">
         <aside className={basics.photo ? 'has-photo' : ''}>
-          {basics.photo && <img className="t04-photo" src={basics.photo} alt="" />}
-          <Section title="Education" className="t04-dots" items={data.education} render={(e) => (
-            <>
-              <strong className="t04-years">{join([e.start, e.end], '-')}</strong>
-              <h3>{e.degree}</h3>
-              <div>{e.school}</div>
-            </>
-          )} />
-          <Section title="Hobbies" className="t04-dots t04-hobbies" items={data.hobbies} render={(h) => h} />
-          <Section title="Awards" className="t04-dots" items={data.awards} render={(a) => (
-            <>
-              <h4>{a.name}</h4>
-              <div>{a.year}</div>
-            </>
-          )} />
-          {software.length > 0 && (
-            <div className="t04-software">
-              {software.map((item, i) => {
-                const [name, value] = split(item);
-                return (
-                  <div className="t04-item" key={i}>
-                    <span className="t04-box">{short(name)}</span>
-                    <div>
-                      {name.replace(/[\u2063\u2064]/g, '').trim().length > 3 && <div>{name}</div>}
-                      {value !== null && <Bar value={value} />}
+          <Arrange order={data.order}>
+            {basics.photo && <img className="t04-photo" src={basics.photo} alt="" />}
+            <Section sid="education" title="Education" className="t04-dots" items={data.education} render={(e) => (
+              <>
+                <strong className="t04-years">{join([e.start, e.end], '-')}</strong>
+                <h3>{e.degree}</h3>
+                <div>{e.school}</div>
+              </>
+            )} />
+            <Section sid="hobbies" title="Hobbies" className="t04-dots t04-hobbies" items={data.hobbies} render={(h) => h} />
+            <Section sid="awards" title="Awards" className="t04-dots" items={data.awards} render={(a) => (
+              <>
+                <h4>{a.name}</h4>
+                <div>{a.year}</div>
+              </>
+            )} />
+            {software.length > 0 && (
+              <div className="t04-software" sid="software">
+                {software.map((item, i) => {
+                  const [name, value] = split(item);
+                  return (
+                    <div className="t04-item" key={i}>
+                      <span className="t04-box">{short(name)}</span>
+                      <div>
+                        {name.replace(/[\u2063\u2064]/g, '').trim().length > 3 && <div>{name}</div>}
+                        {value !== null && <Bar value={value} />}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+                  );
+                })}
+              </div>
+            )}
+          </Arrange>
         </aside>
 
         <div className="t04-main">
-          <Section title="About Me" items={[basics.summary]} render={(s) => <p>{s}</p>} />
-          <Section title="Experience" items={data.experience} render={(e) => (
-            <>
-              <div className="t04-head">
-                <h3>{join([e.role, e.company], ' ')}</h3>
-                <strong>{join([e.start, e.end], ' - ')}</strong>
-                {text(e.desc) && <p>{e.desc}</p>}
-              </div>
-              <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
-            </>
-          )} />
-          <ExtraSections data={data} Section={Section} />
-          <div className="t04-pair">
-            <Section title="Language" items={data.languages} render={(l) => {
-              const level = text(l.level);
-              const [, percent] = split(level);
-              const known = LEVELS[level.replace(/[\u2063\u2064]/g, '').trim().toLowerCase().split(/\s+/)[0]];
-              return <Rating name={l.name} value={percent ?? known ?? null} note={l.level} />;
-            }} />
-            <Section title="Skills" items={data.skills} render={(s) => {
-              const [name, value] = split(s);
-              return value === null ? name : <Rating name={name} value={value} />;
-            }} />
-          </div>
+          <Arrange order={data.order}>
+            <Section sid="summary" title="About Me" items={[basics.summary]} render={(s) => <p>{s}</p>} />
+            <Section sid="experience" title="Experience" items={data.experience} render={(e) => (
+              <>
+                <div className="t04-head">
+                  <h3>{join([e.role, e.company], ' ')}</h3>
+                  <strong>{join([e.start, e.end], ' - ')}</strong>
+                  {text(e.desc) && <p>{e.desc}</p>}
+                </div>
+                <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
+              </>
+            )} />
+            {extraSections(data, Section)}
+            <div className="t04-pair" sid="languages skills">
+              <Arrange order={data.order}>
+              <Section sid="languages" title="Language" items={data.languages} render={(l) => {
+                const level = text(l.level);
+                const [, percent] = split(level);
+                const known = LEVELS[level.replace(/[\u2063\u2064]/g, '').trim().toLowerCase().split(/\s+/)[0]];
+                return <Rating name={l.name} value={percent ?? known ?? null} note={l.level} />;
+              }} />
+              <Section sid="skills" title="Skills" items={data.skills} render={(s) => {
+                const [name, value] = split(s);
+                return value === null ? name : <Rating name={name} value={value} />;
+              }} />
+              </Arrange>
+            </div>
+            {customSections(data, Section)}
+          </Arrange>
         </div>
       </div>
     </article>

@@ -1,5 +1,7 @@
 import './style.css';
-import ExtraSections from '../../components/ExtraSections.jsx';
+import Arrange from '../../components/Arrange.jsx';
+import customSections from '../../components/customSections.jsx';
+import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T06', name: 'Header Band', tier: 'free',
@@ -8,6 +10,8 @@ export const meta = { id: 'T06', name: 'Header Band', tier: 'free',
   featured: true, // shown on the home page
   // Only what the original design has.
   columns: 2,
+  // Section order of the design, one list per column.
+  layout: [['summary', 'skills'], ['education references', 'experience', 'internships', 'trainings', 'workshops', 'volunteer', 'awards', 'custom']],
   fields: {
     ...extraFields,
     basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary'],
@@ -102,80 +106,87 @@ export default function T06({ data }) {
 
       <div className="t06-body">
         <aside>
-          <Section title="About Me" items={[basics.summary]} render={(s) => <p>{s}</p>} />
-          {profiles.length > 0 && (
-            <section>
-              <h2>Social Media Account</h2>
-              {profiles.map((p, i) => (
-                <div className="t06-profile" key={i}>
-                  <span className="t06-mark">{p.mark}</span>
-                  <div>
-                    <small>{p.label}:</small>
-                    <strong>{p.handle}</strong>
-                  </div>
-                </div>
-              ))}
-            </section>
-          )}
-          {skills.length > 0 && (
-            <section>
-              <h2>Professional Skills</h2>
-              {skills.map(([name, value], i) => (
-                <div className="t06-skill" key={i}>
-                  <div>{name}</div>
-                  {value !== null && (
-                    <div className="t06-rating" role="img" aria-label={`${value}%`}>
-                      {Array.from({ length: 10 }, (_, n) => <i key={n} className={n < Math.round(value / 10) ? 'on' : ''} />)}
+          <Arrange order={data.order}>
+            <Section sid="summary" title="About Me" items={[basics.summary]} render={(s) => <p>{s}</p>} />
+            {profiles.length > 0 && (
+              <section>
+                <h2>Social Media Account</h2>
+                {profiles.map((p, i) => (
+                  <div className="t06-profile" key={i}>
+                    <span className="t06-mark">{p.mark}</span>
+                    <div>
+                      <small>{p.label}:</small>
+                      <strong>{p.handle}</strong>
                     </div>
-                  )}
-                </div>
-              ))}
-            </section>
-          )}
+                  </div>
+                ))}
+              </section>
+            )}
+            {skills.length > 0 && (
+              <section sid="skills">
+                <h2>Professional Skills</h2>
+                {skills.map(([name, value], i) => (
+                  <div className="t06-skill" key={i}>
+                    <div>{name}</div>
+                    {value !== null && (
+                      <div className="t06-rating" role="img" aria-label={`${value}%`}>
+                        {Array.from({ length: 10 }, (_, n) => <i key={n} className={n < Math.round(value / 10) ? 'on' : ''} />)}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </section>
+            )}
+          </Arrange>
         </aside>
 
         <div className="t06-main">
-          <div className="t06-pair">
-            <Section title="Latest Education" items={data.education} render={(e) => {
-              // "Master Degree, Communication" prints the subject on its own line.
-              const [degree, ...subject] = text(e.degree).split(', ');
-              return (
+          <Arrange order={data.order}>
+            <div className="t06-pair" sid="education references">
+              <Arrange order={data.order}>
+              <Section sid="education" title="Latest Education" items={data.education} render={(e) => {
+                // "Master Degree, Communication" prints the subject on its own line.
+                const [degree, ...subject] = text(e.degree).split(', ');
+                return (
+                  <>
+                    <h3>{degree}</h3>
+                    {subject.length > 0 && <div className="t06-muted">{subject.join(', ')}</div>}
+                    <div>{join([e.school, join([e.start, e.end], '-')], ' | ')}</div>
+                  </>
+                );
+              }} />
+              <Section sid="references" title="References" items={data.references} render={(r) => (
                 <>
-                  <h3>{degree}</h3>
-                  {subject.length > 0 && <div className="t06-muted">{subject.join(', ')}</div>}
-                  <div>{join([e.school, join([e.start, e.end], '-')], ' | ')}</div>
+                  <h3>{r.name}</h3>
+                  <div className="t06-muted">{r.role}</div>
+                  <div>{r.contact}</div>
                 </>
-              );
-            }} />
-            <Section title="References" items={data.references} render={(r) => (
+              )} />
+              </Arrange>
+            </div>
+            <Section sid="experience" title="Latest Professional Experience" className="t06-timeline" items={data.experience} render={(e) => (
               <>
-                <h3>{r.name}</h3>
-                <div className="t06-muted">{r.role}</div>
-                <div>{r.contact}</div>
+                <div>
+                  <strong className="t06-years">{join([e.start, e.end], ' - ')}</strong>
+                  <h4>{e.role}</h4>
+                  <h4>{e.company}</h4>
+                  <div className="t06-muted">{e.location}</div>
+                </div>
+                <div>
+                  {text(e.desc) && <p>{e.desc}</p>}
+                  <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
+                </div>
               </>
             )} />
-          </div>
-          <Section title="Latest Professional Experience" className="t06-timeline" items={data.experience} render={(e) => (
-            <>
-              <div>
-                <strong className="t06-years">{join([e.start, e.end], ' - ')}</strong>
-                <h4>{e.role}</h4>
-                <h4>{e.company}</h4>
-                <div className="t06-muted">{e.location}</div>
-              </div>
-              <div>
-                {text(e.desc) && <p>{e.desc}</p>}
-                <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
-              </div>
-            </>
-          )} />
-          <ExtraSections data={data} Section={Section} />
-          <Section title="Awards" className="t06-awards" items={data.awards} render={(a) => (
-            <>
-              <h3>{a.name}</h3>
-              <div className="t06-muted">{a.year}</div>
-            </>
-          )} />
+            {extraSections(data, Section)}
+            <Section sid="awards" title="Awards" className="t06-awards" items={data.awards} render={(a) => (
+              <>
+                <h3>{a.name}</h3>
+                <div className="t06-muted">{a.year}</div>
+              </>
+            )} />
+            {customSections(data, Section)}
+          </Arrange>
         </div>
       </div>
     </article>

@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export function createEmptyData() {
   return {
@@ -18,6 +18,9 @@ export function createEmptyData() {
     hobbies: [],
     awards: [], // { name, year }
     software: [], // "Name 80%"
+    custom: [], // { id, title, bullets[] }
+    order: {}, // { templateId: section ids }; each design keeps its own order
+    hidden: [], // section ids left out of the CV
   };
 }
 
@@ -38,11 +41,17 @@ export function normalizeData(data = {}) {
   const result = { basics: { ...empty.basics, ...data.basics } };
   if (!Array.isArray(result.basics.links)) result.basics.links = [];
   for (const key of Object.keys(empty)) {
-    if (key !== 'basics') result[key] = Array.isArray(data[key]) ? data[key] : [];
+    if (key !== 'basics' && key !== 'order') result[key] = Array.isArray(data[key]) ? data[key] : [];
   }
   for (const key of ['experience', 'internships', 'volunteer']) {
     result[key] = result[key].map((e) => ({ ...e, bullets: Array.isArray(e?.bullets) ? e.bullets : [] }));
   }
+  result.order = data.order && !Array.isArray(data.order) ? data.order : {};
+  result.custom = result.custom.map((c) => ({
+    id: typeof c?.id === 'string' ? c.id : `custom-${crypto.randomUUID().slice(0, 8)}`,
+    title: c?.title || '',
+    bullets: Array.isArray(c?.bullets) ? c.bullets : [],
+  }));
   // Older CVs kept phone and email together in one "contact" string.
   result.references = result.references.map(({ contact, ...r }) => {
     if (!contact || r.email || r.phone) return { email: '', phone: '', ...r };

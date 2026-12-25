@@ -19,6 +19,8 @@ export function pickFields(data, fields) {
   if (!fields) return data;
   return Object.fromEntries(
     Object.entries(data).map(([section, value]) => {
+      // The user's own sections and arrangement work in every design.
+      if (['custom', 'order', 'hidden'].includes(section)) return [section, value];
       const allowed = fields[section];
       if (allowed === true) return [section, value];
       if (section === 'basics') {

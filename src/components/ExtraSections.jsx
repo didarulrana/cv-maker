@@ -25,8 +25,9 @@ const SECTIONS = [
   ['volunteer', 'Volunteer Experience', role],
 ];
 
-export default function ExtraSections({ data, Section, className }) {
+// Returns a list, so <Arrange> can move each section on its own.
+export default function extraSections(data, Section, className) {
   return SECTIONS.map(([key, title, render]) => (
-    <Section key={key} title={title} className={className} items={data[key] || []} render={render} />
+    <Section key={key} sid={key} title={title} className={className} items={data[key] || []} render={render} />
   ));
 }

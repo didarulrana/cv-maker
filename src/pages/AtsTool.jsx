@@ -3,6 +3,7 @@ import CheckList from '../components/CheckList.jsx';
 import Field from '../components/Field.jsx';
 import { atsScore, cvText, layoutChecks, matchKeywords } from '../core/checks.js';
 import { applyCountry, getCountry } from '../core/countries.js';
+import { applyHidden } from '../core/layout.js';
 import { pickFields } from '../core/fields.js';
 import { normalizeData } from '../core/schema.js';
 import { listCVs } from '../services/storage.js';
@@ -31,7 +32,7 @@ export default function AtsTool() {
     if (cv) {
       const template = getTemplate(cv.templateId);
       const full = normalizeData(cv.data);
-      data = applyCountry(pickFields(full, template?.fields), getCountry(full.basics.country));
+      data = applyHidden(applyCountry(pickFields(full, template?.fields), getCountry(full.basics.country)));
       columns = template?.columns;
       text = cvText(data);
     }

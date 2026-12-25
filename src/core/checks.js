@@ -47,7 +47,7 @@ export function cvText(value) {
   if (typeof value === 'string') return value;
   if (!value || typeof value !== 'object') return '';
   return Object.entries(value)
-    .filter(([key]) => !['photo', 'country'].includes(key))
+    .filter(([key]) => !['photo', 'country', 'id', 'order', 'hidden'].includes(key))
     .map(([, item]) => cvText(item))
     .filter(Boolean)
     .join('\n');

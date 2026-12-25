@@ -20,7 +20,7 @@
 .t06-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(45mm, 1fr)); gap: 6mm; align-items: start; }
 .t06-pair .t06-item + .t06-item { margin-top: 5mm; }
 .t06-pair:empty { display: none; }
-.t06-pair + section { margin-top: 9mm; }
+.t06-pair + section, .t06-main > section + .t06-pair { margin-top: 9mm; }
 .t06-main > section + section:not(.t06-awards) { margin-top: 9mm; }
 .t06-profile { display: flex; align-items: center; gap: 2.5mm; }
 .t06-profile + .t06-profile { margin-top: 4mm; }

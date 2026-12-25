@@ -3,6 +3,7 @@ import useGhostText, { canGhost } from './useGhostText.js';
 import { applyCountry, getCountry } from '../core/countries.js';
 import { pickFields } from '../core/fields.js';
 import { toDisplay } from '../core/format.js';
+import { applyHidden } from '../core/layout.js';
 import { withPlaceholders } from '../core/placeholder.js';
 import { useT } from './i18n.jsx';
 
@@ -21,12 +22,14 @@ export default function Preview({ template, data, editing = false }) {
   const ghost = editing && canGhost;
   const { fields } = template;
   const country = getCountry(data.basics.country);
+  // A template gets only its own section order.
+  const order = data.order?.[template.id] || [];
   const shown = useMemo(
-    () => toDisplay(applyCountry(pickFields(ghost ? withPlaceholders(data) : data, fields), country)),
+    () => toDisplay(applyHidden(applyCountry(pickFields(ghost ? withPlaceholders(data) : data, fields), country))),
     [ghost, data, fields, country],
   );
   const printed = useMemo(
-    () => toDisplay(applyCountry(pickFields(data, fields), country)),
+    () => toDisplay(applyHidden(applyCountry(pickFields(data, fields), country))),
     [data, fields, country],
   );
   useGhostText(page, shown);
@@ -51,11 +54,11 @@ export default function Preview({ template, data, editing = false }) {
         </div>
       )}
       <div lang="en" className={`preview-scale${ghost ? ' screen-only' : ''}`} ref={page} style={{ zoom: scale }}>
-        <Component data={shown} />
+        <Component data={{ ...shown, order }} />
       </div>
       {ghost && (
         <div lang="en" className="print-only">
-          <Component data={printed} />
+          <Component data={{ ...printed, order }} />
         </div>
       )}
     </div>
