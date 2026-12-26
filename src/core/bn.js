@@ -481,4 +481,7 @@ export const bn = {
   'Typewriter headings and dot ratings across the page.': 'টাইপরাইটার শিরোনাম ও ডট রেটিং।',
   'Thin rules, a serif name and three boxes along the bottom.': 'সরু লাইন, সেরিফ নাম ও নিচে তিনটি বক্স।',
   'A circle photo header over three ruled columns.': 'গোল ছবির হেডার ও তিন কলাম।',
+  'free CV templates': 'টি ফ্রি CV টেমপ্লেট',
+  'Browse templates': 'টেমপ্লেট দেখুন',
+  'ATS friendly': 'ATS উপযোগী',
 };
