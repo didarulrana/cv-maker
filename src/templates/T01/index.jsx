@@ -7,6 +7,8 @@ import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T01', name: 'Classic Two Column', tier: 'free',
+  regions: ['ME'], // country formats this design suits
+  defaultFor: 'BD', // picked when the user chooses this country
   category: 'Professional',
   description: 'Two columns with a photo, for experience-rich CVs.',
   featured: true, // shown on the home page

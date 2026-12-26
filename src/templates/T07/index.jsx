@@ -5,6 +5,8 @@ import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T07', name: 'Grey Header', tier: 'free',
+  regions: ['EU', 'ME'], // country formats this design suits
+  defaultFor: 'EU', // picked when the user chooses this country
   category: 'Professional',
   description: 'A grey photo header with level bars on the side.',
   // Only what the original design has.

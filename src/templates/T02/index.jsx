@@ -5,6 +5,7 @@ import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T02', name: 'Green Profile', tier: 'free',
+  regions: ['EU'], // country formats this design suits
   category: 'Creative',
   description: 'A green accent with your photo and contacts up front.',
   featured: true, // shown on the home page

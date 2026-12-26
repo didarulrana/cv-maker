@@ -5,6 +5,7 @@ import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T09', name: 'Slider Panel', tier: 'free',
+  regions: ['EU'], // country formats this design suits
   category: 'Professional',
   description: 'A grey photo panel, slider bars and software dots.',
   // Only what the original design has.

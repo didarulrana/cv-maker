@@ -5,6 +5,7 @@ import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T06', name: 'Header Band', tier: 'free',
+  regions: ['US', 'EU'], // country formats this design suits
   category: 'Modern',
   description: 'A wide name header above education and experience.',
   featured: true, // shown on the home page

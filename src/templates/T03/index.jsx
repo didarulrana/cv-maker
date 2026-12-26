@@ -8,6 +8,8 @@ import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free',
+  regions: ['US', 'ME'], // country formats this design suits
+  defaultFor: 'US', // picked when the user chooses this country
   category: 'Corporate',
   description: 'A single navy column that is easy to read.',
   featured: true, // shown on the home page

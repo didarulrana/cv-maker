@@ -5,6 +5,7 @@ import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T17', name: 'Three Columns', tier: 'free',
+  regions: ['EU'], // country formats this design suits
   category: 'Corporate',
   description: 'A circle photo header over three ruled columns.',
   // Only what the original design has.

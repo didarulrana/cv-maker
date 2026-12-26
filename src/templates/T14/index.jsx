@@ -5,6 +5,7 @@ import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T14', name: 'Orange Frame', tier: 'free',
+  regions: ['US', 'ME'], // country formats this design suits
   category: 'Corporate',
   description: 'An orange framed header with a career objective and timeline.',
   // Only what the original design has.

@@ -5,6 +5,7 @@ import Loading from '../components/Loading.jsx';
 import Preview from '../components/Preview.jsx';
 import { downloadCV } from '../components/download.js';
 import { cvText } from '../core/checks.js';
+import { getCountry, templateForCountry } from '../core/countries.js';
 import { createCV, normalizeData } from '../core/schema.js';
 import { exportPDF } from '../services/export.js';
 import { getCV, saveCV } from '../services/storage.js';
@@ -85,6 +86,13 @@ export default function Editor({ draftKey }) {
   if (!cv) return status ? <p className="wrap">{tr(status)}</p> : <Loading />;
 
   function change(data) {
+    if (data.basics.country !== cv.data.basics.country) {
+      const id = templateForCountry(data.basics.country, templateId, templates);
+      if (id !== templateId) {
+        switchTemplate(id, data);
+        return;
+      }
+    }
     const next = { ...cv, templateId, data };
     setCV(next);
     clearTimeout(timer.current);
@@ -105,21 +113,31 @@ export default function Editor({ draftKey }) {
   }
 
   // Only the design changes: the data stays, including parts this design does not show.
-  async function switchTemplate(id) {
-    const next = { ...cv, templateId: id };
+  async function switchTemplate(id, data = cv.data) {
+    const next = { ...cv, templateId: id, data };
     setCV(next);
-    if (stored.current || pending.current) {
+    if (stored.current || pending.current || (data !== cv.data && hasContent(data))) {
       pending.current = next;
       await flush();
     }
     navigate(stored.current ? `/editor/${id}/${next.id}` : `/editor/${id}`, { replace: true, state: { draft: draftKey } });
   }
 
+  const country = getCountry(cv.data.basics.country);
+  // Bangladesh shows one plain list; the others put their own designs first.
+  const suited = country.code === 'BD' ? [] : templates.filter((t) => t.regions?.includes(country.code));
+  const options = (list) => list.map((t) => <option key={t.id} value={t.id}>{t.name}</option>);
+
   return (
     <div className="wrap wrap-wide">
       <div className="actions toolbar">
         <select className="toolbar-template" aria-label={tr('Template')} value={template.id} onChange={(e) => switchTemplate(e.target.value)}>
-          {templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+          {suited.length ? (
+            <>
+              <optgroup label={tr('Recommended for {name}', { name: tr(country.name) })}>{options(suited)}</optgroup>
+              <optgroup label={tr('Other templates')}>{options(templates.filter((t) => !suited.includes(t)))}</optgroup>
+            </>
+          ) : options(templates)}
         </select>
         <span role="status">{tr(status)}</span>
         <button type="button" className="btn" onClick={() => downloadCV(cv)}>{tr('Export JSON')}</button>

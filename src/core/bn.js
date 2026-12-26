@@ -509,4 +509,6 @@ export const bn = {
   'View all {n} templates': 'সব {n}টি টেমপ্লেট দেখুন',
   'Free career tool': 'ফ্রি ক্যারিয়ার টুল',
   'Make your banner': 'আপনার ব্যানার বানান',
+  'Recommended for {name}': '{name}-এর জন্য উপযোগী',
+  'Other templates': 'অন্য টেমপ্লেট',
 };

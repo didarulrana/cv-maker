@@ -5,6 +5,7 @@ import extraSections from '../../components/ExtraSections.jsx';
 import { extraFields } from '../../core/fields.js';
 
 export const meta = { id: 'T16', name: 'Editorial Lines', tier: 'free',
+  regions: ['US', 'EU'], // country formats this design suits
   category: 'Professional',
   description: 'Thin rules, a serif name and three boxes along the bottom.',
   // Only what the original design has.

@@ -31,3 +31,12 @@ export function applyCountry(data, { hide }) {
   }
   return result;
 }
+
+// The design to show after the user picks a country. Bangladesh and Middle East keep the
+// user's own choice; going back to Bangladesh only undoes another country's default.
+export function templateForCountry(code, current, templates) {
+  const target = templates.find((t) => t.defaultFor === code);
+  if (!target) return current;
+  if (code === 'BD' && !templates.some((t) => t.id === current && t.defaultFor)) return current;
+  return target.id;
+}
