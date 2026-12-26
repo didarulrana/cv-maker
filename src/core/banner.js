@@ -40,7 +40,7 @@ function fitText(context, text, { font, size, min, width, max }) {
   }
 }
 
-export function drawBanner(canvas, { design, name, title, slogan, photo, mark }) {
+export function drawBanner(canvas, { design, name, title, slogan, phone, email, photo, mark }) {
   const { width, height } = BANNER;
   canvas.width = width;
   canvas.height = height;
@@ -93,7 +93,10 @@ export function drawBanner(canvas, { design, name, title, slogan, photo, mark })
   if (title) blocks.push({ ...fitText(c, title, { font: (p) => `600 ${p}px ${BODY}`, size: 32, min: 22, width: area, max: 2 }), font: (p) => `600 ${p}px ${BODY}`, color: sub });
   if (slogan) blocks.push({ ...fitText(c, slogan, { font: (p) => `500 ${p}px ${BODY}`, size: 30, min: 20, width: area, max: 2 }), font: (p) => `500 ${p}px ${BODY}`, color: sub, rule: true });
 
-  const gap = 18;
+  const contact = [phone, email].map((v) => v?.trim()).filter(Boolean).join('   •   ');
+  if (contact) blocks.push({ ...fitText(c, contact, { font: (p) => `600 ${p}px ${BODY}`, size: 24, min: 16, width: area, max: 1 }), font: (p) => `600 ${p}px ${BODY}`, color: ink });
+
+  const gap = contact ? 12 : 18;
   const rule = 30;
   const total = blocks.reduce((sum, b, i) => sum + b.lines.length * b.px * 1.3 + (i ? gap : 0) + (b.rule && i ? rule : 0), 0);
   let y = (height - total) / 2;

@@ -503,4 +503,8 @@ export const bn = {
   'A short line about how you help': 'আপনি কীভাবে সাহায্য করেন, এক লাইনে',
   'Show a small "Made with SohojCV" in the corner': 'কোণে ছোট করে "Made with SohojCV" দেখান',
   'Download PNG': 'PNG ডাউনলোড',
+  'Phone (optional)': 'ফোন (ঐচ্ছিক)',
+  'Email (optional)': 'ইমেইল (ঐচ্ছিক)',
+  'Everyone who opens your profile can see the text on your banner.': 'ব্যানারের লেখা আপনার প্রোফাইলে আসা সবাই দেখতে পাবে।',
+  'View all {n} templates': 'সব {n}টি টেমপ্লেট দেখুন',
 };

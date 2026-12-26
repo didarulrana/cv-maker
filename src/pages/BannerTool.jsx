@@ -9,7 +9,7 @@ const sample = { name: 'Your Name', title: 'Your job title | Your main skill', s
 export default function BannerTool() {
   const tr = useT();
   const canvas = useRef(null);
-  const [text, setText] = useState({ name: '', title: '', slogan: '' });
+  const [text, setText] = useState({ name: '', title: '', slogan: '', phone: '', email: '' });
   const [designId, setDesignId] = useState(designs[0].id);
   const [photo, setPhoto] = useState(null);
   const [mark, setMark] = useState(true);
@@ -39,10 +39,10 @@ export default function BannerTool() {
 
   const download = () => canvas.current.toBlob((blob) => saveBlob(blob, 'linkedin-banner.png'), 'image/png');
 
-  const field = (key, label, max) => (
+  const field = (key, label, max, type = 'text') => (
     <label className="field">
       <span>{tr(label)}</span>
-      <input value={text[key]} maxLength={max} placeholder={tr(sample[key])} onChange={(e) => setText({ ...text, [key]: e.target.value })} />
+      <input type={type} value={text[key]} maxLength={max} placeholder={sample[key] && tr(sample[key])} onChange={(e) => setText({ ...text, [key]: e.target.value })} />
     </label>
   );
 
@@ -66,6 +66,9 @@ export default function BannerTool() {
         {field('name', 'Name', 40)}
         {field('title', 'Job title', 90)}
         {field('slogan', 'Slogan', 100)}
+        {field('phone', 'Phone (optional)', 25, 'tel')}
+        {field('email', 'Email (optional)', 50, 'email')}
+        <p className="muted">{tr('Everyone who opens your profile can see the text on your banner.')}</p>
         <label className="field">
           <span>{tr('Photo (optional)')}</span>
           <input type="file" accept="image/*" onChange={pick} />

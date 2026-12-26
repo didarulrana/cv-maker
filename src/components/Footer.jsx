@@ -23,7 +23,10 @@ export default function Footer() {
           <p>{tr('A free CV and job application toolkit that runs in your browser.')}</p>
         </div>
         <Column title={tr('Career tools')} links={tools.filter((t) => t.ready).map((t) => [t.path, tr(t.name)])} />
-        <Column title={tr('Templates')} links={templates.map((t) => [`/editor/${t.id}`, t.name])} />
+        <Column
+          title={tr('Templates')}
+          links={[...templates.slice(0, 5).map((t) => [`/editor/${t.id}`, t.name]), ['/templates', tr('View all {n} templates', { n: templates.length })]]}
+        />
         <Column title={tr('Company')} links={[['/services', tr('Services')], ['/about', tr('About')], ['/contact', tr('Contact')], ['/privacy', tr('Privacy Policy')]]} />
       </div>
       <div className="footer-bottom">
