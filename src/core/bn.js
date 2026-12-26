@@ -474,4 +474,11 @@ export const bn = {
   'A boxed contact card with a soft grey side column.': 'বক্স করা যোগাযোগ কার্ড ও হালকা ধূসর সাইড কলাম।',
   'A grey photo panel, slider bars and software dots.': 'ধূসর ছবি প্যানেল, স্লাইডার বার ও সফটওয়্যার ডট।',
   'A dark sidebar with your name and photo, bars below.': 'নাম ও ছবিসহ গাঢ় সাইডবার, নিচে বার।',
+  'A framed photo column with a year timeline and orange bars.': 'ফ্রেম করা ছবির কলাম, সাল অনুযায়ী টাইমলাইন ও কমলা বার।',
+  'A grey sidebar with a giant first name and blue accents.': 'বড় নাম ও নীল রঙের ছোঁয়াসহ ধূসর সাইডবার।',
+  'A yellow corner behind your photo, with serif text.': 'ছবির পেছনে হলুদ কোণ, সেরিফ লেখা।',
+  'An orange framed header with a career objective and timeline.': 'কমলা ফ্রেমের হেডার, ক্যারিয়ার অবজেক্টিভ ও টাইমলাইন।',
+  'Typewriter headings and dot ratings across the page.': 'টাইপরাইটার শিরোনাম ও ডট রেটিং।',
+  'Thin rules, a serif name and three boxes along the bottom.': 'সরু লাইন, সেরিফ নাম ও নিচে তিনটি বক্স।',
+  'A circle photo header over three ruled columns.': 'গোল ছবির হেডার ও তিন কলাম।',
 };
