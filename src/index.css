@@ -473,3 +473,6 @@ p { line-height: 1.6; }
 }
 @keyframes float { 50% { transform: translateY(-10px); } }
 .template-tools { scroll-margin-top: calc(var(--header) + 12px); }
+
+/* Moving pages stay on their own layer, so text does not shimmer */
+.fan .thumb, .hero-pages .thumb { will-change: transform, translate; }

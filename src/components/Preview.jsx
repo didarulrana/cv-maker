@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import useGhostText, { canGhost } from './useGhostText.js';
 import { applyCountry, getCountry } from '../core/countries.js';
 import { pickFields } from '../core/fields.js';
@@ -35,12 +35,14 @@ export default function Preview({ template, data, editing = false }) {
   useGhostText(page, shown);
 
   // Fits the A4 page to the panel width. Printing ignores this (print.css).
-  useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => {
-      const { width } = entry.contentRect;
-      if (width > 0) setFit(Math.min(1, width / A4_WIDTH));
-    });
-    observer.observe(box.current);
+  // Measured before the first paint, so the page never shows full size and then shrinks.
+  useLayoutEffect(() => {
+    const node = box.current;
+    const apply = (width) => { if (width > 0) setFit(Math.min(1, width / A4_WIDTH)); };
+    const style = getComputedStyle(node);
+    apply(node.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+    const observer = new ResizeObserver(([entry]) => apply(entry.contentRect.width));
+    observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
