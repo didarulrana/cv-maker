@@ -507,4 +507,6 @@ export const bn = {
   'Email (optional)': 'ইমেইল (ঐচ্ছিক)',
   'Everyone who opens your profile can see the text on your banner.': 'ব্যানারের লেখা আপনার প্রোফাইলে আসা সবাই দেখতে পাবে।',
   'View all {n} templates': 'সব {n}টি টেমপ্লেট দেখুন',
+  'Free career tool': 'ফ্রি ক্যারিয়ার টুল',
+  'Make your banner': 'আপনার ব্যানার বানান',
 };
