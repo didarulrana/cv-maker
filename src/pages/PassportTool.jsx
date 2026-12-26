@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import Cropper from '../components/Cropper.jsx';
 import { exportFrame, saveBlob } from '../core/image.js';
+import ToolHero from '../components/ToolHero.jsx';
+import { PassportArt } from '../components/ToolArt.jsx';
 import { useT } from '../components/i18n.jsx';
 
 const DPI = 300;
@@ -26,9 +28,11 @@ export default function PassportTool() {
   }
 
   return (
+    <>
+    <ToolHero title="Passport Photo" text="Crop a photo to the size you need. The image never leaves your device." action="Crop photo">
+      <PassportArt />
+    </ToolHero>
     <div className="wrap prose">
-      <h1>{tr('Passport Photo')}</h1>
-      <p>{tr('Crop a photo to the size you need. The image never leaves your device.')}</p>
       <div className="card">
         <label className="field">
           <span>{tr('Size')}</span>
@@ -42,5 +46,6 @@ export default function PassportTool() {
         <p className="muted">{width} × {height} px, {DPI} dpi</p>
       </div>
     </div>
+    </>
   );
 }

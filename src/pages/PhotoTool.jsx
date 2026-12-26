@@ -2,6 +2,8 @@ import { useState } from 'react';
 import Cropper from '../components/Cropper.jsx';
 import Field from '../components/Field.jsx';
 import { exportFrame, saveBlob } from '../core/image.js';
+import ToolHero from '../components/ToolHero.jsx';
+import { PhotoArt } from '../components/ToolArt.jsx';
 import { useT } from '../components/i18n.jsx';
 
 // Common sizes for Bangladesh online job applications (Teletalk). Always check the circular.
@@ -42,9 +44,11 @@ export default function PhotoTool() {
   }
 
   return (
+    <>
+    <ToolHero title="Photo & Signature" text="Resize your photo or signature for job applications. The image never leaves your device." action="Resize image">
+      <PhotoArt />
+    </ToolHero>
     <div className="wrap prose">
-      <h1>{tr('Photo & Signature')}</h1>
-      <p>{tr('Resize your photo or signature for job applications. The image never leaves your device.')}</p>
       <div className="actions" role="group" aria-label={tr('What to resize')}>
         {Object.entries(presets).map(([key, p]) => (
           <button key={key} type="button" className={`btn${kind === key ? ' btn-primary' : ''}`} aria-pressed={kind === key} onClick={() => choose(key)}>{tr(p.label)}</button>
@@ -62,5 +66,6 @@ export default function PhotoTool() {
         <p role="status">{status && tr(...status)}</p>
       </div>
     </div>
+    </>
   );
 }

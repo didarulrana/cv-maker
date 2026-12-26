@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { demoData } from '../core/demo.js';
 import { BANNER, designs, drawBanner, loadFonts } from '../core/banner.js';
 import { saveBlob } from '../core/image.js';
+import ToolHero from '../components/ToolHero.jsx';
 import { useT } from '../components/i18n.jsx';
 
 // Shown in the preview until the user types something. Never downloaded.
@@ -30,7 +30,6 @@ function Sample({ design }) {
 export default function BannerTool() {
   const tr = useT();
   const canvas = useRef(null);
-  const maker = useRef(null);
   const [text, setText] = useState({ name: '', title: '', slogan: '', phone: '', email: '' });
   const [designId, setDesignId] = useState(designs[0].id);
   const [photo, setPhoto] = useState(null);
@@ -70,21 +69,12 @@ export default function BannerTool() {
 
   return (
     <>
-    <section className="hero">
-      <div className="hero-copy">
-        <span className="pill">{tr('Free career tool')}</span>
-        <h1>{tr('LinkedIn Banner Maker')}</h1>
-        <p>{tr('Make a banner for your LinkedIn profile. The image never leaves your device.')}</p>
-        <div className="hero-actions">
-          <button type="button" className="btn btn-primary" onClick={() => maker.current.scrollIntoView({ behavior: 'smooth' })}>{tr('Make your banner')}</button>
-          <Link className="btn" to="/templates">{tr('Browse templates')}</Link>
-        </div>
-      </div>
+    <ToolHero title="LinkedIn Banner Maker" text="Make a banner for your LinkedIn profile. The image never leaves your device." action="Make your banner">
       <div className="banner-fan" aria-hidden="true">
         {showcase.map((d) => <Sample key={d.id} design={d} />)}
       </div>
-    </section>
-    <div className="wrap prose banner-tool" ref={maker}>
+    </ToolHero>
+    <div className="wrap prose banner-tool">
       <div className="banner-preview">
         <canvas ref={canvas} width={BANNER.width} height={BANNER.height} role="img" aria-label={tr('Banner preview')} />
         <span aria-hidden="true">{tr('Profile photo')}</span>

@@ -3,6 +3,8 @@ import Field from '../components/Field.jsx';
 import { styles, writeLetter } from '../core/coverLetter.js';
 import { saveBlob } from '../core/image.js';
 import { exportPDF } from '../services/export.js';
+import ToolHero from '../components/ToolHero.jsx';
+import { LetterArt } from '../components/ToolArt.jsx';
 import { useT } from '../components/i18n.jsx';
 
 const empty = { name: '', job: '', company: '', manager: '', skills: '', achievement: '' };
@@ -35,10 +37,12 @@ export default function CoverLetterTool() {
   }
 
   return (
+    <>
+    <ToolHero title="Cover Letter Generator" text="Fill in your details, pick a style, then edit any sentence. Nothing leaves your browser." action="Write a letter">
+      <LetterArt />
+    </ToolHero>
     <div className="wrap">
       <div className="screen-only">
-        <h1>{tr('Cover Letter Generator')}</h1>
-        <p>{tr('Fill in your details, pick a style, then edit any sentence. Nothing leaves your browser.')}</p>
         <div className="letter-grid">
           <section className="card">
             <h2>{tr('1. Application details')}</h2>
@@ -76,5 +80,6 @@ export default function CoverLetterTool() {
       </div>
       <div className="print-only letter-print">{letter}</div>
     </div>
+    </>
   );
 }

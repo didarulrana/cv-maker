@@ -8,6 +8,8 @@ import { pickFields } from '../core/fields.js';
 import { normalizeData } from '../core/schema.js';
 import { listCVs } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
+import ToolHero from '../components/ToolHero.jsx';
+import { AtsArt } from '../components/ToolArt.jsx';
 import { useT } from '../components/i18n.jsx';
 
 const label = (word) => (word === 'i.t' ? 'IT' : word);
@@ -48,9 +50,11 @@ export default function AtsTool() {
   const change = (set) => (value) => { set(value); setResult(null); };
 
   return (
+    <>
+    <ToolHero title="ATS Checker" text="Check keywords and layout. It follows simple rules in your browser; it is a guide, not a real hiring system." action="Check your CV">
+      <AtsArt />
+    </ToolHero>
     <div className="wrap prose">
-      <h1>{tr('ATS Checker')}</h1>
-      <p>{tr('Check keywords and layout. It follows simple rules in your browser; it is a guide, not a real hiring system.')}</p>
       <div className="card">
         <label className="field">
           <span>{tr('Your CV')}</span>
@@ -93,5 +97,6 @@ export default function AtsTool() {
         )}
       </div>
     </div>
+    </>
   );
 }

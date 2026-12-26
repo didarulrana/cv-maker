@@ -546,3 +546,40 @@ p { line-height: 1.6; }
   .banner-fan canvas:nth-child(3) { animation-delay: .2s, 3.4s; }
 }
 .banner-tool { scroll-margin-top: 70px; }
+
+/* Career tool heroes */
+.tool-hero + div { scroll-margin-top: 70px; }
+.art { position: relative; width: min(400px, 100%); height: 290px; margin: 34px auto 0; text-align: left; color: var(--ink); }
+.art figure, .art .sheet { position: absolute; margin: 0; background: #fff; border-radius: 10px; box-shadow: 0 22px 44px #00000080; }
+.art figure { padding: 8px 8px 6px; }
+.art figure > span { display: block; overflow: hidden; border-radius: 4px; }
+/* The sample photo has a round frame, so it is zoomed past the frame. */
+.art img { display: block; width: 100%; object-fit: cover; object-position: top; scale: 1.46; transform-origin: 50% 40%; }
+.art figcaption { padding-top: 6px; font-size: 12px; font-weight: 700; text-align: center; }
+.art .sheet { padding: 22px; font-size: 14px; line-height: 1.5; }
+.art .sheet strong { font-size: 18px; }
+.art .sheet p { margin: 10px 0 0; color: #3d4a46; }
+.art-photo .square { left: 4%; top: 0; width: 48%; rotate: -5deg; }
+.art-photo .square img { aspect-ratio: 1; }
+.art-photo .sign { right: 0; bottom: 0; width: 46%; rotate: 4deg; }
+.art-photo svg { display: block; width: 100%; fill: none; stroke: #24408e; stroke-width: 2; stroke-linecap: round; }
+.art-passport .visa { left: 10%; top: 4px; width: 48%; rotate: -4deg; }
+.art-passport .visa img { aspect-ratio: 35 / 45; }
+.art-passport .visa::after { content: ''; position: absolute; left: 20%; top: 8%; width: 60%; height: 72%; border: 2px dashed #fff; border-radius: 50%; }
+.art-passport .us { right: 6%; bottom: 10px; width: 40%; rotate: 6deg; }
+.art-passport .us img { aspect-ratio: 1; }
+.art-ats .sheet, .art-summary .sheet { inset: 14px 8px auto; rotate: -2deg; }
+.art-ats .meter { display: block; height: 10px; margin: 14px 0 4px; background: #e2ebe7; border-radius: 9px; }
+.art-ats .meter i { display: block; width: 82%; height: 100%; background: #1f8a64; border-radius: 9px; }
+.art-summary .marks { margin: 14px 0 0; padding: 0; list-style: none; font-weight: 600; }
+.art-summary .marks li::before { content: '✓'; display: inline-block; width: 22px; color: #1f8a64; }
+.art-summary .marks li.fix::before { content: '!'; color: #b8860b; }
+.art-letter .sheet:first-child { inset: 18px 12% 18px 12%; rotate: 7deg; opacity: .7; }
+.art-letter .sheet:last-child { inset: 4px 9% auto; font-size: 12px; rotate: -3deg; }
+.art-letter .sheet strong { font-size: 14px; }
+@media screen and (min-width: 1000px) { .art { height: 320px; margin: 0; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .art figure, .art-ats .sheet, .art-summary .sheet, .art-letter .sheet:last-child { animation: settle .8s cubic-bezier(.22, 1, .36, 1) both, float 6s ease-in-out 1s infinite; }
+  .art figure + figure { animation-delay: .15s, 2.4s; }
+}
+.art-ats .chips { padding: 0; margin: 12px 0 0; justify-content: flex-start; }
