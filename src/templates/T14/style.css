@@ -1,0 +1,54 @@
+.t14 { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #555; font-family: Arial, Helvetica, 'Noto Sans Bengali', sans-serif; font-size: 8.6pt; line-height: 1.5; overflow-wrap: anywhere; }
+.t14 h1, .t14 h2, .t14 h3 { margin: 0; color: #222; font-family: inherit; letter-spacing: normal; line-height: 1.3; }
+.t14 h2 { margin-bottom: 3mm; font-size: 9.5pt; text-transform: uppercase; }
+.t14 h3 { font-size: 9pt; font-weight: 700; }
+.t14 h3 span { color: #777; }
+.t14 p { margin: 1.5mm 0 0; text-align: justify; white-space: pre-line; }
+.t14 ul { margin: 2mm 0 0; padding-left: 5mm; }
+.t14 section + section { margin-top: 6mm; }
+.t14 svg { width: 4mm; height: 4mm; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.t14 .t14-contacts, .t14 .t14-social ul { margin: 0; padding: 0; list-style: none; }
+.t14 .t14-contacts li, .t14 .t14-social li { display: flex; align-items: center; gap: 3mm; }
+.t14 .t14-contacts li + li, .t14 .t14-social li + li { margin-top: 3mm; }
+.t14 .t14-contacts li > span:last-child, .t14 .t14-social li > span:last-child { min-width: 0; }
+.t14 .t14-contacts small, .t14 .t14-social small { display: block; color: #888; font-size: 7pt; }
+.t14 .t14-icon, .t14 .t14-mark { display: grid; flex: none; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; font-size: 7.5pt; font-weight: 700; }
+.t14 .t14-item + .t14-item { margin-top: 3.5mm; }
+.t14 .t14-muted { color: #888; }
+.t14 .t14-years { display: block; color: #777; }
+.t14 .t14-levels .t14-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 3mm; }
+.t14 .t14-levels .t14-item > span:only-child { grid-column: 1 / -1; }
+.t14 .t14-levels .t14-item + .t14-item { margin-top: 2.5mm; }
+.t14 .t14-levels small { display: block; font-size: 7pt; }
+.t14 .t14-bar { display: block; position: relative; height: 1.8mm; background: #ddd; }
+.t14 .t14-bar i { display: block; height: 100%; background: #555; }
+.t14 { padding: 4mm 9mm 9mm; color: #222; }
+.t14 header { border: .8mm solid #f08c34; padding: 6mm 10mm 0; text-align: center; margin-bottom: 4mm; }
+.t14 .t14-of { margin: 0; text-align: center; font-size: 13pt; }
+.t14 h1 { font-size: 15pt; font-weight: 400; }
+.t14 .t14-intro { display: flex; gap: 16mm; margin-top: 6mm; text-align: left; min-height: 34mm; }
+.t14 .t14-intro > div { flex: 1; min-width: 0; padding-bottom: 5mm; }
+.t14 .t14-photo { flex: none; width: 36mm; height: 44mm; margin-bottom: -10mm; object-fit: cover; border: .8mm solid #f08c34; background: #fff; }
+.t14 > .t14-contacts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3mm 9mm; margin: 4mm 0 8mm 52mm; }
+.t14 .t14-contacts li + li { margin: 0; }
+.t14 .t14-icon { border: 1px solid #555; }
+.t14 .t14-body { flex: 1; display: grid; grid-template-columns: 62mm minmax(0, 1fr); column-gap: 9mm; }
+.t14 .t14-body h2 { padding: 1mm 3mm; color: #fff; background: #24408e; font-family: 'Times New Roman', Times, 'Noto Sans Bengali', serif; font-size: 10.5pt; text-align: center; }
+.t14 .t14-body h3 { color: #24408e; font-weight: 400; font-size: 10pt; }
+.t14 .t14-body h3 span { color: #24408e; }
+.t14 .t14-muted { color: #222; }
+.t14 .t14-levels .t14-item { grid-template-columns: minmax(0, 1fr) 26mm; }
+.t14 .t14-bar i { background: #eea73f; }
+.t14 .t14-exp .t14-item { position: relative; padding-left: 11mm; }
+.t14 .t14-exp .t14-item::before { content: ''; position: absolute; left: 0; top: 1mm; width: 7mm; height: 7mm; background: #eea73f; border-radius: 50%; }
+.t14 .t14-exp .t14-item::after { content: ''; position: absolute; left: 3.4mm; top: 9mm; bottom: -2mm; border-left: 1px solid #ccc; }
+.t14 .t14-declaration { margin-top: 7mm; }
+.t14 .t14-sign { margin-top: 12mm; }
+
+@media print {
+  .t14 { display: block; width: auto; min-height: 0; margin: 0; }
+  .t14 h2, .t14 h3, .t14 .t14-head { break-after: avoid; }
+  .t14 .t14-head, .t14 li, .t14 .t14-levels .t14-item, .t14 aside .t14-item { break-inside: avoid; }
+  .t14 { padding: 2mm 5mm 0; }
+  .t14 .t14-declaration, .t14 .t14-sign { break-inside: avoid; }
+}
