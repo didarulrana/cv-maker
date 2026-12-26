@@ -3,6 +3,7 @@ import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import About from './pages/About.jsx';
 import AtsTool from './pages/AtsTool.jsx';
+import BannerTool from './pages/BannerTool.jsx';
 import Contact from './pages/Contact.jsx';
 import CoverLetterTool from './pages/CoverLetterTool.jsx';
 import PassportTool from './pages/PassportTool.jsx';
@@ -48,6 +49,7 @@ export default function App() {
             <Route path="/tools/ats" element={<AtsTool />} />
             <Route path="/tools/summary" element={<SummaryTool />} />
             <Route path="/tools/cover-letter" element={<CoverLetterTool />} />
+            <Route path="/tools/banner" element={<BannerTool />} />
             <Route path="*" element={<Gallery />} />
           </Routes>
         </div>

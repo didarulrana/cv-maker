@@ -5,4 +5,5 @@ export const tools = [
   { path: '/tools/ats', icon: 'check', action: 'Check your CV', name: 'ATS Checker', text: 'Check keywords and layout', color: '#1f8a64', ready: true },
   { path: '/tools/summary', icon: 'pen', action: 'Check summary', name: 'Summary Checker', text: 'Improve your summary', color: '#c9466a', ready: true },
   { path: '/tools/cover-letter', icon: 'mail', action: 'Write a letter', name: 'Cover Letter Generator', text: 'Write a letter for any job', color: '#6a55b5', ready: true },
+  { path: '/tools/banner', icon: 'image', action: 'Make a banner', name: 'LinkedIn Banner Maker', text: 'A banner for your profile', color: '#24408e', ready: true },
 ];

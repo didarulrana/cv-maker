@@ -518,3 +518,17 @@ p { line-height: 1.6; }
 .stack > div:nth-child(3) { left: 20%; width: 62%; }
 @media screen and (min-width: 1000px) { .stack { height: 480px; } .stack > div:nth-child(2) { top: 14px; } .stack > div:nth-child(3) { bottom: 0; left: 16%; width: 60%; } }
 @media screen and (max-width: 999px) { .stack { height: 400px; } }
+
+/* LinkedIn banner maker */
+.banner-tool { max-width: 900px; }
+.banner-preview { position: relative; container-type: inline-size; }
+.banner-preview canvas { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 12px 30px #13231e26; }
+.banner-preview span { position: absolute; left: 3%; bottom: -5cqw; display: grid; place-items: center; width: 21cqw; aspect-ratio: 1; padding: 6px; font-size: 1.7cqw; color: #222; text-align: center; background: #ffffffa6; border: 2px dashed #555; border-radius: 50%; }
+.banner-preview + p { margin-top: 6cqw; margin-top: max(36px, 4%); }
+.banner-tool .filters { justify-content: flex-start; margin-bottom: 16px; }
+.banner-tool .filters .btn { display: inline-flex; align-items: center; gap: 8px; }
+.banner-tool .filters i { width: 18px; height: 18px; border: 1px solid #0003; border-radius: 50%; }
+.banner-mark { display: flex; align-items: center; gap: 10px; margin: 12px 0 16px; }
+.banner-mark input { width: 20px; height: 20px; flex: none; }
+/* A single card left on the last row sits in the middle */
+@media screen and (min-width: 801px) { .card-grid.three > :last-child:nth-child(3n + 1) { grid-column: 2; } }

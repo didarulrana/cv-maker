@@ -1,0 +1,84 @@
+import { useEffect, useRef, useState } from 'react';
+import { BANNER, designs, drawBanner, loadFonts } from '../core/banner.js';
+import { saveBlob } from '../core/image.js';
+import { useT } from '../components/i18n.jsx';
+
+// Shown in the preview until the user types something. Never downloaded.
+const sample = { name: 'Your Name', title: 'Your job title | Your main skill', slogan: 'A short line about how you help' };
+
+export default function BannerTool() {
+  const tr = useT();
+  const canvas = useRef(null);
+  const [text, setText] = useState({ name: '', title: '', slogan: '' });
+  const [designId, setDesignId] = useState(designs[0].id);
+  const [photo, setPhoto] = useState(null);
+  const [mark, setMark] = useState(true);
+  const [error, setError] = useState('');
+  const design = designs.find((d) => d.id === designId);
+  const empty = !Object.values(text).some((v) => v.trim()) && !photo;
+
+  useEffect(() => {
+    let stale = false;
+    const shown = empty ? sample : text;
+    loadFonts(Object.values(shown).join('')).finally(() => {
+      if (!stale) drawBanner(canvas.current, { ...shown, design, photo, mark });
+    });
+    return () => { stale = true; };
+  }, [text, design, photo, mark, empty]);
+
+  async function pick(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      setPhoto(await createImageBitmap(file));
+      setError('');
+    } catch {
+      setError('Could not read this image');
+    }
+  }
+
+  const download = () => canvas.current.toBlob((blob) => saveBlob(blob, 'linkedin-banner.png'), 'image/png');
+
+  const field = (key, label, max) => (
+    <label className="field">
+      <span>{tr(label)}</span>
+      <input value={text[key]} maxLength={max} placeholder={tr(sample[key])} onChange={(e) => setText({ ...text, [key]: e.target.value })} />
+    </label>
+  );
+
+  return (
+    <div className="wrap prose banner-tool">
+      <h1>{tr('LinkedIn Banner Maker')}</h1>
+      <p>{tr('Make a banner for your LinkedIn profile. The image never leaves your device.')}</p>
+      <div className="banner-preview">
+        <canvas ref={canvas} width={BANNER.width} height={BANNER.height} role="img" aria-label={tr('Banner preview')} />
+        <span aria-hidden="true">{tr('Profile photo')}</span>
+      </div>
+      <p className="muted">{tr('The dashed circle shows where LinkedIn puts your profile photo. It is not part of the download.')}</p>
+      <div className="card">
+        <div className="filters" role="group" aria-label={tr('Design')}>
+          {designs.map((d) => (
+            <button key={d.id} type="button" className={`btn${d.id === designId ? ' btn-primary' : ''}`} aria-pressed={d.id === designId} onClick={() => setDesignId(d.id)}>
+              <i style={{ background: `linear-gradient(120deg, ${d.bg[0]}, ${d.bg[2]})` }} aria-hidden="true" />{tr(d.name)}
+            </button>
+          ))}
+        </div>
+        {field('name', 'Name', 40)}
+        {field('title', 'Job title', 90)}
+        {field('slogan', 'Slogan', 100)}
+        <label className="field">
+          <span>{tr('Photo (optional)')}</span>
+          <input type="file" accept="image/*" onChange={pick} />
+        </label>
+        {photo && <button type="button" className="btn" onClick={() => setPhoto(null)}>{tr('Remove photo')}</button>}
+        {error && <p role="alert">{tr(error)}</p>}
+        <label className="banner-mark">
+          <input type="checkbox" checked={mark} onChange={(e) => setMark(e.target.checked)} />
+          {tr('Show a small "Made with SohojCV" in the corner')}
+        </label>
+        <button type="button" className="btn btn-accent" disabled={empty} onClick={download}>{tr('Download PNG')}</button>
+        <p className="muted">{BANNER.width} × {BANNER.height} px</p>
+      </div>
+    </div>
+  );
+}
