@@ -50,6 +50,10 @@ export default function Services() {
             <Link className="btn" to="/">{tr('Make it yourself for free')}</Link>
           </div>
         </div>
+        {/* The three services at a glance: CV page, cover letter, profile. */}
+        <div className="stack" aria-hidden="true">
+          {features.map(([service, visual]) => <div key={service.id}>{visual}</div>)}
+        </div>
       </section>
 
       <section className="band">

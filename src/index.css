@@ -476,3 +476,26 @@ p { line-height: 1.6; }
 
 /* Moving pages stay on their own layer, so text does not shimmer */
 .fan .thumb, .hero-pages .thumb { will-change: transform, translate; }
+
+/* Services header: the CV, the letter and the profile card, fanned out */
+.stack { position: relative; width: min(430px, 100%); height: 330px; margin: 34px auto 0; text-align: left; color: var(--ink); }
+.stack > div { position: absolute; }
+.stack > div > * { width: 100%; rotate: none; box-shadow: 0 22px 44px #00000080; }
+.stack > div:nth-child(1) { left: 2%; top: 8px; width: 46%; rotate: -8deg; }
+.stack > div:nth-child(2) { right: 1%; top: 34px; width: 52%; rotate: 7deg; }
+.stack > div:nth-child(3) { left: 22%; bottom: 8px; width: 56%; rotate: -1deg; }
+.stack .visual-letter { padding: 16px; font-size: 11px; line-height: 1.45; }
+.stack .visual-letter p { margin: 8px 0 0; }
+.stack .visual-profile { padding: 0 16px 16px; font-size: 11px; line-height: 1.4; }
+.stack .visual-profile .cover { height: 44px; margin: 0 -16px; }
+.stack .visual-profile .avatar { width: 46px; height: 46px; margin-top: -24px; }
+.stack .visual-profile b { margin-top: 6px; }
+@media screen and (min-width: 1000px) {
+  .stack { height: 430px; margin: 0; }
+  .stack > div:nth-child(3) { bottom: 14px; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .stack > div { animation: settle .8s cubic-bezier(.22, 1, .36, 1) both, float 6s ease-in-out 1s infinite; will-change: transform; }
+  .stack > div:nth-child(2) { animation-delay: .1s, 2.2s; }
+  .stack > div:nth-child(3) { animation-delay: .2s, 3.4s; }
+}
