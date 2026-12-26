@@ -499,3 +499,22 @@ p { line-height: 1.6; }
   .stack > div:nth-child(2) { animation-delay: .1s, 2.2s; }
   .stack > div:nth-child(3) { animation-delay: .2s, 3.4s; }
 }
+
+/* The profile card: a dark profile header with a banner and a round photo */
+.visual-profile, .stack .visual-profile { gap: 3px; padding: 0 14px 14px; color: #e8e8e8; background: #1d2226; text-align: left; line-height: 1.4; font-size: 12px; }
+.visual-profile .cover, .stack .visual-profile .cover { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; height: 76px; margin: 0 -14px; padding: 0 12px 0 34%; color: #111; background: linear-gradient(100deg, #9ea3a7, #e9ebec 55%, #c9ccce); text-align: right; }
+.visual-profile .cover b { margin: 0; font-size: 11px; line-height: 1.25; text-transform: uppercase; }
+.visual-profile .cover small { font-size: 9px; }
+.visual-profile .avatar, .stack .visual-profile .avatar { width: 62px; height: 62px; margin-top: -34px; object-fit: cover; object-position: top; background: #d9dcdf; border: 3px solid #1d2226; border-radius: 50%; }
+.visual-profile strong { font-size: 15px; color: #fff; }
+.visual-profile > small { color: #a5a9ad; font-size: 11px; }
+.visual-profile em { color: #71b7fb; font-style: normal; font-weight: 600; }
+.visual-profile ul { display: grid; gap: 5px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 11px; font-weight: 600; }
+.visual-profile li { display: flex; align-items: center; gap: 7px; }
+.visual-profile li i { display: grid; flex: none; place-items: center; width: 20px; height: 20px; color: #1d2226; background: #fff; border-radius: 3px; font-style: normal; font-weight: 700; }
+.visual-profile .chips { display: flex; gap: 6px; margin-top: 8px; }
+.visual-profile .chips i { padding: 3px 12px; color: #71b7fb; border: 1px solid #71b7fb; border-radius: 999px; font-style: normal; font-weight: 600; font-size: 11px; }
+.visual-profile .chips i:first-child { color: #111; background: #71b7fb; }
+.stack > div:nth-child(3) { left: 20%; width: 62%; }
+@media screen and (min-width: 1000px) { .stack { height: 480px; } .stack > div:nth-child(2) { top: 14px; } .stack > div:nth-child(3) { bottom: 0; left: 16%; width: 60%; } }
+@media screen and (max-width: 999px) { .stack { height: 400px; } }

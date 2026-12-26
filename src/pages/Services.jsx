@@ -27,13 +27,21 @@ export default function Services() {
       </div>
     )],
     [linkedin, (
+      // A sample profile header. The site owner's own details, without phone or email.
       <div className="visual-profile" lang="en">
-        <div className="cover" />
-        <span className="avatar" />
-        <strong>Sample Name</strong>
-        <span>IT Officer · Networking and support</span>
-        <b>About</b>
-        <span>[A short, clear story about your work]</span>
+        <div className="cover">
+          <b>Leading with knowledge,<br />growing with technology</b>
+          <small>IT Support &amp; Networking</small>
+        </div>
+        <img className="avatar" src={demoData.basics.photo} alt="" />
+        <strong>Didarul Islam (Rana)</strong>
+        <span>Google Workspace | IT Support Specialist | Network Administration | MikroTik &amp; Cisco | 4+ Years Experience</span>
+        <small>Dhaka, Bangladesh · <em>Contact info</em></small>
+        <ul>
+          <li><i>S</i>Steelmark Group</li>
+          <li><i>N</i>Northern University Bangladesh</li>
+        </ul>
+        <div className="chips"><i>Open to</i><i>Add section</i></div>
       </div>
     )],
   ];
